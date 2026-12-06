@@ -4,9 +4,53 @@
 
 ## At a glance
 
-Atlas connects test automation frameworks, shared libraries, and applications that exercise their contracts on real platforms. **ATF J8 is the Java reference.** The C#, TypeScript, and Python ports carry its Shop contracts into their own runners.
+Atlas turns business rules into checks that teams can reuse and audit.
 
-[Dependencies](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [Evidence](#indicators)
+[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [Evidence](#indicators)
+
+<a id="model-executabil"></a>
+
+## Reusable model
+
+Code and tests form the executable memory of an application. Published modules are fixed inputs. The producer qualifies a new version, and the consumer verifies provenance.
+
+- A rule states what to expect.
+- Tests capture that expectation.
+- RAG suggests what to check.
+- The project decides on evidence.
+
+<details>
+<summary>Diagram — executable knowledge</summary>
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Reusable model from business rules to verifiable evidence
+    Domain["Business rules"]
+    Memory["Code + tests"]
+    Packages["Versioned modules"]
+    Review["RAG · LangGraph"]
+    Checks["Governance gate"]
+    Domain -->|shapes| Memory
+    Memory -->|feeds| Review
+    Memory -->|produces proof| Checks
+    Packages -->|supply rules| Checks
+    Review -.->|advises| Checks
+```
+
+<details>
+<summary>Legend — ownership and evidence</summary>
+
+- Tests make the rule executable.
+- Producers qualify their modules.
+- Consumers pin verified versions.
+- LangGraph orders pilot steps.
+- [J0 publication contract](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md#publication-evidence).
+- [J8 loaded binary check](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java#L90-L110).
+
+</details>
+
+</details>
 
 <a id="architecture"></a>
 <a id="frameworks"></a>
@@ -42,8 +86,10 @@ flowchart LR
 <details>
 <summary>Legend — runtimes, dependencies, and governance</summary>
 
-- Dashed lines mark the reference. Solid lines mark dependencies.
-- J8 uses J0 directly. Ports call J0 via Java bridges.
+- Dashed lines mark the reference.
+- Solid lines mark dependencies.
+- J8 uses J0 directly.
+- Ports call J0 via Java bridges.
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
 - [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
 - [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
@@ -156,7 +202,7 @@ ATF TS binds citations to evidence in a checkpoint. It rechecks both on resume.
 
 ## One Shop contract, four languages
 
-Compare the same scenario, expected result, and retained evidence. Each port keeps its own language, bindings, and runner.
+The same expectations carry across Java, C#, TypeScript, and Python. Each native runner produces its own verdict. [Shop in J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [The TypeScript port](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
 
 | Edition | Native verification |
 | --- | --- |
@@ -169,13 +215,15 @@ Compare the same scenario, expected result, and retained evidence. Each port kee
 
 ## Architecture labs
 
-The games exercise the same verification principles on real deliveries. Component suites verify rules and saved state. Platform checks verify visible behavior and qualify the Android or web artifact.
+Each lab applies the model to real rules, code, tests, and a release.
 
-| Lab | What it validates |
+| Lab | From rules to evidence |
 | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) · [Play](https://crististefanita.github.io/whist/) | Shared Java engine and reusable card-table presentation. [Testing strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) |
-| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) · [Play](https://crististefanita.github.io/rentz/) | Reuses Whist's table components with its own rules and scoring for eight games. [UI provenance](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/provenance.json) · [Testing strategy](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) · [Release evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) · [Play](https://crististefanita.github.io/chess/) | Shared chess engine on Android and the web, with separate platform checks for gameplay, review, and release. [Testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
+| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) · [Play](https://crististefanita.github.io/whist/) | Tricks and a reusable card table. [Rules](https://github.com/crististefanita/whist/blob/main/docs/game/README.md) · [Code](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/README.md) · [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [Run RAG](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md#candidate-lifecycle) · [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) · [Play](https://crististefanita.github.io/rentz/) | Eight games share the table and keep their own scoring. [Rules](https://github.com/crististefanita/rentz/blob/main/docs/rentz/game/ATF_Rules.md) · [Code](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md) · [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) · [Run RAG](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) · [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) · [Play](https://crististefanita.github.io/chess/) | One chess engine runs on Android and the web. [Rules](https://github.com/crististefanita/chess/blob/main/docs/board/README.md#rules-and-puzzles) · [Code](https://github.com/crististefanita/chess/blob/main/chess-core/README.md) · [Tests](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) · [Run RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) · [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
+
+[Shared table provenance in Rentz](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/provenance.json).
 
 <a id="status"></a>
 <a id="indicators"></a>
