@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="159" viewBox="0 0 330 159" role="img" aria-labelledby="title description">
+  <title id="title">Model reutilizabil de la reguli de domeniu la dovezi</title>
+  <desc id="description">Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #f7f9fc; }
+    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
+    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect class="background" width="330" height="159" rx="8"/>
+  <path class="route" d="M117 27 C158 27 174 72 220 72"/>
+  <text class="edge" x="167" y="26">dovedesc</text>
+  <path class="route" d="M117 80 H220"/>
+  <text class="edge" x="169" y="75">oferă reguli</text>
+  <path class="route advisory" d="M117 133 C158 133 174 88 220 88"/>
+  <text class="edge" x="168" y="135">propune</text>
+  <rect x="9" y="8" width="108" height="38" rx="6"/>
+  <text class="node" x="63" y="32">Reguli + teste</text>
+  <rect x="9" y="61" width="108" height="38" rx="6"/>
+  <text class="node" x="63" y="85">Biblioteci</text>
+  <rect x="9" y="114" width="108" height="38" rx="6"/>
+  <text class="node" x="63" y="138">Revizuire AI</text>
+  <rect x="221" y="61" width="100" height="38" rx="6"/>
+  <text class="node" x="271" y="85">Verificări</text>
+</svg>

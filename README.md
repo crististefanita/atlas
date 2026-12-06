@@ -12,15 +12,7 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 
 Urmărește traseul unei reguli de la implementare la dovezile folosite pentru verificare.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Model reutilizabil de la reguli de domeniu la dovezi
-    accDescr: Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.
-    Rules["Reguli + teste"] -->|dovedesc| Checks["Verificări"]
-    Libraries["Biblioteci"] -->|oferă reguli| Checks
-    Review["Revizuire AI"] -.->|propune| Checks
-```
+![Model reutilizabil de la reguli de domeniu la dovezi](docs/diagrams/verification-model.svg)
 
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
@@ -51,19 +43,7 @@ flowchart LR
 
 Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Cadrele Java, porturile Shop și dependențele J0
-    accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
-    Java["Suite Java"]
-    Ports["Porturi Shop"]
-    J0["ATF J0"]
-    J8["Scenarii J8"]
-    Java -->|folosesc| J0
-    Ports -->|prin punte| J0
-    Ports -.->|urmează| J8
-```
+![Cadrele Java, porturile Shop și dependențele J0](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legendă — cadre Java și porturi Shop</summary>
@@ -136,7 +116,7 @@ flowchart LR
 Poarta de release citește recepțiile native și verifică identitatea candidatului pe care îl susțin.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Calificarea livrării pe baza dovezilor
     accDescr: RAG orientează selecția testelor. Recepțiile native și manifestul APK-ului furnizează intrările pentru poarta proiectului.
@@ -271,7 +251,7 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 AI-ul pornește de la revizia curentă a proiectului. RAG găsește sursele relevante, iar LangGraph poate păstra revizia, planul și dovezile. Prin revizuire umană (HITL), echipa clarifică așteptările înainte de schimbarea implementării.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: Cerințe ATF, calibrare locală și verificare
     accDescr: Cerința se confruntă cu codul, testele și documentația live. Reperele externe ajută calibrarea în regim de citire. Echipa aprobă schimbarea locală, apoi testele și guvernanța o verifică.
@@ -282,7 +262,7 @@ sequenceDiagram
     L->>L: Consultă repere
     L-->>H: Propune o schimbare
     H->>N: Aprobă probele
-    N-->>H: Dovezi de audit
+    N-->>L: Dovezi de audit
 ```
 
 <details>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="151" viewBox="0 0 330 151" role="img" aria-labelledby="title description">
+  <title id="title">Cadrele Java, porturile Shop și dependențele J0</title>
+  <desc id="description">Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #f7f9fc; }
+    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
+    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect class="background" width="330" height="151" rx="8"/>
+  <path class="route" d="M114 31 H216"/>
+  <text class="edge" x="165" y="26">folosesc</text>
+  <path class="route" d="M114 110 C159 110 169 44 216 44"/>
+  <text class="edge" x="167" y="73">prin punte</text>
+  <path class="route advisory" d="M114 121 H216"/>
+  <text class="edge" x="165" y="117">urmează</text>
+  <rect x="9" y="13" width="105" height="38" rx="6"/>
+  <text class="node" x="61.5" y="37">Suite Java</text>
+  <rect x="9" y="98" width="105" height="38" rx="6"/>
+  <text class="node" x="61.5" y="122">Porturi Shop</text>
+  <rect x="217" y="13" width="104" height="38" rx="6"/>
+  <text class="node" x="269" y="37">ATF J0</text>
+  <rect x="217" y="98" width="104" height="38" rx="6"/>
+  <text class="node" x="269" y="122">Scenarii J8</text>
+</svg>
