@@ -16,19 +16,16 @@ Atlas leagă framework-uri de automatizare, biblioteci comune și aplicații car
 J0 publică bibliotecile comune. Suitele JVM le consumă direct. Porturile apelează serviciile comune prin punți JVM. Fiecare port execută testele în runnerul propriu și păstrează verdictul acestuia.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Referința J8 și dependențele de bibliotecile J0
-    Ports["C# · TS · Python"]
+    Ports["C# · TS · Py"]
     Bridge["Punți JVM"]
     J0["Biblioteci J0"]
-    subgraph Direct["Consum direct"]
-        J8["ATF J8 · Java"]
-        Suites["Alte suite JVM"]
-    end
+    J8["ATF J8"]
     Ports -.->|urmează| J8
     Ports -->|apelează| Bridge
-    Direct -->|consumă| J0
+    J8 -->|consumă| J0
     Bridge -->|încarcă| J0
 ```
 
@@ -69,7 +66,7 @@ RAG leagă recomandările de sursele Git. LangGraph poate păstra starea revizui
 <summary><strong>Schema — de la commit la acceptanță</strong></summary>
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Revizuirea consultativă și dovezile native pentru o schimbare
     Commit["Commit Git"]
