@@ -59,8 +59,7 @@ RAG recuperează contextul proiectului cu citări. LangGraph poate consemna star
 flowchart LR
     accTitle: Revizuire consultativă și calificare nativă
     accDescr: Traseul consultativ leagă sursa Git de un checkpoint. Rezultatele native ajung direct la responsabilul acceptanței.
-    Source["Sursă Git fixată"] -->|furnizează| Context["Context RAG"]
-    Context -->|alimentează| Checkpoint["Checkpoint LangGraph"]
+    Source["Sursă Git fixată"] -->|prin RAG| Checkpoint["Checkpoint LangGraph"]
     Checkpoint -.->|informează| Decision["Decizia proiectului"]
     Native["Verificare nativă"] -->|furnizează| Decision
 ```
