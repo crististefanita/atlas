@@ -283,10 +283,9 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Dovezi și revizuire umană
-    accDescr: Testele native consemnează comportamentul observat. Cazurile de control verifică regula de admitere. AI formulează recomandări pe baza surselor. În revizuirea umană, echipa confruntă dovezile cu criteriul și decide acceptarea schimbării.
+    accDescr: Testele native consemnează comportamentul observat. Cazurile de control verifică regula de admitere. În revizuirea umană, echipa confruntă dovezile cu criteriul și decide acceptarea schimbării.
     Native["Teste native"] -->|rezultate| HITL["HITL"]
     Controls["Cazuri de control"] -->|verifică admiterea| HITL
-    AI["Asistență AI"] -.->|recomandă| HITL
 ```
 
 <details>
@@ -294,7 +293,6 @@ flowchart LR
 
 - Testele native consemnează comportamentul observat.
 - Cazurile de control verifică regula de admitere.
-- AI propune explicații pe baza surselor citate.
 - HITL (human-in-the-loop) înseamnă revizuire și decizie umană.
 
 </details>
@@ -315,7 +313,7 @@ Califică regula cu un caz admis, unul respins și unul corectat. Când reutiliz
 
 ### Decide pe dovezi și păstrează ce ai învățat
 
-Echipa verifică dacă observația susține concluzia înainte de acceptarea schimbării. Consemnează revizia, criteriul și proba nativă, astfel încât altcineva să poată audita decizia. Folosește corecțiile validate la următoarea revizuire asistată de AI. [Rolurile în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) · [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+AI poate propune o explicație și cita sursele. Echipa verifică dacă observația susține concluzia înainte de acceptarea schimbării. Consemnează revizia, criteriul și proba nativă, astfel încât altcineva să poată audita decizia. Folosește corecțiile validate la următoarea revizuire asistată de AI. [Rolurile în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) · [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
 
 ### Ce susțin dovezile
 
