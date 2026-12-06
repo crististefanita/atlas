@@ -58,9 +58,9 @@ flowchart LR
         Peers["atf_j1 · atf_j2"]
     end
     subgraph Ports["Shop ports"]
-        direction TB
-        CS["atf_CS"] ~~~ TS["atf_ts"]
-        TS ~~~ Python["atf_py"]
+        CS["atf_CS"]
+        TS["atf_ts"]
+        Python["atf_py"]
     end
     J0["atf_j0"]
     Java -->|uses| J0
