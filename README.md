@@ -13,7 +13,10 @@ Atlas leagă framework-uri de automatizare, biblioteci comune și aplicații car
 
 ## Harta modulelor
 
-J0 publică bibliotecile comune. Suitele JVM le consumă direct. Porturile apelează serviciile comune prin punți JVM. Fiecare port execută testele în runnerul propriu și păstrează verdictul acestuia.
+**Referință.** C#, TypeScript și Python portează contractele Shop din J8. **Biblioteci.** J8 și celelalte suite JVM folosesc direct J0. Porturile folosesc J0 prin punți JVM și își păstrează verdictul nativ.
+
+<details>
+<summary>Schema dependențelor</summary>
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -35,6 +38,8 @@ flowchart LR
 - Săgeata întreruptă indică J8 ca referință pentru contractele Shop. Fiecare port are propriile scenarii, adaptoare și propriul runner.
 - Săgețile continue indică integrarea bibliotecilor. J8 consumă direct bibliotecile Java publicate. Porturile apelează bibliotecile relevante prin punți proprii. [Proveniență J8](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
 - Alte suite JVM includ ATF AI, J1, J2 și suitele jocurilor. Fiecare consumator își declară artefactele și scope-urile în manifestele proprii.
+
+</details>
 
 </details>
 
