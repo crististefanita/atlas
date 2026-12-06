@@ -58,7 +58,7 @@ flowchart LR
 Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă arată referința pentru Shop.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":12,"rankSpacing":8,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":6,"rankSpacing":8,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Cadrele ATF, porturile Shop și bibliotecile comune
     accDescr: atf_j0 publică bibliotecile comune. Cadrele Java consumă direct pachete atf_j0. Porturile Shop urmează contractul de scenarii atf_j8 și folosesc o punte JVM pentru raportare.
