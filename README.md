@@ -14,7 +14,22 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 Follow a rule from the code that implements it to the evidence used to verify it.
 
-![Reusable model from business rules to verifiable evidence](docs/diagrams/verification-model.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Reusable model from business rules to verifiable evidence
+    accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
+    Domain["Business rules"]
+    Memory["Code + tests"]
+    Packages["Versioned modules"]
+    Review["RAG · LangGraph"]
+    Checks["Verification"]
+    Domain -->|shapes| Memory
+    Memory -->|feeds| Review
+    Memory -->|produces proof| Checks
+    Packages -->|supply rules| Checks
+    Review -.->|advises| Checks
+```
 
 <details>
 <summary>Legend — ownership and evidence</summary>
@@ -45,7 +60,21 @@ Follow a rule from the code that implements it to the evidence used to verify it
 
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
-![Java peers, Shop ports, and J0 dependencies](docs/diagrams/module-map.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Java peers, Shop ports, and J0 dependencies
+    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
+    subgraph Java["Java frameworks"]
+        J8["ATF J8"]
+        Peers["ATF AI · J1 · J2"]
+    end
+    Ports["C# · TS · ATF-PY"]
+    J0["ATF J0"]
+    Java -->|uses| J0
+    Ports -->|via bridges| J0
+    Ports -.->|Shop model| J8
+```
 
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
@@ -118,12 +147,17 @@ Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Shared game release qualification
     accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
-    Tests["Native receipts"] -->|supply results| Gate["Release gate"]
-    APK["APK manifest"] -->|identifies| Gate
+    Plan["RAG plan"]
+    Tests["Native tests"]
+    Artifact["APK + manifest"]
+    Gate["Release gate"]
+    Plan -.->|guides| Tests
+    Tests -->|give results| Gate
+    Artifact -->|identifies| Gate
 ```
 
 <details>
@@ -144,15 +178,15 @@ flowchart LR
 ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
 sequenceDiagram
     accTitle: Resume an ATF TypeScript review
     accDescr: The graph reads a checkpoint and checks source and evidence. Matching inputs permit native verification, and changed inputs stop the resumed review.
     participant G as LangGraph
     participant C as Checkpoint
     participant N as Verifier
-    G->>C: Read context
-    C-->>G: Sources + proof
+    G->>C: Read saved context
+    C-->>G: Source and evidence
     alt Inputs match
         G->>N: Verify evidence
         N-->>G: Native verdict
@@ -253,18 +287,19 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
-sequenceDiagram
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
     accTitle: ATF requirements, local calibration and verification
     accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
-    participant L as Local repo
-    participant H as Team
-    participant N as Native
-    L->>L: Check live sources
-    L->>L: Read references
-    L-->>H: Propose change
-    H->>N: Approve checks
-    N-->>L: Audit evidence
+    Requirement["Requirement"]
+    Live["Code · tests · README"]
+    Reference["External references"]
+    Change["Local change"]
+    Proof["Tests + governance"]
+    Requirement -->|check against| Live
+    Reference -.->|calibrate| Live
+    Live -->|HITL approves| Change
+    Change -->|runs| Proof
 ```
 
 <details>
@@ -329,8 +364,6 @@ flowchart LR
 
 ### What the evidence supports
 
-- **Determinism** helps reproduce a result, including an error.
-- **Consistency** checks whether implementations agree.
-- **Validity** depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
+Determinism supports reproduction, including reproduction of an error. Consistency shows agreement across implementations. Validity depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
 
 > **As we integrate artificial intelligence into our engineering practices, do we collectively become part of the mechanism that assures the quality of AI?**
