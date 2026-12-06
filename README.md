@@ -329,6 +329,8 @@ flowchart LR
 
 ### Ce susțin dovezile
 
-Determinismul susține reproducerea, inclusiv reproducerea unei erori. Consistența arată acordul între implementări. Validitatea depinde de criteriul independent și de reprezentativitatea probelor. Verdictul favorabil se interpretează în limitele scenariilor, datelor și mediilor rulate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
+- **Determinismul** ajută la reproducerea unui rezultat, inclusiv a unei erori.
+- **Consistența** arată dacă implementările sunt de acord.
+- **Validitatea** depinde de criteriul independent și de reprezentativitatea probelor. Interpretează verdictul favorabil în limitele scenariilor, datelor și mediilor rulate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
 
 > **Pe măsură ce integrăm inteligența artificială în practicile noastre de inginerie, nu devenim oare, colectiv, parte din mecanismul de asigurare a calității inteligenței artificiale?**

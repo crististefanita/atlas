@@ -57,6 +57,16 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 | Comenzile de reluare restrâng tabla Chess | Folosește un ecran compact și mărește textul explicației. Verifică dacă tabla rămâne pătrată și își păstrează dimensiunea alocată. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Deschide reluarea pe profilul afectat când se schimbă resursele native sau tratarea interacțiunii. |
 | Analiza finală din Chess reia o căutare salvată | Restaurează analiza salvată și verifică dacă solicită doar calculele rămase. O cerere repetată pentru un calcul deja terminat trebuie să pice testul. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Rulează proba semnată când verifici repornirea procesului sau furnizorul livrat în APK. |
 
+<details>
+<summary>Cazuri executabile — o secvență controlată și o tranziție pe platformă</summary>
+
+| Proiect | Ce reproduci și ce respingi | Ce verifici pe platformă |
+| --- | --- | --- |
+| Whist | `WebTableContinuityComponentTest` trimite oracolului Web de producție stări controlate pentru trei până la șase locuri. Cazul valid păstrează chenarele fixe și permite recentrarea cărților din mână numai după o depunere confirmată. Cazul negativ injectează o deplasare de o unitate și respinge secvențele invalide sau retragerea neconfirmată a unei cărți. | Deschide un profil afectat când se schimbă randarea sau interacțiunea. Observă trecerea reală a turei și păstrează comparația relevantă. Transcrierea Node TAP importată în componentă acoperă secvența controlată. [Verificarea Card Table Core](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) |
+| Chess | `ReplayCheckpointTest#rotationRoundTripKeepsTheBranchAndEveryIndependentCursor` restaurează ramura și cursoarele. `rejectsChangedSourceOrderedLinesAndReplayMode` verifică respingerea stării devenite invalide. | Proba Android semnată verifică recrearea Activity, măsoară din nou tabla și confirmă că partida salvată a rămas intactă. Oprirea procesului și TalkBack au nevoie de dovezi proprii. [Strategia de reluare Chess](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#native-source-sized-replay-sanity) |
+
+</details>
+
 ### Mută o verificare la un nivel inferior
 
 1. Păstrează datele de test, rezultatul așteptat stabilit independent și un caz negativ care eșuează din motivul urmărit. Consemnează identificatorii selecțiilor veche și nouă pentru revizuire.
@@ -85,7 +95,7 @@ RAG recuperează contextul proiectului cu citări. LangGraph poate consemna star
 | Proiect | Ce produce fluxul | Cine decide acceptanța |
 | --- | --- | --- |
 | ATF TypeScript | Checkpointul leagă citările Git și dovezile. Reluarea revalidează intrările și returnează rezultatul verificatorului nativ. | Verificatorul nativ furnizează `PASS` sau `BLOCKED`. [Contractul RAG și al revizuirii](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
-| Whist Lab | Pilotul opțional compară traseele. Recuperarea opțională a verdictului coordonează etapele existente de admitere și evaluare după validarea rulării și a recepțiilor. | Runnerul nativ deține execuția, iar evaluatorul existent deține verdictul de release. [Orchestrarea Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) |
+| Whist Lab | Pilotul opțional compară traseele. Recuperarea opțională a verdictului coordonează etapele existente de admitere și evaluare după validarea rulării și a recepțiilor. | Runnerul nativ execută testele, iar evaluatorul calculează dacă ediția este pregătită. Echipa decide promovarea. [Orchestrarea Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) |
 | Chess Lab | Pilotul reconciliază planul JVM ordonat și receipt-urile. `RECEIPTS_MATCHED` descrie reconcilierea consultativă. | `ReleaseGate` deține calificarea și publicarea. [Pilotul LangGraph Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
 ### Reia o rulare de calificare
@@ -106,6 +116,14 @@ Un checkpoint consemnează ce se poate relua. Fiecare proiect revalidează dovez
 
 </details>
 
+### Decide ce poți reutiliza
+
+| Observație la reluare | Decizie |
+| --- | --- |
+| Whist are intrări identice și o recepție de etapă admisă | Păstrează recepția. Recuperarea opțională rulează etapele existente care nu au dovezi acceptate. [Ghidul Whist de execuție](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) |
+| O recepție planificată lipsește încă în Chess | Pilotul poate afișa `PENDING` cu valoarea de ieșire 0. Completează selecția lipsă și reia cu aceleași intrări fixate. |
+| O recepție deja înregistrată în Chess a fost modificată sau ștearsă | Pilotul o marchează invalidă. Pentru înlocuire pornește un plan și o rulare noi. Un checkpoint reconciliat rămâne consultativ. [Instrumentele de release Chess](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+
 ## Dovezi și responsabili
 
 Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selecția, mediul și identitatea rulării. Pentru un release, verifică și artefactul testat împreună cu hash-ul lui.
@@ -115,6 +133,17 @@ Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selec
 | Rezultat nativ și receipt de execuție | Cazurile cerute și rulate, condițiile, verdictele și omisiunile consemnate. |
 | Extent și capturi | Comparațiile așteptat/observat și imaginile înregistrate în rulare. Raportul trebuie să ducă la dovada originală. |
 | Ediție publicată | Catalogul sau manifestul identifică artefactul calificat și dovezile lui. O rulare ulterioară pe sursă își păstrează propria identitate. |
+
+![Urmărește o afirmație de release până la dovada nativă](../diagrams/release-evidence-chain.svg)
+
+<details>
+<summary>Legendă — de la ediția publicată la rezultatul observat</summary>
+
+- **Indexul ediției** identifică artefactul calificat și hash-ul.
+- **Recepția rulării** leagă revizia sursei, selecția exactă și rezultatul original de calificare.
+- **Extent** prezintă comparațiile și capturile pe care cititorul le poate verifica față de rezultatul nativ.
+
+</details>
 
 ### Închide auditul
 
