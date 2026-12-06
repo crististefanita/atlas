@@ -4,7 +4,7 @@
 
 Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
 
-[Model](#model-executabil) · [Framework-uri ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [AI și revizuire](#lectii)
+[Model](#model-executabil) · [Framework-uri ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii)
 
 <a id="model-executabil"></a>
 
@@ -250,24 +250,11 @@ Toate cele patru ediții verifică UI-ul cu Playwright și Selenium. Java folose
 
 Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și cum verificăm fiecare graniță.
 
-| Laborator | Ce verifică | README | Joacă |
+| Laborator | Ce verifică | Joacă | Verificare |
 | --- | --- | --- | --- |
-| Whist | Contract de masă reutilizabilă | [README](https://github.com/crististefanita/whist/blob/main_RO/README.md) | [Acces Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) |
-| Rentz | Masă comună, punctaj separat | [README](https://github.com/crististefanita/rentz/blob/main_RO/README.md) | [Acces Web](https://github.com/crististefanita/rentz/blob/main_RO/README.md#jocul) |
-| Chess | Paritatea motorului pe JVM, Android și Web | [README](https://github.com/crististefanita/chess/blob/main_RO/README.md) | [Acces Web](https://github.com/crististefanita/chess/blob/main_RO/README.md#play) |
-
-<details>
-<summary>Verificarea și livrarea laboratoarelor</summary>
-
-| Laborator | Strategie | RAG | Dovezi |
-| --- | --- | --- | --- |
-| Whist | [Strategie](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) | [RAG](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) | [Dovezi](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
-| Rentz | [Strategie](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/README.md#ghiduri) | [RAG](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare) | [Dovezi](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md) |
-| Chess | [Strategie](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md) | [RAG](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#context-consultativ) | [Dovezi](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#dovezi-și-arhivare) |
-
-[Proveniența mesei partajate în Rentz](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități).
-
-</details>
+| [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract de masă reutilizabilă | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Teste](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) · [RAG](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) · [Dovezi](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/README.md) | [Masă comună](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități), punctaj separat | [Web](https://github.com/crististefanita/rentz/blob/main_RO/README.md#jocul) | [Teste](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/README.md#ghiduri) · [RAG](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare) · [Dovezi](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md) |
+| [Chess](https://github.com/crististefanita/chess/blob/main_RO/README.md) | Paritatea motorului pe JVM, Android și Web | [Web](https://github.com/crististefanita/chess/blob/main_RO/README.md#play) | [Teste](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md) · [RAG](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#context-consultativ) · [Dovezi](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#dovezi-și-arhivare) |
 
 <a id="status"></a>
 <a id="indicators"></a>
@@ -277,34 +264,41 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 <a id="lecții-de-proiectare"></a>
 
-## Infrastructura pentru verificare cu AI
+<a id="infrastructura-pentru-verificare-cu-ai"></a>
 
-Regulile, codul și testele versionate, împreună cu dovezile rulărilor, îi dau AI-ului context verificabil. Așa poate clarifica cerințe, propune implementări și regresii, apoi explica unde s-a rupt contractul.
+## De la idee la o schimbare ATF verificată
+
+AI-ul pornește de la revizia curentă a proiectului. RAG găsește sursele relevante, iar LangGraph poate păstra revizia, planul și dovezile. Prin revizuire umană (HITL), echipa clarifică așteptările înainte de schimbarea implementării.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":46,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":5,"messageMargin":23,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
-sequenceDiagram
-    accDescr: AI propune o verificare pe baza regulilor. Echipa o aprobă înainte ca suita nativă să furnizeze dovezi.
-    accTitle: Context cu surse, revizuire umană și regresie nativă
-    participant A as AI
-    participant H as Echipă
-    participant N as Suită
-    A->>A: Citește regulile
-    A-->>H: Propune un test
-    H->>N: Aprobă cazul
-    N-->>H: Trimite dovezi
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Cerințe ATF, calibrare locală și verificare
+    accDescr: Cerința se confruntă cu codul, testele și documentația live. Reperele externe ajută calibrarea în regim de citire. Echipa aprobă schimbarea locală, apoi testele și guvernanța o verifică.
+    Requirement["Cerință"]
+    Live["Cod · teste · README"]
+    Reference["Repere externe"]
+    Change["Schimbare locală"]
+    Proof["Probe + guvernanță"]
+    Requirement -->|verificăm în| Live
+    Reference -.->|calibrează| Live
+    Live -->|HITL aprobă| Change
+    Change -->|trece prin| Proof
 ```
 
 <details>
-<summary>Legendă — revizuire umană și dovezi</summary>
+<summary>Legendă — ce stabilește fiecare pas</summary>
 
-- AI-ul propune schimbări și cazuri.
-- Revizorul aprobă așteptările.
-- Aserțiunile native dau verdictul.
-- Extent arată rezultatul observat.
+- Cerința fixează comportamentul observabil.
+- Sursele live arată comportamentul curent.
+- Reperele externe ajută decizia locală.
+- Verificările native produc dovezi.
 
 </details>
 
-RAG găsește sursele relevante. LangGraph păstrează starea revizuirii. Prin revizuire umană (HITL), echipa clarifică ambiguitățile, aprobă rezultatul așteptat și actualizează regulile și testele după ce verifică dovezile.
+1. **Fixează cerința.** Consemnează în feedback diferența observată, responsabilul și un criteriu de acceptanță verificabil.
+2. **Calibrează pe sursa live.** Confruntă codul, aserțiunile și README-ul la aceeași revizie. Când diferă, clarifică regula cu proprietarul.
+3. **Dovedește schimbarea locală.** Reproduce problema, agreează rezultatul și actualizează local codul, testele și README-ul unde este cazul. Rulează regresia afectată și cazul negativ relevant.
+4. **Revizuiește dovezile.** Rulează politica de guvernanță a proiectului. Verifică verdictul nativ și dovezile Extent, consemnează revizia acceptată și închide feedback-ul.
 
-**Intenția jucătorului.** După restart, jocul redeschide mâna salvată. Verifică starea restaurată în componentă și repornirea reală într-o probă Android. [Alegerea nivelului](docs/testing/README.md#model-comun-de-testare).
+Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau revizia folosită. Propunerile pentru un mecanism comun merg la proprietar, iar consumatorul preia versiunea calificată. [Regulile comune J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#mecanisme-și-politică-locală) · [Corespondența schimbare–dovadă în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa) · [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback).
