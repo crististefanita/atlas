@@ -4,192 +4,201 @@
 
 ## At a glance
 
-Atlas brings together ATF frameworks, shared libraries, and executable rules for Quality Engineering. The architecture separates scenarios, execution adapters, verdicts, and evidence publication. Teams can reuse the mechanisms and retain their own acceptance rules. The games show how those contracts work in products with state, a user interface, and delivery across platforms.
+ATF frameworks run the tests. Shared libraries publish the evidence, and executable governance checks the rules. Projects own their verdicts. The games put those contracts to work on Android and the web.
 
-[ATF frameworks](#frameworks) · [Libraries and governance](#platforma-atf) · [AI and orchestration](#ai-si-verificare) · [Cross-language consistency](#automatizare) · [Labs](#games)
+[Frameworks](#frameworks) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Four languages](#automatizare) · [Labs](#games)
 
-- **Recruiters:** the [architecture at a glance](#architecture) and [measured examples](#indicators).
-- **Engineers:** the [shared Shop contract](#automatizare) and [execution evidence](#indicators).
-- **Architects:** [library and rule ownership](#platforma-atf) and the [status of initiatives](#status).
+For a quick read, start with the [architecture](#architecture). For technical review, follow the [rule and check](#verificare), then the [evidence](#indicators).
 
 <a id="architecture"></a>
 <a id="frameworks"></a>
 
-## 1. Test automation frameworks
+## 1. ATF frameworks
 
-The contract defines the expectation before execution. The adapter observes the system, the project's check calculates the verdict, and reporting retains the comparisons and run context. Test selection starts with the behavior that could fail.
+The scenario sets the expectation. The adapter observes the system. The test compares the two and issues a verdict.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    Contract["Contract"]
-    Exec["Execution"]
+    accTitle: How the test reaches a verdict
+    Contract["Expectation"]
     Evidence["Observations"]
     Verdict["Verdict"]
-    Contract -->|configures| Exec
+    Contract -->|sets target| Verdict
     Evidence -->|support| Verdict
 ```
 
 <details>
-<summary><strong>Legend — contract and evidence</strong></summary>
+<summary><strong>Legend — who decides</strong></summary>
 
-- The execution path produces observations within the contract and configuration.
-- The test compares observations with the expectation. Extent retains the comparison and the supplied result.
+- The scenario defines the criterion before the run. Playwright, Selenium, or the API adapter supplies the observation.
+- The test owns the verdict. Extent retains the comparison and run context.
 
 </details>
 
-| Project | What it demonstrates |
+| Project | Demonstrated strength |
 | --- | --- |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | A modular Java framework for REST APIs and browsers, with TestNG, REST Assured, Playwright, and Selenium. |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | API and browser testing for Practice Shop and Automation Exercise with Java, JUnit, and Playwright. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate messaging with Java, Kafka, and JDBC. The scope distinguishes simulated transport, the tested Kafka observer, and the complete application. |
-| [ATF Shop](#automatizare) | A family of browser suites that retains the same verification model across four languages. |
+| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | UI/API contracts with Playwright and Selenium adapters, REST Assured, and TestNG. [Architecture](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
+| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | API and web tests for Shop and AutoEx, with contracts owned by each application. |
+| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Separates Eventuate checks on simulated transport from live Kafka observation. [Scope](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
+| [ATF Shop](#automatizare) | A shared verification model across four languages. |
 
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
 
-## 2. Shared libraries and executable governance
+## 2. Shared libraries and governance
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) publishes the reusable mechanisms. Governance Kit inspects source, dependencies, and documentation against explicit policies. ATF Reporting publishes the comparisons and verdict supplied by the project in Extent. The consumer owns local policy, test inventory, and acceptance.
+[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) publishes the shared mechanisms. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) checks source, dependencies, and documentation. [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes the result supplied by the project. The consumer owns local policy and acceptance.
+
+<details>
+<summary><strong>Governance examples</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    J0["ATF J0"]
-    Kit["Governance Kit"]
-    Project["Project"]
-    Policy["Local policy"]
-    J0 -->|publishes| Kit
-    Project -->|defines| Policy
+    accTitle: Policy and recheck
+    Policy["Policy"]
+    Check["Check"]
+    Finding["Finding"]
+    Repair["Recheck"]
+    Policy -->|guides| Check
+    Finding -->|guides| Repair
 ```
 
 <details>
-<summary><strong>Legend — ownership and control</strong></summary>
+<summary><strong>Legend — finding and recheck</strong></summary>
 
-- The library owns the reusable rules. The project pins a version and defines the scope.
-- Governance tests check both the invalid case and its repair. The report retains the rule and the observation.
+- The governance test rejects the invalid case and accepts the repair.
+- The finding retains the rule, the observation, and the recheck selection.
 
 </details>
 
-- **Dependencies:** in J0, the test rejects a copy of the governance mechanism hidden in Core and accepts the corrected source. [Reuse and authority map](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
-- **Diagnostics:** in ATF AI, an `IMPORT-WILDCARD` finding retains the Java path and rule. It points to the contract owner and the relevant recheck. [Example and repair procedure](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/guides/Failure_Diagnostics.md)
-- **Reporting:** the library publishes the result evaluated by the consumer. Its contract describes report contents and verification boundaries. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md)
+- **J0.** The test rejects a copy of the governance mechanism hidden in Core. [Rule and owner](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
+- **ATF AI.** `IMPORT-WILDCARD` retains the Java path and identifies the recheck. [Finding and repair](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/guides/Failure_Diagnostics.md)
+
+</details>
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
 
-## 3. AI integration and orchestration
+## 3. AI, RAG, and evidence
 
-AI assists source analysis and proposes changes, tests, or documentation. Decisions follow project criteria and evidence from independent checks. RAG retrieves citable source context. LangGraph orders the steps and exposes each workflow's result.
+AI proposes changes. RAG ties the answer to cited sources, and LangGraph orders the steps. The project's native check owns acceptance.
 
-- **ATF TS · implemented.** The workflow cites excerpts from a Git commit and reads the verdict from the project's native check.
-- **Chess Lab · pilot.** The workflow checks resumption, suite selection, and evidence. Its status is advisory. `ReleaseGate` decides whether the release qualifies.
+- **ATF TS · implemented.** The checkpoint binds the commit and run evidence. On resume, the workflow rechecks those inputs and reads the native verdict. [RAG contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Testing strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md)
+- **Chess Lab · pilot.** LangGraph reconciles suites and evidence. `ReleaseGate` qualifies the release. [Pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Qualification and evidence](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+
+<details>
+<summary><strong>LangGraph diagram · ATF TS</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    TS["ATF TS"]
-    Native["Native verdict"]
-    Chess["Chess Lab"]
-    State["Pilot status"]
-    TS -->|reads| Native
-    Chess -->|reports| State
+    accTitle: Inputs to the ATF TS checkpoint
+    Git["Git commit"]
+    Run["Native evidence"]
+    Resume["Checkpoint"]
+    Git -->|pins| Resume
+    Run -->|binds to| Resume
 ```
 
 <details>
-<summary><strong>Legend — verdict authority</strong></summary>
+<summary><strong>Legend — source, evidence, verdict</strong></summary>
 
-- ATF TS retains the native check's decision and the citations that make it traceable.
-- The Chess pilot reports whether selection and evidence match. The release gate retains its own verdict.
+- The checkpoint binds source and evidence identities. Resumption rechecks both.
+- The native check decides the verdict. LangGraph returns it with the citations.
 
 </details>
 
-<details>
-<summary><strong>LangGraph references</strong></summary>
-
-- [ATF TS RAG contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [ATF TS implementation](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
-- [Chess Lab pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Release qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+[Checkpoint and resume implementation](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
 
 </details>
 
 <a id="automatizare"></a>
 
-## 4. Cross-language architectural consistency
+## 4. One contract, four languages
 
-Practice Shop provides a common point of comparison. The scenario owns the expectation, Playwright or Selenium supplies observations, the native runner records the verdict, and Extent retains the evidence. Each project selects its own adapter implementation and versions.
+In Practice Shop, the scenario owns the comparison, Playwright or Selenium observes the browser, and the runner retains the native result. Extent is the shared audit surface.
 
-| Variant | Language · runner · build or packaging |
+| Variant | Strength |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java · JUnit · Maven |
-| [ATF C#](https://github.com/crististefanita/atf_CS/blob/main/README.md) | C# · NUnit · .NET |
-| ATF Python (`atf_py`) | Python · pytest · uv |
-| [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript · Node.js (`node:test`) · npm |
+| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java, JUnit, and direct reporting. [Cohort on both engines](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
+| [ATF C#](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit retains the verdict, and a bridge calls the original Java library. [Reporting contract](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
+| ATF Python (`atf_py`) | pytest and uv with the same Shop contract. Public README unconfirmed. |
+| [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | Scenarios with `node:test` and evidence-bound RAG review. [Workflow](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) |
+
+<details>
+<summary><strong>Shared reporting diagram</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    Observed["Observations"]
-    Verdict["Verdict"]
-    Extent["Extent"]
-    Observed -->|support| Verdict
-    Observed -->|feed| Extent
+    accTitle: Reporting adapters
+    Direct["J8"]
+    Bridge["Local bridge"]
+    Report["ATF Reporting"]
+    Direct -->|calls| Report
+    Bridge -->|calls| Report
 ```
 
 <details>
-<summary><strong>Legend — verdict and report</strong></summary>
+<summary><strong>Legend — integration and report</strong></summary>
 
-- J8 calls the Java reporting library directly. C#, Python, and TypeScript use it through a local bridge.
-- Parity requires comparable scenarios and results. Each runner retains its own native evidence.
+- J8 calls the library directly. C#, Python, and TypeScript use a bridge.
+- Reports are comparable through the selected scenarios and each runner's native evidence.
 
 </details>
 
-The Python variant exists locally. A public GitHub README remains unconfirmed. [C# test strategy](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md) · [TypeScript test strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md)
+[Extent evidence in J8](https://github.com/crististefanita/atf_j8/blob/main/docs/Reporting.md)
+
+</details>
 
 <a id="games"></a>
 
-## 5. Games and experimental environments
+## 5. Architecture labs
 
-The games are usable architecture labs. They exercise Java rule reuse across Android and the web, the boundary between component tests and platform checks, and the link between a release and its evidence.
+The games verify Java rule reuse, Android and web boundaries, and delivery traceability.
 
-| Lab | What it validates | Play online |
-| --- | --- | --- |
-| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) | Rules, scoring, and table continuity across platforms. [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Play Whist](https://crististefanita.github.io/whist/) |
-| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) | Scoring across eight subgames and release traceability. [Manifest and evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) | [Play Rentz](https://crististefanita.github.io/rentz/) |
-| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) | Rules, state, Game Review, and Android/Web acceptance. [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [Play chess](https://crististefanita.github.io/chess/) |
-
-Java implements the rules, Gradle builds the Android apps, and TeaVM brings the engine to the browser. Chess Web also runs Stockfish Lite through WebAssembly. [TeaVM](https://teavm.org/)
+| Lab | Verified strength |
+| --- | --- |
+| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) · [Play](https://crististefanita.github.io/whist/) | Trick rules and table continuity across platforms. [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) |
+| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) · [Play](https://crististefanita.github.io/rentz/) | Scoring across eight subgames and evidence bound to each release. [Manifest and reports](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) · [Play](https://crististefanita.github.io/chess/) | Game resumption and Game Review on Android and the web. [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
 
 <a id="status"></a>
 
 ## Status and next directions
 
-| Status | Scope |
-| --- | --- |
-| Implemented | Published frameworks and libraries, documented Shop suites, ATF TS RAG review, and games published on the web. |
-| Experimental | The Chess LangGraph pilot. In J2, Kafka observer checks have their own scope, and the full Eventuate application remains untested. [J2 scope](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
-| Next | Comparable Shop qualification across languages with the same selection and native evidence. Metric series tied to commits and scope. Platform checks for risks that require a real environment. |
+- **Implemented:** frameworks, libraries, documented Shop suites, ATF TS RAG review, and published games.
+- **Experimental:** the Chess LangGraph pilot. In J2, Kafka checks have a separate scope from full Eventuate application acceptance.
+- **Next:** comparable Shop qualification across languages and metrics tied to the commit and test selection.
 
 <a id="indicators"></a>
 
 ## Metrics and evidence
 
-The figures below come from identifiable selections. Comparisons across versions retain the commit, inventory, environment, and raw result. The scope of each example bounds the conclusion.
+Each reference has a defined scope. New comparisons retain the commit, selection, environment, and raw result.
 
-| Axis | What to track | Verifiable reference |
-| --- | --- | --- |
-| Maintainability | Boundary violations per change and adoption of pinned libraries. | J0 documents 13 modules in its governance scope. [Inventory and controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) |
-| Reliability | Passing tests out of the selected total, with failures, errors, and skips visible. | J8: 12/12 Shop executions passed in cohort 20261203-082131. [Original reports](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
-| Coverage | Functional scenarios covered per engine. Line and branch coverage are separate measurements. | J8: six selected scenarios on each of the two engines. [J8 cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) · [JaCoCo method](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Test_Coverage.md) |
-| Governance efficiency | Elapsed time on the same inventory, equivalent findings, and memory cost. | J0, 1,949 files: 75.3 s → 17.4 s, with identical fact and finding digests. The sum of heap pool peaks increased. [Raw receipt](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json) |
+| Metric | Public reference |
+| --- | --- |
+| Maintainability | 13 modules in J0's scope. [Inventory and controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) |
+| Reliability | J8: 12/12 runs passed in cohort 20261203-082131. [Reports](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
+| Coverage | J8: 6 scenarios on each engine. [Cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) · [JaCoCo method](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Test_Coverage.md) |
+| Governance cost | J0: 1,949 files, 75.3 s → 17.4 s, identical findings. The sum of heap pool peaks increased. [Raw measurements](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json) |
 
 <a id="lectii"></a>
 
 ## Design lessons
 
-- **Test at the level that can observe the defect.** Use components for rules and state, then platform checks for rendering, interaction, or resumption. [Chess strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md)
-- **Bind evidence to the version.** Retain the commit, test selection, and original reports. Verify both the rejected input and its repair. [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md)
-- **Measure AI improvement separately.** Use unseen positions for transfer and paired games for Elo. Report uncertainty and unfinished games. [Hard A/B protocol](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md)
-- **Keep the mechanism simple.** Extract a library when two projects need the same contract. Keep a local rule with the project that verifies it.
+<details>
+<summary><strong>From evidence to decisions</strong></summary>
 
-**Public inventory checked on December 6, 2026.** Ten projects with public READMEs, plus Atlas. [Public repositories](https://github.com/crististefanita?tab=repositories).
+- **Choose the check that can see the defect.** Components for rules and state, platform checks for rendering or resumption. [Chess strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md)
+- **Bind evidence to source.** Keep the commit, selection, and original report. [Qualification process](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+- **Measure AI separately.** Use unseen positions for transfer, paired games and uncertainty for Elo. [Hard A/B protocol](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md)
+- **Extract a mechanism when the contract recurs.** A local rule stays with the project that verifies it.
+
+</details>
+
+Public inventory checked on December 6, 2026. [Repositories](https://github.com/crististefanita?tab=repositories).
