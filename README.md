@@ -31,7 +31,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership and evidence</summary>
 
-- Code + tests = executable memory.
+- [Code + tests = executable memory](#test-levels).
 - A rule sets the expectation.
 - Published packages stay fixed.
 - The owner qualifies the version.
@@ -39,8 +39,11 @@ flowchart LR
 - RAG suggests what to check.
 - The project decides on evidence.
 - LangGraph orders pilot steps.
+- [Publication and verification](#publication-references).
 
 </details>
+
+<a id="publication-references"></a>
 
 <details>
 <summary>References — publishing and verification</summary>
@@ -73,14 +76,17 @@ flowchart LR
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
 
-- J8, J1 and ATF AI are Java peers.
+- [J8, J1 and ATF AI are Java peers](#java-examples).
 - J2 covers messaging integration.
-- J8 is the Shop port reference.
+- [J8 is the Shop port reference](#automatizare).
 - JVM suites use selected J0 JARs.
 - Ports call J0 via Java bridges.
 - Playwright or Selenium for UI.
+- [Runtimes and library sources](#runtime-references).
 
 </details>
+
+<a id="runtime-references"></a>
 
 <details>
 <summary>References — runtimes and libraries</summary>
@@ -93,12 +99,19 @@ flowchart LR
 
 </details>
 
+<a id="java-examples"></a>
+
+<details>
+<summary>Java examples</summary>
+
 | Java framework | Role in the ecosystem |
 | --- | --- |
 | [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop. JUnit runs the same UI contract with Playwright and Selenium. |
 | [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API verification with separate contracts, adapters, and evidence. [Architecture](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
 | [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Application-owned Shop and AutoEx contracts for API and UI journeys. |
 | [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate tests on simulated transport and a separate observer for live Kafka. [Scope](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
+
+</details>
 
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
@@ -137,38 +150,52 @@ flowchart LR
 
 - RAG guides the test selection.
 - Native runs produce receipts.
-- The manifest identifies the APK.
+- [The manifest identifies the APK](#release-evidence).
 - The gate qualifies the release.
 - [Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
 - [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
+- [Tests at four levels](#test-levels).
 
 </details>
 
-### Chess LangGraph pilot
+### Resumable LangGraph review
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Chess advisory LangGraph stages
-    Resume["verifyResume"]
-    Selection["compareSelection"]
-    Receipts["reconcileReceipts"]
-    Resume -->|then| Selection
-    Selection -->|then| Receipts
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: Resumable review with native verification
+    participant G as LangGraph
+    participant C as Checkpoint
+    participant N as Native check
+    G->>C: Pin source, plan and evidence
+    G->>C: Resume the review
+    C-->>G: Pinned state
+    alt Inputs match
+        G->>N: Request native verification
+        N-->>G: Verdict and evidence
+    else Inputs changed
+        G->>G: Build a fresh plan
+    end
 ```
 
 <details>
-<summary>Legend — advisory stages</summary>
+<summary>Legend — replay and native verdict</summary>
 
-- It checks the resumed review.
-- It compares the test selection.
-- It reconciles native receipts.
-- The pilot returns advice.
-- [Chess pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76).
+- The checkpoint binds the inputs.
+- Resume rechecks those inputs.
+- Changed inputs need a new plan.
+- The native check owns the verdict.
+- [Resume with ATF TS evidence](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review).
+- [Resume Whist stages](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
+- [Examples of release evidence](#release-evidence).
 
 </details>
 
-### Test levels
+<a id="test-levels"></a>
+<a id="nivelurile-de-testare"></a>
+
+<details>
+<summary>Test levels</summary>
 
 | Level | Test from a lab |
 | --- | --- |
@@ -177,7 +204,13 @@ flowchart LR
 | Integration | [Chess · JVM and Web worker parity](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java#L34-L70) |
 | E2E | [Whist · resumes game on Android](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java#L36-L40) |
 
-### Release evidence
+</details>
+
+<a id="release-evidence"></a>
+<a id="dovezile-de-release"></a>
+
+<details>
+<summary>Release evidence</summary>
 
 | Artifact | Evidence from a lab |
 | --- | --- |
@@ -185,6 +218,8 @@ flowchart LR
 | Extent | [Chess · review steps and captures](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/android-game-review.html) |
 | Manifest | [Rentz · source commit and APK](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/release-validation.json) |
 | SHA-256 | [Chess · full download digest](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/browser-download.json) |
+
+</details>
 
 <a id="automatizare"></a>
 
