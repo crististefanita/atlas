@@ -13,7 +13,7 @@ Atlas turns business rules into checks that teams can reuse and audit.
 Follow a rule from the code that implements it to the evidence used to verify it.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Reusable model from business rules to verifiable evidence
     accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
@@ -52,7 +52,7 @@ flowchart LR
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Java peers, Shop ports, and J0 dependencies
     accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
@@ -136,7 +136,7 @@ flowchart LR
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Shared game release qualification
     accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
@@ -271,19 +271,18 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
+sequenceDiagram
     accTitle: ATF requirements, local calibration and verification
     accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
-    Requirement["Requirement"]
-    Live["Code · tests · README"]
-    Reference["External references"]
-    Change["Local change"]
-    Proof["Tests + governance"]
-    Requirement -->|check against| Live
-    Reference -.->|calibrate| Live
-    Live -->|HITL approves| Change
-    Change -->|runs| Proof
+    participant L as Local repo
+    participant H as Team
+    participant N as Native
+    L->>L: Check live sources
+    L->>L: Read references
+    L-->>H: Propose change
+    H->>N: Approve checks
+    N-->>H: Audit evidence
 ```
 
 <details>
@@ -301,4 +300,4 @@ flowchart LR
 3. **Prove the local change.** Reproduce the gap, agree on the expected outcome and update the code, tests and README as needed. Run the affected regression and its relevant negative case.
 4. **Review the evidence.** Run the project's governance policy. Check the native verdict and its Extent evidence, record the accepted revision and close the feedback item.
 
-Consult adjacent projects in read-only mode. Record the version or revision used. Bring changes to shared mechanisms to the owner, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
+Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).

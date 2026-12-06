@@ -23,7 +23,7 @@ Start by running `git diff --check` in each checkout. Apply the J0 documentation
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Choosing a check from the behavior at risk
     accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
@@ -79,7 +79,7 @@ ATF J8 runs the same Shop scenarios with Playwright and Selenium. Compare class,
 RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Advisory review and native qualification
     accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
@@ -110,6 +110,7 @@ A checkpoint records what can be resumed. Each project revalidates the evidence 
 - **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
 
 ```mermaid
+%%{init: {"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 stateDiagram-v2
     accTitle: Checkpoint recovery
     accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
