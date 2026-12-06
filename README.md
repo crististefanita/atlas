@@ -1,7 +1,5 @@
 # Atlas — ecosistem de Quality Engineering
 
-> **„Un sistem matur de inginerie nu trebuie doar să producă rezultate verificabile, ci să permită verificarea mecanismelor prin care ajunge să considere acele rezultate corecte.”**
-
 ## Pe scurt
 
 Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
@@ -227,26 +225,14 @@ sequenceDiagram
 
 ## Același contract Shop, patru limbaje
 
-J8 definește scenariile Practice Shop. Fiecare port implementează contractul și emite verdictul prin propriul runner. [Contractul scenariilor](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/README.md).
+J8 definește scenariile Practice Shop. Fiecare ediție verifică același contract UI cu Playwright și Selenium și înregistrează verdictul runnerului. [Contractul scenariilor](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/README.md).
 
-| Ediție | Runner | Teste și rapoarte |
+| Ediție | Tehnologii | Teste și raportare |
 | --- | --- | --- |
-| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | JUnit | [Strategie](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md) |
-| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit | [Strategie](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#rulare-și-înțelegere) · [Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md) |
-| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | `node:test` | [Strategie](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md) |
-| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest | [Strategie](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md) |
-
-<details>
-<summary>Tehnologii și raportare</summary>
-
-Toate cele patru ediții verifică UI-ul cu Playwright și Selenium. Java folosește direct ATF Reporting. Porturile publică printr-o punte JVM.
-
-- [Java · Maven](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md#technology-stack).
-- [C# · .NET](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#technology-stack).
-- [TypeScript · Node.js](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md#technology-stack).
-- [Python · uv](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#tehnologii).
-
-</details>
+| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | JUnit · [Maven](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md)<br>ATF Reporting direct |
+| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit · [.NET](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#rulare-și-înțelegere) · [Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
+| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | `node:test` · [Node.js](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
+| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest · [uv](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#tehnologii) | [Strategie](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
 
 <a id="games"></a>
 
@@ -309,7 +295,17 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 
 ## Filozofie de inginerie
 
-![Două verificări susțin o decizie de inginerie](docs/diagrams/engineering-philosophy.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Dovezi native, guvernanță și revizuire
+    accDescr: Un criteriu independent ghidează testul nativ. Cazurile de control verifică guvernanța. Rezultatul testului și dovezile calificate susțin decizia echipei. Constatările validate ghidează următoarea revizuire cu AI.
+    Criterion["Criteriu"] -->|ghidează| Native["Test nativ"]
+    Controls["Cazuri de control"] -->|testează| Governance["Guvernanță"]
+    Native -->|dă rezultatul| Decision["Decizia echipei"]
+    Governance -->|califică dovada| Decision
+    Decision -.->|calibrează| Review["Revizuire cu AI"]
+```
 
 <details>
 <summary>Legendă — comportament și verificare</summary>
@@ -318,6 +314,7 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 - Proba nativă consemnează rezultatul.
 - Cazurile de control testează admiterea.
 - Echipa decide în perimetrul probelor.
+- Constatările validate ghidează următoarea revizuire cu AI.
 
 </details>
 
@@ -344,5 +341,3 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 - **Determinismul** ajută la reproducerea unui rezultat, inclusiv a unei erori.
 - **Consistența** arată dacă implementările sunt de acord.
 - **Validitatea** depinde de criteriul independent și de reprezentativitatea probelor. Interpretează verdictul favorabil în limitele scenariilor, datelor și mediilor rulate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
-
-> **Pe măsură ce integrăm inteligența artificială în practicile noastre de inginerie, nu devenim oare, colectiv, parte din mecanismul de asigurare a calității inteligenței artificiale?**
