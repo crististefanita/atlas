@@ -45,7 +45,21 @@ Follow a rule from the code that implements it to the evidence used to verify it
 
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
-![Java peers, Shop ports, and J0 dependencies](docs/diagrams/module-map.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Java peers, Shop ports, and J0 dependencies
+    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
+    subgraph Java["Java frameworks"]
+        J8["ATF J8"]
+        Peers["ATF AI · J1 · J2"]
+    end
+    Ports["C# · TS · ATF-PY"]
+    J0["ATF J0"]
+    Java -->|uses| J0
+    Ports -->|via bridges| J0
+    Ports -.->|Shop model| J8
+```
 
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
