@@ -1,81 +1,81 @@
-# Atlasul proiectelor publice
+# Public Project Atlas
 
 [English](https://github.com/crististefanita/atlas/blob/main/README.md) · [Română](https://github.com/crististefanita/atlas/blob/main_RO/README.md)
 
-## Pe scurt
+## At a glance
 
-Joacă Whist, Rentz sau șah direct în browser. Apoi vezi cum sunt verificate regulile și interfețele, cum arată același model de testare în patru limbaje și cum devine un rezultat o dovadă pe care o poți inspecta. Atlasul reunește proiectele publice ale contului [crististefanita](https://github.com/crististefanita).
+Play Whist, Rentz, or chess in your browser. Then see how the games and their interfaces are tested, how four languages share a testing model, and how to inspect the evidence behind a result. The atlas brings together the public projects of [crististefanita](https://github.com/crististefanita).
 
-[Jocuri](#games) · [ATF Shop](#automatizare) · [Platforma ATF](#platforma-atf) · [AI și verificare](#ai-si-verificare) · [Lecții învățate](#lectii)
+[Games](#games) · [ATF Shop](#automatizare) · [ATF platform](#platforma-atf) · [AI and verification](#ai-si-verificare) · [Lessons learned](#lectii)
 
-### Harta portofoliului
+### Portfolio map
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     Atlas["Atlas"]
-    Jocuri["Jocuri"]
-    ATF["Proiecte ATF"]
-    Atlas -->|prezintă| Jocuri
-    Atlas -->|grupează| ATF
+    Jocuri["Games"]
+    ATF["ATF projects"]
+    Atlas -->|showcases| Jocuri
+    Atlas -->|groups| ATF
 ```
 
 <details>
-<summary><strong>Legendă — familii</strong></summary>
+<summary><strong>Legend — project groups</strong></summary>
 
-- Primele săgeți separă jocurile de proiectele de automatizare, astfel încât cititorul să poată alege unde începe.
-- Ramura ATF distinge variantele suitei Shop de bibliotecile și integrările reutilizabile. Relațiile sunt editoriale.
+- The arrows distinguish the games from the automation projects so readers can choose where to start.
+- The ATF branch includes the Shop suite variants and the reusable libraries and integrations. The map shows how the portfolio is organized.
 
 </details>
 
 <a id="games"></a>
 
-## Jocuri
+## Games to play
 
-Trei jocuri pentru browser și Android, cu reguli Java comune între cele două ediții ale fiecărui joc. Poți începe cu o partidă sau poți urmări, în README-ul jocului, traseul de la reguli la testare și livrare.
+Three games for the browser and Android, with shared Java rules across both editions of each game. Start a game or follow the project README from rules through testing and release.
 
-| Joc și README principal | Ce găsești | Joacă online |
+| Game and main README | What you can do | Play online |
 | --- | --- | --- |
-| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) | Whist românesc și Oh Hell, cu adversari locali. | [Deschide Whist](https://crististefanita.github.io/whist/) |
-| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) | Opt subjocuri Rentz, cu reguli și punctaje proprii. | [Deschide Rentz](https://crististefanita.github.io/rentz/) |
-| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) | Șah cu AI, probleme, deschideri și analiză cu Stockfish Lite. | [Deschide Chess Lab](https://crististefanita.github.io/chess/) |
+| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) | Play Romanian Whist or Oh Hell against local opponents. | [Play Whist](https://crististefanita.github.io/whist/) |
+| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) | Play eight Rentz subgames, each with its own rules and scoring. | [Play Rentz](https://crististefanita.github.io/rentz/) |
+| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) | Play against AI, solve puzzles, study openings, and analyze with Stockfish Lite. | [Play Chess Lab](https://crististefanita.github.io/chess/) |
 
-**Tehnologii comune.** Java pentru regulile jocului, Gradle pentru aplicația Android și TeaVM pentru motorul rulat în browser. Ediția Web Chess folosește și Stockfish Lite prin WebAssembly. [Documentație TeaVM](https://teavm.org/).
+**Shared technologies.** Java implements the rules, Gradle builds the Android apps, and TeaVM brings the engine to the browser. Chess Web also runs Stockfish Lite through WebAssembly. [TeaVM documentation](https://teavm.org/).
 
 <a id="automatizare"></a>
 
-## ATF Shop în patru limbaje
+## ATF Shop in four languages
 
-Runnerul și integrarea cu browserul se adaptează la fiecare limbaj. Modelul de testare rămâne comun. Scenariul definește rezultatul așteptat, configurația selectează Playwright sau Selenium, iar Extent prezintă dovezile rulării.
+Each language has its own runner and browser integration. The testing model is shared. The scenario defines the expected result, configuration selects Playwright or Selenium, and Extent presents the evidence from the run.
 
-| Variantă și README principal | Limbaj · runner · build sau pachete |
+| Variant and main README | Language · runner · build or packaging |
 | --- | --- |
 | [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java · JUnit · Maven |
 | [ATF C#](https://github.com/crististefanita/atf_CS/blob/main/README.md) | C# · NUnit · .NET |
 | ATF Python (`atf_py`) | Python · pytest · uv |
 | [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript · Node.js (`node:test`) · npm |
 
-ATF Python face parte din aceeași familie. README-ul public pe GitHub este încă în așteptare.
+ATF Python belongs to the same family. Its public GitHub README is still pending.
 
 <a id="verificare"></a>
 
-### De la scenariul Shop la dovadă
+### From Shop scenario to evidence
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Probe["Observații"]
+    Probe["Observations"]
     Verdict["Verdict"]
     HTML["Extent"]
-    Probe -->|susțin| Verdict
-    Probe -->|alimentează| HTML
+    Probe -->|support| Verdict
+    Probe -->|feed| HTML
 ```
 
 <details>
-<summary><strong>Legendă — verdict și raport</strong></summary>
+<summary><strong>Legend — verdict and report</strong></summary>
 
-- În J8, C#, Python și TypeScript, Playwright sau Selenium furnizează observațiile. Scenariul le compară cu așteptările, iar runnerul consemnează verdictul.
-- Raportul păstrează comparațiile și dovezile. J8 apelează direct biblioteca Java, iar celelalte variante folosesc o punte locală.
+- In J8, C#, Python, and TypeScript, Playwright or Selenium supplies the observations. The scenario checks expectations and the runner records the verdict.
+- The report retains the comparisons and evidence. J8 calls the Java library directly. The other variants use a local bridge.
 
 </details>
 
@@ -84,94 +84,94 @@ flowchart LR
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 
-## Platforma ATF și integrările de referință
+## ATF platform and reference integrations
 
-Aici poți urmări reutilizarea de la bibliotecă la aplicație. J0 publică mecanisme comune, inclusiv ATF Reporting. J1 și J2 arată cum sunt aplicate în domenii diferite, iar ATF AI oferă un cadru modular pentru teste API și browser.
+Follow reuse from library to application. J0 publishes shared libraries including ATF Reporting. J1 and J2 apply them in different domains, and ATF AI provides a modular framework for API and browser tests.
 
-| Proiect și README principal | Rol | Tehnologii reprezentative |
+| Project and main README | Role | Key technologies |
 | --- | --- | --- |
-| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) | Biblioteci de execuție, validare, raportare și guvernanță. | Java · Maven · JUnit · ExtentReports |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Teste API și browser pentru Practice Shop și Automation Exercise. | Java · Maven · JUnit · Playwright |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Verificări Eventuate pe transport simulat și pe servicii reale. | Java · JUnit · Kafka · JDBC |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Cadru modular pentru REST API și browser. | Java · TestNG · REST Assured · Playwright · Selenium |
+| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) | Libraries for execution, validation, reporting, and governance. | Java · Maven · JUnit · ExtentReports |
+| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | API and browser tests for Practice Shop and Automation Exercise. | Java · Maven · JUnit · Playwright |
+| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate checks with simulated transport and live services. | Java · JUnit · Kafka · JDBC |
+| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Modular framework for REST API and browser tests. | Java · TestNG · REST Assured · Playwright · Selenium |
 
 <a id="ai-si-verificare"></a>
 
-## AI în dezvoltare și verificare
+## AI in development and verification
 
-Folosim AI pentru analiza schimbărilor și pentru propuneri de cod, teste și documentație. Verificarea urmărește comportamentul executat, prin aserțiuni și dovezi din proiectul care îl deține. În jocuri, adversarii AI și analiza Stockfish au roluri distincte de asistența folosită la dezvoltare.
+We use AI to analyze changes and propose code, tests, and documentation. Verification uses assertions and evidence from the project that owns the behavior. In the games, AI opponents and Stockfish analysis serve different roles from the tools used in development.
 
-| Ce vrei să verifici | De unde începi |
+| What to verify | Where to start |
 | --- | --- |
-| Reguli de joc, componente și probe pe Android sau Web | [Strategia Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [Strategia Chess](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
-| Adaptoare de browser, comparații Shop și rapoarte | [Strategia ATF C#](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md) · [Strategia ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
-| Reguli comune și controale specifice proiectului | [Harta guvernanței J0](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) · [Guvernanța J8](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md) · [Guvernanța Rentz](https://github.com/crististefanita/rentz/blob/main/docs/governance/README.md) |
+| Game rules, components, and Android or Web checks | [Whist strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [Chess strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
+| Browser adapters, Shop comparisons, and reports | [ATF C# strategy](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md) · [ATF TypeScript strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
+| Shared rules and project controls | [J0 governance map](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) · [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md) · [Rentz governance](https://github.com/crististefanita/rentz/blob/main/docs/governance/README.md) |
 
 <a id="rag-langgraph"></a>
 
-### Ce orchestrează LangGraph
+### What LangGraph orchestrates
 
-- **ATF TS → verdict nativ.** Citează fragmente dintr-un commit Git și preia verdictul verificării proiectului.
-- **Chess Lab → stare consultativă.** Pilotul verifică reluarea, selecția suitelor și dovezile. `ReleaseGate` decide calificarea livrării.
+- **ATF TS → native verdict.** The workflow cites excerpts from a Git commit and reads the verdict from the project's checks.
+- **Chess Lab → advisory status.** The pilot checks resumption, suite selection, and evidence. `ReleaseGate` decides release qualification.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
     TS["ATF TS"]
-    Nativ["Verdict nativ"]
+    Nativ["Native verdict"]
     Chess["Chess Lab"]
-    Stare["Stare pilot"]
-    TS -->|preia| Nativ
-    Chess -->|raportează| Stare
+    Stare["Pilot status"]
+    TS -->|reads| Nativ
+    Chess -->|reports| Stare
 ```
 
 <details>
-<summary><strong>Legendă — cine decide</strong></summary>
+<summary><strong>Legend — who decides</strong></summary>
 
-- Săgețile arată ce rezultat expune fiecare flux. În ATF TS, verificarea proiectului calculează verdictul, iar citările permit urmărirea lui.
-- În Chess, starea pilotului arată dacă selecția și dovezile se potrivesc. Calificarea aparține verificării native `ReleaseGate`.
+- Each arrow names the result a workflow exposes. In ATF TS, project checks calculate the verdict and citations let readers trace it.
+- In Chess, the pilot status shows whether the selection matches the evidence. The native `ReleaseGate` owns qualification.
 
 </details>
 
 <details>
-<summary><strong>Referințe LangGraph</strong></summary>
+<summary><strong>LangGraph references</strong></summary>
 
-- [Contractul RAG ATF TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Fluxul LangGraph ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
-- [Pilotul Chess Lab](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Procedura de release Chess Lab](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
-- [Documentație LangGraph](https://docs.langchain.com/oss/javascript/langgraph/overview)
+- [ATF TS RAG contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [ATF TS LangGraph workflow](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
+- [Chess Lab pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Chess Lab release process](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+- [LangGraph documentation](https://docs.langchain.com/oss/javascript/langgraph/overview)
 
 </details>
 
 <a id="lectii"></a>
 
-## Lecții învățate
+## Lessons learned
 
-### Cum alegem nivelul de verificare
+### Choosing the verification level
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Schimbare["Schimbare"]
-    Componente["Componente"]
-    Platforma["Platformă"]
-    Schimbare -->|testează| Componente
-    Schimbare -->|verifică| Platforma
+    Schimbare["Change"]
+    Componente["Components"]
+    Platforma["Platform"]
+    Schimbare -->|tests| Componente
+    Schimbare -->|checks| Platforma
 ```
 
 <details>
-<summary><strong>Legendă — alegerea probei</strong></summary>
+<summary><strong>Legend — choosing a check</strong></summary>
 
-- Componentele verifică reguli și stare pe intrări controlate. Probele pe platformă urmăresc afișarea, interacțiunea și reluarea în mediul țintă.
-- Când o schimbare atinge ambele responsabilități, verificăm ambele ramuri. Dovezile păstrează rezultatul și sursa rulării.
+- Components check rules and state with controlled inputs. Platform checks observe rendering, interaction, and resumption in the target environment.
+- When a change affects both responsibilities, we verify both paths. The evidence records the result and the source revision used for the run.
 
 </details>
 
-| Lecție | Cum se aplică |
+| Lesson | How to apply it |
 | --- | --- |
-| **Verifică la nivelul care poate observa defectul.** | Testează regulile pe stări controlate. Rezervă probele pe Android sau Web pentru comportamente dependente de platformă, cum ar fi afișarea, interacțiunea tactilă și reluarea. [Strategia Chess](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
-| **Păstrează așteptarea independentă de observație.** | Scenariul definește criteriul înainte de execuție. Adaptorul aduce observația, testul decide, iar Extent publică informația necesară pentru audit. [Contractul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main/docs/Reporting.md) |
-| **Verifică și ce trebuie respins.** | Păstrează un caz negativ și un control valid. Revizuiește față de baza Git dacă se schimbă un test care protejează o regulă existentă. [Guvernanța J8](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md) · [Registrul Chess](https://github.com/crististefanita/chess/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
-| **Leagă dovada de versiunea publicată.** | Păstrează sursa verificată, selecția de teste și rapoartele originale împreună în dosarul de livrare. [Release și RAG în Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) |
-| **Măsoară separat îmbunătățirea AI.** | Folosește poziții noi pentru transfer și dueluri pereche pentru Elo. Păstrează configurația comparației și raportează incertitudinea și partidele neterminate. [Protocolul Hard A/B](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md) |
+| **Test at the level that can observe the defect.** | Test rules with controlled states. Use Android or Web checks for platform behavior such as rendering, touch interaction, and resumption. [Chess strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
+| **Keep expectations independent of observations.** | The scenario defines the criterion before the run. The adapter supplies the observation, the test decides the outcome, and Extent publishes the evidence for audit. [J8 reporting contract](https://github.com/crististefanita/atf_j8/blob/main/docs/Reporting.md) |
+| **Test what should be rejected.** | Keep a negative case and a valid control. Review changes against the Git baseline when modifying a test that protects an existing rule. [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md) · [Chess register](https://github.com/crististefanita/chess/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| **Bind evidence to the published version.** | Keep the verified source, test selection, and original reports together in the release record. [Chess release and RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) |
+| **Measure AI improvements separately.** | Use unseen positions to test transfer and paired games to estimate Elo. Record the match settings, uncertainty, and unfinished games. [Hard A/B protocol](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md) |
 
-**Inventar public verificat la 6 decembrie 2026.** Zece proiecte cu README public, plus atlasul. [Toate depozitele publice](https://github.com/crististefanita?tab=repositories).
+**Public inventory checked on December 6, 2026.** Ten projects with public READMEs, plus this atlas. [All public repositories](https://github.com/crististefanita?tab=repositories).
