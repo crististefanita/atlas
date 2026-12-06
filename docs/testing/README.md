@@ -4,7 +4,7 @@
 
 Atlas is the public map of the projects, their verification contracts, and their evidence. Atlas checks its own documentation and navigation. Each project runs its tests and owns its acceptance decision.
 
-[Atlas](../../README.md) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners)
+[Atlas](../../README.md) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners)
 
 ## Atlas checks
 
@@ -50,6 +50,22 @@ flowchart LR
 
 When porting a Shop contract, compare the scenario, expected outcome, fixture, and declared platform across runners. Compare Playwright and Selenium only on the common selection. Keep full games or AI benchmarks for questions that depend on the final outcome, and report their inputs, budget, and population separately.
 
+## Worked examples from Whist and Chess
+
+Whist starts with the module and test level. Chess also indexes the checks by player journey. Use both views to trace a report about a screen or action back to the smallest case that can reproduce it.
+
+| Behavior at risk | Smallest useful check | When to add a platform probe |
+| --- | --- | --- |
+| Whist seats or cards shift when the turn changes | Feed the same public table states to the presentation contract. Assert fixed seat bounds and the intended card positions through the transition. Whist moves a seat by one pixel or removes it to prove the shared oracle rejects the change. [Shared table continuity](https://github.com/crististefanita/whist/blob/0ff073cb309b5c7d455ec8517ab2264bcd212b92/docs/testing/components/ATF_TableContinuity.md) | Observe one affected viewport when native composition, font sizing, or browser interaction changes. |
+| Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. Use `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` as the entry point. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
+| Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
+
+### Move a check to a lower level
+
+1. Keep the fixture, independent expected result, and a negative control that fails for the intended reason. Capture the old and new selection identifiers so the change can be reviewed.
+2. Run the new check against production code. If two adapters implement the same contract, give each the same input and compare its output with the expected result.
+3. Keep the shortest remaining platform transition. For scoring or restart, start from a legal checkpoint when that exercises the same behavior. Use a full game when the claim depends on the intact match or on playing strength. [Whist test architecture](https://github.com/crististefanita/whist/blob/0ff073cb309b5c7d455ec8517ab2264bcd212b92/docs/testing/ATF_Architecture.md#moving-the-checks-from-e2e-to-components)
+
 ## RAG and LangGraph
 
 RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
@@ -78,6 +94,32 @@ flowchart LR
 | ATF TypeScript | The review checkpoint binds Git citations and evidence. Resume revalidates the inputs and returns the native verifier's result. | The native verifier supplies `PASS` or `BLOCKED`. [RAG and review contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review) |
 | Chess Lab | The pilot reconciles the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. | `ReleaseGate` owns qualification and publication. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
+### Resume a qualification run
+
+A checkpoint records what can be resumed. Each project revalidates the evidence needed by its own qualification process.
+
+- **Whist** ties recovery to the source manifest, the release inventory, and the release index. The LangGraph shadow compares routes. Opt-in recovery dispatches the existing admission and verdict stages.
+- **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/0ff073cb309b5c7d455ec8517ab2264bcd212b92/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) · [Chess release process](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
+
+```mermaid
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+flowchart LR
+    accTitle: Checkpoint recovery
+    accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
+    Checkpoint["Checkpoint"] -->|revalidates| Review["Inputs and receipts"]
+    Review -->|match| Resume["Resume remaining work"]
+    Review -->|differ| Policy["Apply project policy"]
+```
+
+<details>
+<summary><strong>Legend — when evidence can be reused</strong></summary>
+
+- **Revalidation** checks the source, selected work, and original receipts against the saved context.
+- **Match** carries forward the accepted receipts with their original run identity and resumes missing work.
+- **Discrepancy** requires a new plan or a blocked outcome under the project policy. Native checks still determine whether the candidate qualifies.
+
+</details>
+
 ## Evidence and owners
 
 Read the native result before the visualization. Match the Git commit, selected cases, environment, and run identity. For a release, also match the tested artifact and its digest.
@@ -87,6 +129,14 @@ Read the native result before the visualization. Match the Git commit, selected 
 | Native result and execution receipt | Requested and executed cases, conditions, verdicts, and recorded omissions. |
 | Extent and captures | Expected and observed comparisons and any images captured during the run. The report should lead back to the original evidence. |
 | Published edition | The release catalog or manifest identifies the qualified artifact and its evidence. A later source run keeps its own identity. |
+
+### Close the audit
+
+| Question | Check |
+| --- | --- |
+| Did the requested checks run? | Reconcile the requested and executed case IDs. Record blocked and omitted checks with the reason. |
+| Does the report represent that run? | Match the receipt, report hash, and case outcomes. Open the published HTML to check the comparisons, expandable details, and original captures it promises. |
+| Does the published artifact match the qualified artifact? | Follow the release index to the exact artifact and receipt. Confirm its digest and match the platform and variant that supplied the result. |
 
 A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
 
