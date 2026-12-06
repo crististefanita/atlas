@@ -59,8 +59,7 @@ RAG retrieves cited project context. LangGraph can record the review state and c
 flowchart LR
     accTitle: Advisory review and native qualification
     accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
-    Source["Pinned Git source"] -->|supplies| Context["RAG context"]
-    Context -->|feeds| Checkpoint["LangGraph checkpoint"]
+    Source["Pinned Git source"] -->|via RAG| Checkpoint["LangGraph checkpoint"]
     Checkpoint -.->|informs| Decision["Project decision"]
     Native["Native verification"] -->|supplies| Decision
 ```
