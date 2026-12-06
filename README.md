@@ -55,23 +55,23 @@ flowchart LR
 
 <a id="harta-modulelor"></a>
 
-Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
+Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă arată referința pentru Shop.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":12,"rankSpacing":8,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Cadrele ATF, porturile Shop și bibliotecile comune
-    accDescr: ATF J0 publică bibliotecile comune. Cadrele Java consumă direct pachete J0. Porturile Shop urmează contractul de scenarii ATF J8 și folosesc o punte JVM pentru raportare.
+    accDescr: atf_j0 publică bibliotecile comune. Cadrele Java consumă direct pachete atf_j0. Porturile Shop urmează contractul de scenarii atf_j8 și folosesc o punte JVM pentru raportare.
     subgraph Java["Cadre Java"]
-        J8["ATF J8"]
-        AI["ATF AI"]
-        Peers["ATF J1 · ATF J2"]
+        J8["atf_j8"]
+        AI["ATF_AI"]
+        Peers["atf_j1 · atf_j2"]
     end
     subgraph Ports["Porturi Shop"]
-        DotnetTs["ATF CS · ATF TS"]
-        Python["ATF-PY"]
+        DotnetTs["atf_CS · atf_ts"]
+        Python["atf_py"]
     end
-    J0["ATF J0"]
+    J0["atf_j0"]
     Java -->|folosesc| J0
     Ports -->|prin JVM| J0
     Ports -.->|reper Shop| J8
@@ -80,10 +80,10 @@ flowchart LR
 <details>
 <summary>Legendă — biblioteci, cadre Java și porturi Shop</summary>
 
-- [ATF J0](#platforma-atf) publică bibliotecile comune.
-- [Cadrele Java](#java-examples) folosesc direct pachete J0.
-- ATF J8 definește [contractul scenariilor Shop](#automatizare).
-- [Porturile Shop](#runtime-references) rulează nativ și raportează prin puntea JVM.
+- [atf_j0](#platforma-atf) publică bibliotecile comune.
+- [Cadrele Java](#java-examples) sunt atf_j8, ATF_AI, atf_j1 și atf_j2; folosesc direct pachete atf_j0.
+- atf_j8 definește [contractul scenariilor Shop](#automatizare).
+- [Porturile Shop](#runtime-references) sunt atf_CS, atf_ts și atf_py; rulează nativ și raportează prin puntea JVM.
 
 </details>
 
@@ -94,10 +94,10 @@ flowchart LR
 
 | Proiect | Rol în ecosistem |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | Referința Java pentru Practice Shop cu JUnit, Playwright și Selenium. |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
+| [atf_j8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | Referința Java pentru Practice Shop cu JUnit, Playwright și Selenium. |
+| [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
+| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
+| [atf_j2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
 
 </details>
 
@@ -108,10 +108,10 @@ flowchart LR
 
 | Proiect | Rol în ecosistem |
 | --- | --- |
-| [ATF CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | Port .NET pentru Shop. NUnit emite verdictul, iar puntea JVM publică Extent. |
-| [ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | Port TypeScript pentru Shop, cu verdict Node și revizuire reluabilă prin LangGraph. |
-| [ATF-PY](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | Port Python pentru Shop, cu verdict pytest pentru Playwright și Selenium. |
-| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) | Deține și publică bibliotecile Java pentru contracte, guvernanță și raportare. |
+| [atf_CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | Port .NET pentru Shop. NUnit emite verdictul, iar puntea JVM publică Extent. |
+| [atf_ts](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | Port TypeScript pentru Shop, cu verdict Node și revizuire reluabilă prin LangGraph. |
+| [atf_py](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | Port Python pentru Shop, cu verdict pytest pentru Playwright și Selenium. |
+| [atf_j0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) | Deține și publică bibliotecile Java pentru contracte, guvernanță și raportare. |
 
 </details>
 
