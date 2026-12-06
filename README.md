@@ -6,7 +6,7 @@
 
 Atlas leagă framework-uri de automatizare, biblioteci comune și aplicații care verifică aceste contracte pe platforme reale. **ATF J8 este referința Java.** Porturile C#, TypeScript și Python preiau contractele Shop în propriile medii de execuție.
 
-[Dependențe](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi](#automatizare) · [Laboratoare](#games) · [Dovezi](#indicators)
+[Dependențe](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Dovezi](#indicators)
 
 <a id="architecture"></a>
 <a id="frameworks"></a>
@@ -40,7 +40,7 @@ flowchart LR
 <details>
 <summary>Legendă — runnere, dependențe și guvernanță</summary>
 
-- **Referința și runnerele.** Săgeata întreruptă indică portarea contractelor J8. Scenariul și verdictul rămân la runnerul nativ. [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) · [TypeScript · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · Python cu [pytest](https://docs.pytest.org/en/stable/) (proiect local).
+- **Referința și runnerele.** Săgeata întreruptă indică portarea contractelor J8 în runnerul nativ care deține scenariul și verdictul. [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) · [TypeScript · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · Python cu [pytest](https://docs.pytest.org/en/stable/) (proiect local).
 - **Dependențele de biblioteci.** Săgețile continue arată accesul la bibliotecile publicate. Fiecare consumator declară artefactele și scope-urile pe care le folosește. [Proveniența J8](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
 - **Regulile și dovezile.** J0 furnizează mecanismele. Fiecare proiect stabilește politica și criteriile de acceptanță. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) · [Integrarea guvernanței în J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md)
 
@@ -61,7 +61,9 @@ flowchart LR
 
 ## Biblioteci comune și guvernanță executabilă
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) deține mecanismele reutilizabile. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) verifică regulile declarate pentru cod, dependențe și documentație. [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publică în Extent rezultatele native și dovezile lor. Fiecare consumator deține politica locală, selecția testelor și criteriile de acceptanță.
+[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) deține mecanismele reutilizabile. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) verifică regulile declarate pentru cod, dependențe și documentație. [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publică în Extent rezultatele native și dovezile lor.
+
+Fiecare consumator deține politica locală, selecția testelor și criteriile de acceptanță.
 
 O verificare eșuată indică regula și observația. Proiectul responsabil corectează sursa și rulează din nou testul. [Reutilizare și proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) · [Guvernanța documentației](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
@@ -92,8 +94,8 @@ flowchart LR
 <details>
 <summary>Legendă — revizuire consultativă și verdict nativ</summary>
 
-- Cele două trasee se întâlnesc la decizia proiectului. Traseul întrerupt oferă recomandări. Traseul continuu leagă dovada execuției de schimbare.
-- În ATF TS, LangGraph leagă citările și dovezile într-un checkpoint. La reluare le validează din nou și returnează verdictul verificării native. În Chess Lab, LangGraph este un pilot de release, iar `ReleaseGate` califică livrarea.
+- Traseele se întâlnesc la decizia proiectului. Traseul întrerupt oferă recomandări, iar cel continuu leagă dovada execuției de schimbare.
+- În ATF TS, LangGraph leagă citările și dovezile într-un checkpoint, le revalidează la reluare și returnează verdictul nativ. În Chess Lab, pilotul oferă recomandări, iar `ReleaseGate` califică livrarea.
 
 </details>
 
@@ -123,7 +125,7 @@ Jocurile aplică aceleași principii de verificare la livrări reale. Suitele de
 | Laborator | Ce validează |
 | --- | --- |
 | [Whist](https://github.com/crististefanita/whist/blob/main/README.md) · [Joacă](https://crististefanita.github.io/whist/) | Motor Java comun și prezentare reutilizabilă a mesei de cărți. [Strategie de testare](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) |
-| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) · [Joacă](https://crististefanita.github.io/rentz/) | Reutilizează componentele mesei din Whist și păstrează reguli și punctaj proprii pentru opt subjocuri. [Proveniența UI](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/provenance.json) · [Dovezi de release](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) · [Joacă](https://crististefanita.github.io/rentz/) | Reutilizează componentele mesei din Whist și păstrează reguli și punctaj proprii pentru opt subjocuri. [Proveniența UI](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/provenance.json) · [Strategie de testare](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) · [Dovezi de release](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
 | [Chess](https://github.com/crististefanita/chess/blob/main/README.md) · [Joacă](https://crististefanita.github.io/chess/) | Motor de șah comun pe Android și Web, cu probe distincte de platformă pentru joc, analiză și release. [Strategie de testare](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
 
 <a id="status"></a>
