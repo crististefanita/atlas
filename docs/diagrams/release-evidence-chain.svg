@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="171" viewBox="0 0 330 171" role="img" aria-labelledby="title description">
+  <title id="title">Follow a release claim to its native evidence</title>
+  <desc id="description">The release index identifies the artifact and points to its run receipt. The receipt binds native results. Extent displays the recorded comparisons from that run.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #f7f9fc; }
+    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
+    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; }
+  </style>
+  <rect class="background" width="330" height="171" rx="8"/>
+  <path class="route" d="M133 44 H196"/>
+  <path class="route" d="M259 63 V117"/>
+  <path class="route" d="M133 137 H196"/>
+  <text class="edge" x="165" y="37">points to</text>
+  <text class="edge" x="280" y="94">binds</text>
+  <text class="edge" x="165" y="130">shows</text>
+  <rect x="8" y="25" width="125" height="38" rx="6"/>
+  <text class="node" x="70.5" y="49">Release index</text>
+  <rect x="197" y="25" width="125" height="38" rx="6"/>
+  <text class="node" x="259.5" y="49">Run receipt</text>
+  <rect x="197" y="118" width="125" height="38" rx="6"/>
+  <text class="node" x="259.5" y="142">Native result</text>
+  <rect x="8" y="118" width="125" height="38" rx="6"/>
+  <text class="node" x="70.5" y="142">Extent report</text>
+</svg>

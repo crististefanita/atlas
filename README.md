@@ -329,6 +329,8 @@ flowchart LR
 
 ### What the evidence supports
 
-Determinism supports reproduction, including reproduction of an error. Consistency shows agreement across implementations. Validity depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
+- **Determinism** helps reproduce a result, including an error.
+- **Consistency** checks whether implementations agree.
+- **Validity** depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
 
 > **As we integrate artificial intelligence into our engineering practices, do we collectively become part of the mechanism that assures the quality of AI?**

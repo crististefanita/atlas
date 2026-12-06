@@ -57,6 +57,16 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 | Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
 | Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
 
+<details>
+<summary>Executable cases — a controlled trace and a real platform transition</summary>
+
+| Project | Reproduce and reject | Finish on the platform |
+| --- | --- | --- |
+| Whist | `WebTableContinuityComponentTest` feeds the production Web oracle controlled states for three to six seats. The stable-deals case fixes seat bounds and permits hand recentering only after a confirmed deposit. The rejection case injects one-unit drift and rejects malformed traces or an unconfirmed card removal. | Open one affected table profile when rendering or interaction changed. Observe the actual turn transition and capture the relevant comparison. The Node TAP transcript imported by the component covers the controlled trace. [Card Table Core verification](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) |
+| Chess | `ReplayCheckpointTest#rotationRoundTripKeepsTheBranchAndEveryIndependentCursor` restores the branch and cursors. `rejectsChangedSourceOrderedLinesAndReplayMode` exercises stale inputs. | The signed Android rotation probe checks Activity recreation, measures the board again and verifies the stored game stayed unchanged. Process death and TalkBack require their own evidence. [Chess replay strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#native-source-sized-replay-sanity) |
+
+</details>
+
 ### Move a check to a lower level
 
 1. Keep the fixture, independent expected result, and a negative control that fails for the intended reason. Capture the old and new selection identifiers so the change can be reviewed.
@@ -85,7 +95,7 @@ RAG retrieves cited project context. LangGraph can record the review state and c
 | Project | Workflow output | Acceptance authority |
 | --- | --- | --- |
 | ATF TypeScript | The review checkpoint binds Git citations and evidence. Resume revalidates the inputs and returns the native verifier's result. | The native verifier supplies `PASS` or `BLOCKED`. [RAG and review contract](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
-| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery dispatches existing admission and evaluation stages after validating the run and its receipts. | The native runner owns execution and the existing evaluator owns the release verdict. [Whist orchestration](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
+| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery dispatches existing admission and evaluation stages after validating the run and its receipts. | The native runner executes tests and the evaluator calculates readiness. Human review owns promotion. [Whist orchestration](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
 | Chess Lab | The pilot reconciles the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. | `ReleaseGate` owns qualification and publication. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
 ### Resume a qualification run
@@ -106,6 +116,14 @@ A checkpoint records what can be resumed. Each project revalidates the evidence 
 
 </details>
 
+### Decide what to reuse
+
+| Observation on resume | Decision |
+| --- | --- |
+| Whist has matching inputs and an admitted stage receipt | Preserve the receipt. The opt-in recovery runs the existing stages that lack accepted evidence. [Whist execution guide](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
+| A planned Chess receipt has yet to arrive | The pilot can report `PENDING` with exit code 0. Complete the missing selection and resume on the same bound inputs. |
+| A receipt already recorded by Chess was changed or removed | The pilot treats it as invalid. Start a new plan and run to replace it. A matched checkpoint remains advisory. [Chess release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+
 ## Evidence and owners
 
 Read the native result before the visualization. Match the Git commit, selected cases, environment, and run identity. For a release, also match the tested artifact and its digest.
@@ -115,6 +133,17 @@ Read the native result before the visualization. Match the Git commit, selected 
 | Native result and execution receipt | Requested and executed cases, conditions, verdicts, and recorded omissions. |
 | Extent and captures | Expected and observed comparisons and any images captured during the run. The report should lead back to the original evidence. |
 | Published edition | The release catalog or manifest identifies the qualified artifact and its evidence. A later source run keeps its own identity. |
+
+![Follow a release claim to its native evidence](../diagrams/release-evidence-chain.svg)
+
+<details>
+<summary>Legend — from the published edition to the observed result</summary>
+
+- **Release index** identifies the qualified artifact and its digest.
+- **Run receipt** ties the source revision, exact selection and original result to that qualification.
+- **Extent** shows the captured comparisons and screenshots that a reader can audit against the native result.
+
+</details>
 
 ### Close the audit
 
