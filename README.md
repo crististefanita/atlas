@@ -164,7 +164,7 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 <details>
 <summary>Project testing strategies</summary>
 
-Each strategy defines test scope, selection and evidence. The artifact links open public report folders, indexes or library packages. The current guide remains linked until the canonical file is published.
+Each strategy defines test scope, selection and evidence. The artifact links open public report folders, indexes or library packages.
 
 | Project | Strategy | Artifacts |
 | --- | --- | --- |
@@ -173,7 +173,7 @@ Each strategy defines test scope, selection and evidence. The artifact links ope
 | ATF TypeScript | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports) |
 | ATF Python | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_py/tree/main/artifacts/reports) |
 | ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j0/tree/main/lib) |
-| ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) | [Reports](https://github.com/crististefanita/ATF_AI/tree/main/artifacts/reports) |
+| ATF AI | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/ATF_AI/tree/main/artifacts/reports) |
 | ATF J1 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j1/tree/main/lib) |
 | ATF J2 | [`ATF_TestingStrategy.md` · RO](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j2/tree/master/lib) |
 | Whist | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingStrategy.md) | [Release reports](https://github.com/crististefanita/whist/tree/main/release/0.26.0/reports) |
