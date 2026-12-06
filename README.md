@@ -1,7 +1,5 @@
 # Atlas — ecosistem de Quality Engineering
 
-[English](https://github.com/crististefanita/atlas/blob/main/README.md) · [Română](https://github.com/crististefanita/atlas/blob/main_RO/README.md)
-
 ## Pe scurt
 
 Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
@@ -172,8 +170,7 @@ sequenceDiagram
     participant C as Checkpoint
     participant N as Control nativ
     G->>C: Fixează sursa, planul și dovezile
-    G->>C: Reia revizuirea
-    C-->>G: Starea fixată
+    C-->>G: Stare fixată la reluare
     alt Contextul concordă
         G->>N: Cere verificarea nativă
         N-->>G: Verdict și dovezi
