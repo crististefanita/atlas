@@ -93,14 +93,16 @@ AI proposes changes. RAG ties the answer to cited sources, and LangGraph orders 
 <summary><strong>LangGraph diagram · ATF TS</strong></summary>
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; } .flowchart-link { stroke: #78828e !important; } .marker { fill: #78828e !important; stroke: #78828e !important; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; } .flowchart-link { stroke: #78828e !important; } .marker { fill: #78828e !important; stroke: #78828e !important; } @media (max-width: 400px) { & { margin-right: 104px !important; } }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    accTitle: Inputs to the ATF TS checkpoint
-    Git["Git commit"]
-    Run["Native evidence"]
-    Resume["Checkpoint"]
-    Git -->|pins| Resume
-    Run -->|binds to| Resume
+    accTitle: ATF TS checkpoint inputs
+    subgraph Flow[" "]
+        direction TB
+        Input["Git commit<br/>Native evidence"]
+        Resume["Checkpoint"]
+        Input -->|binds| Resume
+    end
+    style Flow fill:none,stroke:none
 ```
 
 <details>
