@@ -39,6 +39,12 @@ flowchart LR
 - RAG propune ce să verifici.
 - Proiectul decide pe dovezi.
 - LangGraph ordonează pașii pilotului.
+
+</details>
+
+<details>
+<summary>Referințe — publicare și verificare</summary>
+
 - [Publicarea bibliotecilor J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md#publication-evidence).
 - [Verificarea binarului în J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java#L90-L110).
 
@@ -73,8 +79,14 @@ flowchart LR
 - Suitele JVM folosesc direct J0.
 - Porturile folosesc punți Java.
 - UI cu Playwright sau Selenium.
+
+</details>
+
+<details>
+<summary>Referințe — runnere și biblioteci</summary>
+
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
-- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
+- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · [ATF-PY · pytest](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#technology-stack).
 - [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TS](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
 - [Proveniență J8](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [Guvernanță J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md).
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md).
@@ -184,7 +196,7 @@ Clusterul Shop preia contractul J8 în Java, C#, TypeScript și Python. Fiecare 
 | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit, Playwright și Selenium. Referința raportează direct prin ATF Reporting. |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit păstrează verdictul, iar puntea publică dovezile. [Contract de raportare](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| ATF-PY · Python (local) | pytest · Playwright/Selenium · punți Java. |
+| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest dă verdictul. Playwright și Selenium folosesc același contract UI. [Rapoarte Extent](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md) |
 | [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` rulează scenariile. Revizuirea RAG își leagă afirmațiile de dovezile native. [Strategie de testare](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
 
 <a id="games"></a>
