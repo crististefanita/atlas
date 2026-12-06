@@ -122,11 +122,11 @@ flowchart LR
 
 ## Shared libraries and executable governance
 
-| Library | Shared mechanism | Local decision |
+| Library | Role | Policy |
 | --- | --- | --- |
-| [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Neutral contracts and ports | Adapters and configuration |
-| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Executable checks and diagnostics | Active rules and thresholds |
-| [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Native evidence in Extent | Assertions and execution verdict |
+| [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracts and ports | Adapters and settings |
+| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Checks and diagnostics | Rules and thresholds |
+| [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Evidence in Extent | Assertions and verdict |
 
 <details>
 <summary>Legend — publication and local verification</summary>
@@ -146,19 +146,7 @@ flowchart LR
 
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Shared game release qualification
-    accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
-    Plan["RAG plan"]
-    Tests["Native tests"]
-    Artifact["APK + manifest"]
-    Gate["Release gate"]
-    Plan -.->|guides| Tests
-    Tests -->|give results| Gate
-    Artifact -->|identifies| Gate
-```
+![Release qualification from evidence](docs/diagrams/release-evidence.svg)
 
 <details>
 <summary>Legend — selection and release evidence</summary>
@@ -177,23 +165,7 @@ flowchart LR
 
 ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
 
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
-sequenceDiagram
-    accTitle: Resume an ATF TypeScript review
-    accDescr: The graph reads a checkpoint and checks source and evidence. Matching inputs permit native verification, and changed inputs stop the resumed review.
-    participant G as LangGraph
-    participant C as Checkpoint
-    participant N as Verifier
-    G->>C: Read saved context
-    C-->>G: Source and evidence
-    alt Inputs match
-        G->>N: Verify evidence
-        N-->>G: Native verdict
-    else Inputs changed
-        Note over G: Stop resume
-    end
-```
+![Resumable LangGraph review](docs/diagrams/langgraph-review.svg)
 
 <details>
 <summary>Legend — replay and native verdict</summary>
@@ -241,7 +213,7 @@ sequenceDiagram
 
 J8 defines the Practice Shop scenarios. Each port implements the contract and issues its verdict through its native runner. [Scenario contract](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md).
 
-| Edition | Runner | Verification |
+| Edition | Runner | Checks |
 | --- | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/README.md#run-and-understand) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) |
@@ -266,11 +238,11 @@ All four editions exercise the UI with Playwright and Selenium. Java uses ATF Re
 
 The labs show where to reuse a module, where to keep rules local, and how to verify each boundary.
 
-| Lab | What it verifies | Play | Verification |
+| Lab | Scope | Play | Evidence |
 | --- | --- | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Reusable card-table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [RAG](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) · [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
-| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsabilități) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) · [RAG](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery) · [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | Engine parity on JVM, Android and Web | [Web](https://github.com/crististefanita/chess/blob/main/README.md#play) | [Tests](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) · [RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) · [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
+| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md)<br>[RAG](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence)<br>[Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsabilități) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides)<br>[RAG](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery)<br>[Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | JVM, Android and Web parity | [Web](https://github.com/crististefanita/chess/blob/main/README.md#play) | [Tests](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md)<br>[RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context)<br>[Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
 
 <a id="status"></a>
 <a id="indicators"></a>
@@ -303,12 +275,10 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — what each step establishes</summary>
+<summary>Legend — verification ownership</summary>
 
-- The requirement defines observable behavior.
-- Live sources show current behavior.
-- External references inform local decisions.
-- Native checks produce evidence.
+- The team owns the criterion and acceptance.
+- Native suites record the verdict.
 
 </details>
 
@@ -323,16 +293,7 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 
 ## Engineering Philosophy
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":12}}}%%
-flowchart LR
-    accTitle: Two checks support an engineering decision
-    accDescr: An independent criterion guides a native probe. Control cases test governance. The observed result and the qualified evidence support the decision.
-    Criterion["Criterion"] -->|sets expectation| Native["Native probe"]
-    Native -->|reports result| Decision["Decision"]
-    Controls["Control cases"] -->|test| Governance["Governance"]
-    Governance -->|qualifies evidence| Decision
-```
+![Two checks support an engineering decision](docs/diagrams/engineering-philosophy.svg)
 
 <details>
 <summary>Legend — behavior and its verification</summary>
