@@ -216,11 +216,11 @@ Each row links to the project's documented checks or explicit test selections.
 <details>
 <summary>Release evidence</summary>
 
-| Artifact | Evidence from a lab |
-| --- | --- |
-| Receipt | [Whist · native Android verdict](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/e2e/README.md#flows) |
-| Extent | [Chess · review steps and captures](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/README.md#acceptance) |
-| Manifest | [Rentz · source commit and APK](https://github.com/crististefanita/rentz/blob/main/release/README.md#latest-qualified-edition) |
+| Lab | Receipts | Extent | Manifest |
+| --- | --- | --- | --- |
+| Whist | [Android verdicts](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/e2e/README.md#flows) | [Component reports](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/README.md#component-reports) | [Release identity](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| Rentz | [Native evidence index](https://github.com/crististefanita/rentz/blob/main/release/README.md#latest-qualified-edition) | [Extent archive index](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/reports/README.md#dovezi-de-calificare-pentru-rentz-lab-0340) | [Source and signed APK](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/README.md#rentz-lab-0340) |
+| Chess | [Execution identities](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/README.md#execution-identities-and-replacement-proofs) | [Steps and captures](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/README.md#acceptance) | [Qualification and build](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/README.md#provenance-and-offline-audit) |
 
 </details>
 
@@ -232,7 +232,7 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 | Lab | Boundary | Play | Tests | RAG | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Guide](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) | [Audit](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Guide](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) | [Audit](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/README.md) |
 | [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsibilities) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Strategy](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) | [Guide](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery) | [Audit](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
 | [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | JVM, Android and Web parity | [Web](https://github.com/crististefanita/chess/blob/main/README.md#play) | [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [Guide](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) | [Audit](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
 
@@ -309,26 +309,34 @@ flowchart LR
 
 ### Set the criterion before the check
 
-State the expected outcome and what observation would disprove it before the test runs. The scenario owns the expectation, the adapter records the observation, and the runner records the verdict. Keep confirmed defects as reproducible regressions. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict).
+- **Criterion.** Define the expected behavior and what would disprove it.
+- **Observation.** Keep the expectation in the scenario. The adapter records what happened.
+- **Verdict.** Compare observation with expectation. The runner records the result.
+
+[ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict).
 
 <a id="governance-and-reuse"></a>
 
 ### Test the rules that qualify results
 
-Qualify shared controls with accepted, rejected and corrected cases. The consumer verifies the loaded publication and applies its own policy. A shared Shop criterion survives changes in language or browser provider, with original evidence from each runner. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication) · [Local verification](#platforma-atf) · [The four Shop editions](#automatizare).
+- **Rule.** Test an accepted case, a rejected case and the correction. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication).
+- **Reuse.** The owner qualifies the package. The consumer verifies the version in use and applies local policy. [Local verification](#platforma-atf).
+- **Portability.** Shop shares a criterion across languages. Each runner records its own verdict. [The four Shop editions](#automatizare).
 
 <a id="learning-and-authority"></a>
 
 ### Decide from evidence and keep what you learn
 
-Link acceptance to the [revision, criterion and original evidence](#evidence-contract). Recheck that link when inputs change and carry validated corrections into the next review as cited context or a repeatable regression. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+- **Decision.** The team ties acceptance to the [revision, criterion and original evidence](#evidence-contract).
+- **Change.** Revalidate the evidence when any input changes.
+- **Learning.** Keep confirmed defects as regressions or cited cases for future AI-assisted reviews. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
 
 ### What the evidence supports
 
 - **Determinism** helps reproduce a result, including an error.
 - **Consistency** shows agreement across implementations.
-- **Validity** depends on an independent criterion and representative checks.
+- **Validity** depends on an independent criterion and on what the check can observe.
 
-Match each claim to a check that can observe it. J2 separates simulated transport from live Kafka observations. Rentz reuses Whist's table and verifies its own rules and platform behavior. Chess binds platform evidence to the exact release candidate. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Lab checks](#games) · [Release evidence](#release-evidence).
+J2 separates simulated transport from live Kafka observations. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Lab checks](#games) · [Release evidence](#release-evidence).
 
 </details>
