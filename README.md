@@ -10,15 +10,18 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 
 ## Modelul reutilizabil
 
+Urmărește traseul unei reguli de la implementare la dovezile folosite pentru verificare.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Model reutilizabil de la reguli de domeniu la dovezi
+    accDescr: Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.
     Domain["Reguli de domeniu"]
     Memory["Cod + teste"]
     Packages["Module versionate"]
     Review["RAG · LangGraph"]
-    Checks["Guvernanță + probe"]
+    Checks["Verificări"]
     Domain -->|modelează| Memory
     Memory -->|alimentează| Review
     Memory -->|produce dovezi| Checks
@@ -29,15 +32,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- [Cod și teste = memorie executabilă](#test-levels).
-- Regula fixează așteptarea.
-- Pachetele publicate sunt fixe.
-- Proprietarul califică versiunea.
-- Consumatorul verifică proveniența.
-- RAG propune ce să verifici.
-- Proiectul decide pe dovezi.
-- LangGraph ordonează pașii pilotului.
-- [Publicare și verificare](#publication-references).
+- [Codul și testele](#test-levels) fac regula executabilă. Regula stabilește rezultatul așteptat de test.
+- Producătorul califică pachetul. Consumatorul verifică exemplarul încărcat [față de pachetul publicat](#publication-references).
+- Săgeata întreruptă marchează rolul consultativ al RAG și LangGraph. Verificările proiectului stabilesc rezultatul.
 
 </details>
 
@@ -56,10 +53,13 @@ flowchart LR
 
 ## Harta modulelor
 
+Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Cadrele Java, porturile Shop și dependențele J0
+    accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
     subgraph Java["Framework-uri Java"]
         J8["ATF J8"]
         Peers["ATF AI · J1 · J2"]
@@ -125,7 +125,7 @@ flowchart LR
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Verificări executabile și diagnostice | Reguli active și praguri |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Dovezi native în Extent | Aserțiuni și verdictul execuției |
 
-J8 verifică JAR-ul și POM-ul, apoi rulează profilul propriu prin JUnit. Diagnosticul indică regula și locul abaterii. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md#verifiable-contract) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
+J8 verifică JAR-ul și POM-ul publicate, inclusiv ce JAR a încărcat runnerul. Integrarea JUnit execută profilul local și raportează regula, calea și motivul constatării. O rădăcină greșită, un inventar obligatoriu gol sau o regulă obligatorie nerulată blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md#verifiable-contract) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
@@ -134,26 +134,28 @@ J8 verifică JAR-ul și POM-ul, apoi rulează profilul propriu prin JUnit. Diagn
 
 ### Schema comună de release
 
+Poarta de release citește recepțiile native și verifică identitatea candidatului pe care îl susțin.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Calificarea livrării pe baza dovezilor
+    accDescr: RAG orientează selecția testelor. Recepțiile native și manifestul APK-ului furnizează intrările pentru poarta proiectului.
     Plan["Plan RAG"]
     Tests["Probe native"]
     Artifact["APK + manifest"]
     Gate["Poarta de release"]
     Plan -.->|orientează| Tests
-    Tests -->|emit dovezi| Gate
-    Artifact -->|se verifică| Gate
+    Tests -->|dau rezultate| Gate
+    Artifact -->|identifică| Gate
 ```
 
 <details>
 <summary>Legendă — selecție și dovezi</summary>
 
-- RAG orientează selecția.
-- Probele native emit recepții.
-- [Manifestul identifică APK-ul](#release-evidence).
-- Poarta califică livrarea.
+- Săgeata întreruptă marchează recomandarea de selecție. Fiecare proiect aplică propria politică de selecție.
+- Poarta confruntă recepțiile rulărilor native cu buildul identificat în [dovezile de release](#release-evidence).
+- Poarta verifică ambele intrări înaintea calificării.
 - [Release Whist](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Release Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
 - [Release Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Revizuire TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
 - [Probe pe patru niveluri](#test-levels).
@@ -162,33 +164,32 @@ flowchart LR
 
 ### Revizuire reluabilă cu LangGraph
 
+ATF TypeScript ilustrează o revizuire în mod citire care pornește dintr-un checkpoint existent și returnează rezultatul verificatorului nativ.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
 sequenceDiagram
-    accTitle: Revizuire reluabilă cu verificare nativă
+    accTitle: Reluarea unei revizuiri ATF TypeScript
+    accDescr: Graful citește checkpointul și confruntă sursa și dovezile. Intrările care coincid permit verificarea nativă. O schimbare oprește reluarea.
     participant G as LangGraph
     participant C as Checkpoint
-    participant N as Control nativ
-    G->>C: Fixează sursa, planul și dovezile
-    C-->>G: Stare fixată la reluare
-    alt Contextul concordă
-        G->>N: Cere verificarea nativă
-        N-->>G: Verdict și dovezi
-    else Contextul s-a schimbat
-        G->>G: Reface planul
+    participant N as Verificator
+    G->>C: Citește contextul
+    C-->>G: Sursă și dovezi
+    alt Intrări identice
+        G->>N: Verifică dovezile
+        N-->>G: Verdict nativ
+    else Intrări schimbate
+        G->>G: Oprește reluarea
     end
 ```
 
 <details>
 <summary>Legendă — reluare și verdict nativ</summary>
 
-- Checkpointul leagă intrările.
-- La reluare se verifică intrările.
-- Intrările noi cer alt plan.
-- Controlul nativ emite verdictul.
-- [Reluarea cu dovezi în ATF TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review).
-- [Reluarea etapelor Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
-- [Exemple de dovezi de release](#release-evidence).
+- **ATF TS** oprește reluarea dacă s-au schimbat revizia Git, citările sau dovezile. Verificatorul transmite [revizuirii](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review) verdictul nativ.
+- **Whist** reutilizează recepțiile admise în [recuperarea opțională a verdictului](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate). Runnerul și evaluatorul își păstrează responsabilitățile.
+- **Chess** confruntă recepțiile cu planul JVM ordonat [în pilotul consultativ](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot). `ReleaseGate` deține calificarea și publicarea.
 
 </details>
 
@@ -280,8 +281,6 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 ## Lecții de proiectare
 
-**Păstrează contractul între adaptoare.** J8 rulează aceleași scenarii cu Playwright și Selenium și înregistrează separat fiecare execuție. [Cohorta J8](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
-
-**Verifică regula cât mai aproape de cod.** Whist verifică punctajul în motor și folosește Android pentru proba de reluare a partidei. [Nivelurile de testare](#test-levels).
-
-**Leagă dovezile de execuție.** La reluare, Whist reverifică identitatea sursei și a dovezilor. Reexecută etapele ale căror dovezi au devenit invalide. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery).
+- **Păstrează contractul între adaptoare.** J8 rulează aceleași scenarii cu Playwright și Selenium și înregistrează separat fiecare execuție. [Cohorta J8](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
+- **Verifică regula cât mai aproape de cod.** Whist verifică punctajul în motor și folosește Android pentru proba de reluare a partidei. [Nivelurile de testare](#test-levels).
+- **Leagă dovezile de execuție.** Whist revalidează rularea și intrările înaintea reluării. Pentru o rulare admisă, recuperarea continuă etapele fără recepții acceptate. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery).

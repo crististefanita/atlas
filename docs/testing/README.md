@@ -60,6 +60,10 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 | Comenzile de reluare restrâng tabla Chess | Folosește un ecran compact și mărește textul explicației. Verifică dacă tabla rămâne pătrată și își păstrează dimensiunea alocată. Pornește de la `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare`. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Deschide reluarea pe profilul afectat când se schimbă resursele native sau tratarea interacțiunii. |
 | Analiza finală din Chess reia o căutare salvată | Restaurează analiza salvată și verifică dacă solicită doar calculele rămase. O cerere repetată pentru un calcul deja terminat trebuie să pice testul. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Rulează proba semnată când verifici repornirea procesului sau furnizorul livrat în APK. |
 
+### Compară execuțiile aceluiași contract
+
+ATF J8 rulează aceleași scenarii Shop cu Playwright și Selenium. Confruntă clasa, metoda, revizia sursei și perimetrul declarat înainte de a compara rezultatele. Citește rezultatul nativ al fiecărui motor și folosește Extent ca să găsești comparațiile care îl susțin. [Strategia J8](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
+
 ### Mută o verificare la un nivel inferior
 
 1. Păstrează datele de test, rezultatul așteptat stabilit independent și un caz negativ care eșuează din motivul urmărit. Consemnează identificatorii selecțiilor veche și nouă pentru revizuire.
@@ -91,6 +95,7 @@ flowchart LR
 
 | Proiect | Ce produce fluxul | Cine decide acceptanța |
 | --- | --- | --- |
+| Whist Lab | Pilotul opțional compară traseele. Recuperarea opțională a verdictului coordonează etapele existente de admitere și evaluare după validarea rulării și a recepțiilor. | Runnerul nativ deține execuția, iar evaluatorul existent deține verdictul de release. [Orchestrarea Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
 | ATF TypeScript | Checkpointul leagă citările Git și dovezile. Reluarea revalidează intrările și returnează rezultatul verificatorului nativ. | Verificatorul nativ furnizează `PASS` sau `BLOCKED`. [Contractul RAG și al revizuirii](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review) |
 | Chess Lab | Pilotul reconciliază planul JVM ordonat și receipt-urile. `RECEIPTS_MATCHED` descrie reconcilierea consultativă. | `ReleaseGate` deține calificarea și publicarea. [Pilotul LangGraph Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
@@ -135,7 +140,7 @@ Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selec
 | Întrebare | Verificare |
 | --- | --- |
 | Au rulat verificările cerute? | Compară identificatorii cazurilor cerute și executate. Consemnează blocajele și omisiunile împreună cu motivul. |
-| Raportul reprezintă acea rulare? | Confruntă recepția, hash-ul raportului și rezultatele cazurilor. Deschide HTML-ul publicat și verifică accesul la comparații, detalii și capturile originale promise. |
+| Raportul reprezintă acea rulare? | Confruntă recepția, hash-ul raportului și rezultatele cazurilor. Deschide HTML-ul publicat și verifică accesul la comparații, detalii și capturile originale promise. [Auditul unui motor J8](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/Results.md#read-one-engine-report) |
 | Artefactul publicat este cel calificat? | Urmează indexul de release până la artefactul și recepția exacte. Confirmă hash-ul, platforma și varianta pentru care s-a consemnat rezultatul. |
 
 Reconstruirea raportului păstrează identitatea execuției originale. Numără o singură dată cazul care apare în mai multe prezentări ale aceleiași rulări. Înregistrează explicit eșecurile, blocajele și verificările nerulate.
