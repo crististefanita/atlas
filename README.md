@@ -14,17 +14,29 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 Follow a rule from the code that implements it to the evidence used to verify it.
 
-![Reusable model from business rules to verifiable evidence](docs/diagrams/verification-model.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Reusable model from business rules to verifiable evidence
+    Domain["Business rules"]
+    Memory["Code + tests"]
+    Packages["Versioned modules"]
+    Review["RAG · LangGraph"]
+    Checks["Governance gate"]
+    Domain -->|shapes| Memory
+    Memory -->|feeds| Review
+    Memory -->|produces proof| Checks
+    Packages -->|supply rules| Checks
+    Review -.->|advises| Checks
+```
 
 <details>
 <summary>Legend — ownership and evidence</summary>
 
-- [Code and tests](#test-levels) make the rule executable.
-- The rule defines the expected result.
-- The producer qualifies the package.
-- The consumer verifies [the loaded package](#publication-references).
-- RAG and LangGraph provide advice.
-- Project checks establish the result.
+- Business rules define what [code and tests](#test-levels) make executable.
+- [J0 qualifies shared modules](#publication-references).
+- Consumers verify the modules they load.
+- [RAG guides review](#rag-langgraph). Native evidence supports the project's decision.
 
 </details>
 
@@ -49,7 +61,6 @@ Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Java peers, Shop ports, and J0 dependencies
-    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
     subgraph Java["Java frameworks"]
         J8["ATF J8"]
         Peers["ATF AI · J1 · J2"]
@@ -64,40 +75,37 @@ flowchart LR
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
 
-- [J8, J1 and ATF AI are Java peers](#java-examples).
-- J2 covers messaging integration.
-- [J8 is the Shop port reference](#automatizare).
-- JVM suites use selected J0 JARs.
-- Ports call J0 via Java bridges.
-- Playwright or Selenium for UI.
-- [Runtimes and library sources](#runtime-references).
-
-</details>
-
-<a id="runtime-references"></a>
-
-<details>
-<summary>References — runtimes and libraries</summary>
-
-- [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
-- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · [ATF-PY · pytest](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack).
-- [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/README.md#technology-stack) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/README.md#operational-boundary).
-- [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/README.md) · [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy).
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md).
+- [Java frameworks](#java-examples) consume selected J0 libraries.
+- [Shop ports](#runtime-references) use a JVM reporting bridge.
+- The dashed arrow points to the [J8 scenario contract](#automatizare).
 
 </details>
 
 <a id="java-examples"></a>
 
 <details>
-<summary>Java examples</summary>
+<summary>Java frameworks</summary>
 
-| Java framework | Role in the ecosystem |
+| Project | Role in the ecosystem |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop. JUnit runs the same UI contract with Playwright and Selenium. |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API verification with separate contracts, adapters, and evidence. [Architecture](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Application-owned Shop and AutoEx contracts for API and UI journeys. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate tests on simulated transport and a separate observer for live Kafka. [Scope](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#limite-curente-ale-scaffold-ului) |
+| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop with JUnit, Playwright and Selenium. |
+| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API checks with separate contracts, adapters and evidence. |
+| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | UI and API journeys owned by the Shop and AutoEx suites. |
+| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate on simulated transport with a separate live Kafka observer. |
+
+</details>
+
+<a id="runtime-references"></a>
+
+<details>
+<summary>Shop ports and shared libraries</summary>
+
+| Project | Role in the ecosystem |
+| --- | --- |
+| [ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | .NET port of Shop. NUnit records the verdict and the JVM bridge publishes Extent. |
+| [ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript port of Shop. Node records the verdict and LangGraph can replay the review. |
+| [ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | Python port of Shop. pytest records verdicts for Playwright and Selenium runs. |
+| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) | Owns and publishes shared Java contracts, governance and reporting. |
 
 </details>
 
@@ -107,7 +115,7 @@ flowchart LR
 
 ## Shared libraries and executable governance
 
-| Library | Role | Policy |
+| Library | Shared mechanism | Local policy |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracts and ports | Adapters and settings |
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Checks | Rules and thresholds |
@@ -116,9 +124,9 @@ flowchart LR
 <details>
 <summary>Legend — publication and local verification</summary>
 
-- [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries. Each consumer verifies the version it uses and applies its own policy.
-- J8 verifies the shared library and runs its local profile through JUnit. Diagnostics identify the rule, location and reason.
-- A wrong root, missing inventory or unexecuted rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+- [J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries.
+- [J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) verifies the package and runs its local policy.
+- Diagnostics identify the rule, location and reason.
 
 </details>
 
@@ -131,18 +139,26 @@ flowchart LR
 
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
-![Release qualification from evidence](docs/diagrams/release-evidence.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Shared game release qualification
+    Plan["RAG plan"]
+    Tests["Native tests"]
+    Artifact["APK + manifest"]
+    Gate["Release gate"]
+    Plan -.->|guides| Tests
+    Tests -->|emit proof| Gate
+    Artifact -->|is checked| Gate
+```
 
 <details>
 <summary>Legend — selection and release evidence</summary>
 
-- RAG suggests what to verify.
-- Each project applies its selection policy.
-- The gate matches receipts to the build.
-- [Release evidence](#release-evidence) identifies the build.
-- [Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery).
-- [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary).
-- [Tests at four levels](#test-levels).
+- RAG suggests the checks for each change.
+- [Native suites](#test-levels) issue receipts.
+- The [manifest](#release-evidence) identifies the commit and APK.
+- The release gate matches the receipts to that candidate.
 
 </details>
 
@@ -150,16 +166,31 @@ The release gate reads the native receipts and checks the identity of the candid
 
 ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
 
-![Resumable LangGraph review](docs/diagrams/langgraph-review.svg)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: Resumable review with native verification
+    participant G as LangGraph
+    participant C as Checkpoint
+    participant N as Native check
+    G->>C: Pin source, plan and evidence
+    G->>C: Resume the review
+    C-->>G: Pinned state
+    alt Inputs match
+        G->>N: Request native verification
+        N-->>G: Verdict and evidence
+    else Inputs changed
+        G->>G: Build a fresh plan
+    end
+```
 
 <details>
 <summary>Legend — replay and native verdict</summary>
 
-- [ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) rechecks the revision, citations and evidence.
-- The native verifier issues the verdict.
-- [Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) resumes stages using admitted receipts.
-- [Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) reconciles the JVM plan and receipts.
-- ReleaseGate owns qualification and publication.
+- The checkpoint binds source, citations and evidence.
+- Replay checks those inputs again.
+- Changed inputs stop replay and require a fresh checkpoint.
+- The [native verifier](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) issues the verdict.
 
 </details>
 
@@ -198,7 +229,7 @@ ATF TypeScript illustrates a read-only review that resumes from an existing chec
 
 J8 defines the Practice Shop scenarios. Each port implements the contract and issues its verdict through its native runner. [Scenario contract](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md).
 
-| Edition | Runner | Checks |
+| Edition | Runner | Tests and reports |
 | --- | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/README.md#run-and-understand) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) |
@@ -223,7 +254,7 @@ All four editions exercise the UI with Playwright and Selenium. Java uses ATF Re
 
 The labs show where to reuse a module, where to keep rules local, and how to verify each boundary.
 
-| Lab | Scope | Play | Evidence |
+| Lab | Verified boundary | Play | Verification |
 | --- | --- | --- | --- |
 | [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md)<br>[RAG](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence)<br>[Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
 | [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsabilități) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides)<br>[RAG](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery)<br>[Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
@@ -243,7 +274,21 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
-![ATF requirements, local calibration and verification](docs/diagrams/atf-change.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: ATF requirements, local calibration and verification
+    accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
+    Requirement["Requirement"]
+    Live["Code · tests · README"]
+    Reference["External references"]
+    Change["Local change"]
+    Proof["Tests + governance"]
+    Requirement -->|check against| Live
+    Reference -.->|calibrate| Live
+    Live -->|HITL approves| Change
+    Change -->|runs| Proof
+```
 
 <details>
 <summary>Legend — verification ownership</summary>
