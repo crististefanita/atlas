@@ -1,33 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="159" viewBox="0 0 330 159" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="168" viewBox="0 0 330 168" role="img" aria-labelledby="title description">
   <title id="title">Model reutilizabil de la reguli de domeniu la dovezi</title>
-  <desc id="description">Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.</desc>
+  <desc id="description">Regulile modelează codul și testele. Ele alimentează RAG și LangGraph și produc dovezi. Modulele versionate furnizează controalele. Revizuirea AI recomandă ce să verificăm.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+      <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
     </marker>
   </defs>
   <style>
-    .background { fill: #f7f9fc; }
-    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
-    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .background { fill: #fafafa; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
     .node { font-size: 13px; font-weight: 650; }
-    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      rect:not(.background) { fill: #303030; stroke: #929292; }
+      .route { stroke: #b9b9b9; }
+      .arrow { fill: #b9b9b9; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+    rect.framework-group { fill: none; stroke-dasharray: 4 3; }
   </style>
-  <rect class="background" width="330" height="159" rx="8"/>
-  <path class="route" d="M117 27 C158 27 174 72 220 72"/>
-  <text class="edge" x="167" y="26">dovedesc</text>
-  <path class="route" d="M117 80 H220"/>
-  <text class="edge" x="169" y="75">oferă reguli</text>
-  <path class="route advisory" d="M117 133 C158 133 174 88 220 88"/>
-  <text class="edge" x="168" y="135">propune</text>
-  <rect x="9" y="8" width="108" height="38" rx="6"/>
-  <text class="node" x="63" y="32">Reguli + teste</text>
-  <rect x="9" y="61" width="108" height="38" rx="6"/>
-  <text class="node" x="63" y="85">Biblioteci</text>
-  <rect x="9" y="114" width="108" height="38" rx="6"/>
-  <text class="node" x="63" y="138">Revizuire AI</text>
-  <rect x="221" y="61" width="100" height="38" rx="6"/>
-  <text class="node" x="271" y="85">Verificări</text>
+  <rect class="background" width="330" height="168" rx="8"/>
+  <path class="route" d="M100 28 H117"/>
+  <path class="route" d="M165 46 V59"/>
+  <path class="route" d="M210 27 L229 69"/>
+  <path class="route advisory" d="M210 80 H229"/>
+  <path class="route" d="M210 137 L229 92"/>
+  <text class="edge" x="239" y="47">dovezi</text>
+  <text class="edge" x="241" y="124">reguli</text>
+  <rect x="10" y="10" width="90" height="36" rx="4"/>
+  <text class="node" x="55" y="25">Reguli de</text>
+  <text class="node" x="55" y="39">domeniu</text>
+  <rect x="120" y="10" width="90" height="36" rx="4"/>
+  <text class="node" x="165" y="32">Cod + teste</text>
+  <rect x="120" y="62" width="90" height="36" rx="4"/>
+  <text class="node" x="165" y="77">RAG</text>
+  <text class="node" x="165" y="91">LangGraph</text>
+  <rect x="120" y="119" width="90" height="37" rx="4"/>
+  <text class="node" x="165" y="134.5">Module</text>
+  <text class="node" x="165" y="148.5">versionate</text>
+  <rect x="232" y="62" width="88" height="36" rx="4"/>
+  <text class="node" x="276" y="84">Verificare</text>
 </svg>

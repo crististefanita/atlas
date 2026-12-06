@@ -1,33 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="151" viewBox="0 0 330 151" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="159" viewBox="0 0 330 159" role="img" aria-labelledby="title description">
   <title id="title">Cadrele Java, porturile Shop și dependențele J0</title>
-  <desc id="description">Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.</desc>
+  <desc id="description">J8, ATF AI, J1 și J2 sunt cadre Java. Suitele lor consumă J0. Porturile Shop folosesc punți către J0 și urmează contractul de scenarii J8.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+      <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
     </marker>
   </defs>
   <style>
-    .background { fill: #f7f9fc; }
-    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
-    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .background { fill: #fafafa; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
     .node { font-size: 13px; font-weight: 650; }
-    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      rect:not(.background) { fill: #303030; stroke: #929292; }
+      .route { stroke: #b9b9b9; }
+      .arrow { fill: #b9b9b9; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+    rect.framework-group { fill: none; stroke-dasharray: 4 3; }
   </style>
-  <rect class="background" width="330" height="151" rx="8"/>
-  <path class="route" d="M114 31 H216"/>
-  <text class="edge" x="165" y="26">folosesc</text>
-  <path class="route" d="M114 110 C159 110 169 44 216 44"/>
-  <text class="edge" x="167" y="73">prin punte</text>
-  <path class="route advisory" d="M114 121 H216"/>
-  <text class="edge" x="165" y="117">urmează</text>
-  <rect x="9" y="13" width="105" height="38" rx="6"/>
-  <text class="node" x="61.5" y="37">Suite Java</text>
-  <rect x="9" y="98" width="105" height="38" rx="6"/>
-  <text class="node" x="61.5" y="122">Porturi Shop</text>
-  <rect x="217" y="13" width="104" height="38" rx="6"/>
-  <text class="node" x="269" y="37">ATF J0</text>
-  <rect x="217" y="98" width="104" height="38" rx="6"/>
-  <text class="node" x="269" y="122">Scenarii J8</text>
+  <rect class="background" width="330" height="159" rx="8"/>
+  <rect class="framework-group" x="8" y="9" width="116" height="91" rx="4"/>
+  <text class="edge" x="66" y="24">Java</text>
+  <path class="route" d="M124 52 H218"/>
+  <path class="route" d="M267 110 V80"/>
+  <path class="route advisory" d="M188 124 L121 46"/>
+  <text class="edge" x="169" y="46">consumă</text>
+  <text class="edge" x="292" y="95">punți</text>
+  <text class="edge" x="150" y="112">Shop</text>
+  <rect x="14" y="31" width="104" height="24" rx="4"/>
+  <text class="node" x="66" y="47">ATF J8</text>
+  <rect x="14" y="65" width="104" height="25" rx="4"/>
+  <text class="node" x="66" y="81.5">ATF AI · J1 · J2</text>
+  <rect x="221" y="38" width="98" height="39" rx="4"/>
+  <text class="node" x="270" y="61.5">ATF J0</text>
+  <rect x="188" y="110" width="131" height="38" rx="4"/>
+  <text class="node" x="253.5" y="133">C# · TS · ATF-PY</text>
 </svg>

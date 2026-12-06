@@ -14,22 +14,7 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 
 Urmărește traseul unei reguli de la implementare la dovezile folosite pentru verificare.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Model reutilizabil de la reguli de domeniu la dovezi
-    accDescr: Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.
-    Domain["Reguli de domeniu"]
-    Memory["Cod + teste"]
-    Packages["Module versionate"]
-    Review["RAG · LangGraph"]
-    Checks["Verificări"]
-    Domain -->|modelează| Memory
-    Memory -->|alimentează| Review
-    Memory -->|produce dovezi| Checks
-    Packages -->|oferă reguli| Checks
-    Review -.->|propune| Checks
-```
+![Model reutilizabil de la reguli de domeniu la dovezi](docs/diagrams/verification-model.svg)
 
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
@@ -60,21 +45,7 @@ flowchart LR
 
 Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Cadrele Java, porturile Shop și dependențele J0
-    accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
-    subgraph Java["Framework-uri Java"]
-        J8["ATF J8"]
-        Peers["ATF AI · J1 · J2"]
-    end
-    Ports["C# · TS · ATF-PY"]
-    J0["ATF J0"]
-    Java -->|consumă| J0
-    Ports -->|prin punți| J0
-    Ports -.->|reper Shop| J8
-```
+![Cadrele Java, porturile Shop și dependențele J0](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legendă — cadre Java și porturi Shop</summary>
@@ -125,7 +96,7 @@ flowchart LR
 | Bibliotecă | Rol | Politică |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracte și porturi | Adaptoare și setări |
-| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Reguli și diagnostic | Reguli și praguri |
+| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Verificări | Reguli și praguri |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Dovezi în Extent | Aserțiuni și verdict |
 
 <details>
@@ -258,21 +229,7 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 AI-ul pornește de la revizia curentă a proiectului. RAG găsește sursele relevante, iar LangGraph poate păstra revizia, planul și dovezile. Prin revizuire umană (HITL), echipa clarifică așteptările înainte de schimbarea implementării.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Cerințe ATF, calibrare locală și verificare
-    accDescr: Cerința se confruntă cu codul, testele și documentația live. Reperele externe ajută calibrarea în regim de citire. Echipa aprobă schimbarea locală, apoi testele și guvernanța o verifică.
-    Requirement["Cerință"]
-    Live["Cod · teste · README"]
-    Reference["Repere externe"]
-    Change["Schimbare locală"]
-    Proof["Probe + guvernanță"]
-    Requirement -->|verificăm în| Live
-    Reference -.->|calibrează| Live
-    Live -->|HITL aprobă| Change
-    Change -->|trece prin| Proof
-```
+![Cerințe ATF, calibrare locală și verificare](docs/diagrams/atf-change.svg)
 
 <details>
 <summary>Legendă — responsabilitatea verificării</summary>
