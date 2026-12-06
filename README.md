@@ -181,30 +181,23 @@ Leagă fiecare constatare de revizia sursei, de rezultatul așteptat și de dova
 <a id="nivelurile-de-testare"></a>
 
 <details>
-<summary>Niveluri de testare · exemple pe proiect</summary>
+<summary>Strategii de testare pe proiect</summary>
 
-Fiecare celulă arată un exemplu documentat, o selecție sau starea verificării. La același nivel pot exista mai multe tipuri de probe și suite. Vezi [modelul comun de testare](docs/testing/README.md#model-comun-de-testare) și ghidurile proiectelor pentru perimetru și selecție.
+`ATF_TestingStrategy.md` este numele canonic. Unde numele urmează să fie adoptat, indexul trimite la ghidul curent. Fiecare proiect își documentează nivelurile, selecțiile și dovezile.
 
-**Framework-uri și biblioteci ATF**
-
-| Proiect | Unitar | Componente | Integrare | E2E |
-| --- | --- | --- | --- | --- |
-| ATF J8 | [Configurare](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-core/README.md#verificare) | [Cont și checkout](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/README.md#dovezi-de-componentă-pentru-cont-și-checkout) | [Lansare JUnit](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-junit/README.md#responsabilitate) | [Catalog și achiziții](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#selecția-existentă-a-aplicației) |
-| ATF C# | [Configurare](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-core/README.md#at-a-glance) | [Cont și checkout](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-shop/README.md#dovezi-de-componentă-pentru-cont-și-checkout) | [Punte Java de raportare](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-reporting/README.md#at-a-glance) | [Identitatea din catalog](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#catalogul-rapoartelor) |
-| ATF TypeScript | [Reguli de configurare](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#test-coverage) | [Pagină locală în browser](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#alege-motorul) | [Publicare raport prin JVM](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-reporting/README.md#limita-operațională) | [Cumpărături Shop](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#califică-cele-cinci-cazuri-de-cumpărare-shop) |
-| ATF Python | [Bugete invalide](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă) | [Pagină locală în browser](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#selecții-cu-browser) | [Punte Java și audit](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#verificare-automată) | [Catalog și achiziții](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#catalogul-rapoartelor) |
-| ATF J0 | [Reguli de execuție](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md#teste) | [Contracte de randare](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#alege-nivelul-dovezii) | [Consumator JAR publicat](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#gate-ul-bibliotecii-distribuite) | [Achiziție în browser](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-test-practice-shop/README.md#variantele-e2e) |
-| ATF AI | [Registrul de furnizori](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-core/src/main/java/com/ui/engine/README.md#verificare) | [Validarea produsului](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-tests/README.md#package-map) | [Trafic HTTP din browser](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-playwright/README.md#verificare) | [Scenarii UI la cerere](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-tests/README.md#execution) |
-| ATF J1 | [Reguli API](https://github.com/crististefanita/atf_j1/blob/main_RO/atf-test-practice-shop/README.md#verificare-rapidă) | [Suită Shop locală](https://github.com/crististefanita/atf_j1/blob/main_RO/atf-test-practice-shop/docs/api/README.md#cum-se-verifică-modulul) | [Contract Shop HTTP live](https://github.com/crististefanita/atf_j1/blob/main_RO/atf-test-practice-shop/docs/api/README.md#boundary-ul-probelor-api) | [Achiziții cu și fără cont](https://github.com/crististefanita/atf_j1/blob/main_RO/atf-test-practice-shop/docs/journeys/README.md#variantele-e2e) |
-| ATF J2 | [Istoricul convergenței](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#istoricul-convergenței--snapshot-terminal) | [Mock și SQL încorporat](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#verificare-și-navigare) | [Observator Kafka și SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#live-și-sql-generic--intrări-curente) | [Saga nedemonstrată](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
-
-**Laboratoare de arhitectură**
-
-| Proiect | Unitar | Componente | Integrare | E2E |
-| --- | --- | --- | --- | --- |
-| Whist | [Reguli de punctaj](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/game-core/src/test/README.md#colecții-și-oracole) | [Editarea numelui](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/atf-card-table-ui/src/test/README.md#pe-scurt) | [Biblioteci comune](https://github.com/crististefanita/whist/blob/main_RO/atf-tests/src/test/README.md#cum-se-aleg-probele) | [Reluare pe APK semnat](https://github.com/crististefanita/whist/blob/main_RO/atf-test-android/src/test/java/atf/android/e2e/release/README.md#pe-scurt) |
-| Rentz | [Reguli de levată](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/game-core/README.md#contracte) | [Reluarea sesiunii](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/app/README.md#verificare) | [Adopția binarelor UI comune](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#pe-scurt) | [Mâini și istoric pe Android](https://github.com/crististefanita/rentz/blob/main_RO/atf-tests/README.md#acceptanța-android-locală) |
-| Chess | [Scor la remiză](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/README.md#verificări-de-conservare) | [Recuperarea arhivei](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/README.md#acoperirea-persistenței) | [Paritate JVM și Web](https://github.com/crististefanita/chess/blob/main_RO/web/README.md#build-și-verificare) | [Reluare Game Review](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#reluarea-game-review-pe-android-și-web) |
+| Proiect | Strategie |
+| --- | --- |
+| ATF J8 | [Ghid curent](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#alege-nivelul-care-poate-observa-eșecul) |
+| ATF C# | [Ghid curent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Testing.md#separă-nivelurile-de-dovadă) |
+| ATF TypeScript | [Ghid curent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#test-coverage) |
+| ATF Python | [Ghid curent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă) |
+| ATF J0 | [Ghid curent](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_Testing_Guide.md#alegerea-nivelului) |
+| ATF AI | [Ghid curent](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/Testing.md#framework-testing) |
+| ATF J1 | [Ghid curent](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/README.md#alegerea-după-risc) |
+| ATF J2 | [Perimetrul probelor](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
+| Whist | [Ghid curent](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md#strategia-comună) |
+| Rentz | [ATF_TestingStrategy.md](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md#alegerea-nivelului) |
+| Chess | [Ghid curent](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) |
 
 </details>
 
@@ -270,8 +263,8 @@ flowchart LR
 <summary>Pași și repere</summary>
 
 1. **Criteriu.** Consemnează în feedback diferența observată, responsabilul și un criteriu de acceptanță observabil.
-2. **Plan cu surse.** Fixează revizia și citează codul, aserțiunile și README-ul. Clarifică diferențele cu proprietarul înainte de implementare.
-3. **Dovezi native.** Reproduce problema cu un test la [nivelul de testare](#test-levels) potrivit. Actualizează local codul, testele și README-ul unde este cazul, apoi rulează regresia afectată și cazul negativ relevant. Păstrează verdictul nativ și raportul Extent când suita îl emite.
+2. **Plan cu surse.** Consemnează [contextul de inginerie](#engineering-context) și citează codul, aserțiunile și README-ul. Clarifică diferențele cu proprietarul înainte de implementare.
+3. **Dovezi native.** Reproduce problema cu un test la nivelul ales conform [strategiei de testare](#test-levels). Actualizează local codul, testele și README-ul unde este cazul, apoi rulează regresia afectată și cazul negativ relevant. Păstrează verdictul nativ și raportul Extent când suita îl emite.
 4. **Decizie.** Aplică guvernanța locală și consemnează revizia acceptată prin [revizuirea umană](#philosophy) înainte de a închide feedback-ul.
 
 Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau revizia folosită. Propunerile pentru un mecanism comun merg la proprietar, iar consumatorul preia versiunea calificată. [Regulile comune J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#mecanisme-și-politică-locală) · [Corespondența schimbare–dovadă în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa) · [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback).
@@ -302,6 +295,18 @@ flowchart LR
 
 <details>
 <summary>Principii și exemple</summary>
+
+<a id="engineering-context"></a>
+
+### Contextul
+
+Contextul oferă AI-ului, autorilor testelor și echipei aceleași repere.
+
+- **Perimetru.** Precizează cerința, revizia sursei și platforma.
+- **Constrângeri.** Citează contractele și versiunile comune aplicabile.
+- **Dovezi.** Separă observațiile, ipotezele și verificările rămase.
+
+Actualizează contextul când se schimbă o intrare. [Sursă și dovezi](#evidence-contract).
 
 <a id="contract-și-verificare"></a>
 
