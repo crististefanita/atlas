@@ -23,7 +23,7 @@ Rulează întâi `git diff --check` în fiecare checkout. Aplică regulile J0 de
 Pornește de la comportamentul care poate fi afectat. Alege cel mai mic test care îl poate observa și derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Alegerea verificării după comportamentul afectat
     accDescr: O schimbare selectează un test focalizat sau o probă de platformă. Runnerul consemnează ce dovedește fiecare probă.
@@ -79,7 +79,7 @@ ATF J8 rulează aceleași scenarii Shop cu Playwright și Selenium. Confruntă c
 RAG recuperează contextul proiectului cu citări. LangGraph poate consemna starea revizuirii și coordona reluarea ei. Verificările proiectului furnizează rezultatul folosit la acceptanță.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 flowchart LR
     accTitle: Revizuire consultativă și calificare nativă
     accDescr: Traseul consultativ leagă sursa Git de un checkpoint. Rezultatele native ajung direct la responsabilul acceptanței.
@@ -110,6 +110,7 @@ Un checkpoint consemnează ce se poate relua. Fiecare proiect revalidează dovez
 - **Chess** compară planul JVM ordonat cu recepțiile și lasă calificarea în seama `ReleaseGate`. [Execuție și recuperare în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) · [Procesul de release Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
 
 ```mermaid
+%%{init: {"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
 stateDiagram-v2
     accTitle: Recuperarea din checkpoint
     accDescr: Recuperarea verifică intrările și recepțiile anterioare. Dovezile compatibile lasă de executat doar lucrul rămas. O diferență se tratează după politica proiectului.
