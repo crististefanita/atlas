@@ -12,16 +12,6 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 ## Reusable model
 
-Code and tests form the executable memory of an application. Published modules are fixed inputs. The producer qualifies a new version, and the consumer verifies provenance.
-
-- A rule states what to expect.
-- Tests capture that expectation.
-- RAG suggests what to check.
-- The project decides on evidence.
-
-<details>
-<summary>Diagram — executable knowledge</summary>
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
@@ -41,14 +31,16 @@ flowchart LR
 <details>
 <summary>Legend — ownership and evidence</summary>
 
-- Tests make the rule executable.
-- Producers qualify their modules.
-- Consumers pin verified versions.
+- Code + tests = executable memory.
+- A rule sets the expectation.
+- Published packages stay fixed.
+- The owner qualifies the version.
+- Consumers verify provenance.
+- RAG suggests what to check.
+- The project decides on evidence.
 - LangGraph orders pilot steps.
 - [J0 publication contract](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md#publication-evidence).
 - [J8 loaded binary check](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java#L90-L110).
-
-</details>
 
 </details>
 
@@ -57,39 +49,30 @@ flowchart LR
 
 ## Module map
 
-- J8 defines the Shop contract.
-- Playwright or Selenium runs it.
-- Ports own their scenarios.
-- Runners return the verdict.
-- J0 shares rules and reporting.
-
-<details>
-<summary>Dependency diagram</summary>
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: J8 reference, native runtimes, and shared verification libraries
-    Ports["C# · TS · ATF-PY"]
-    Bridge["Java bridges"]
-    J8["J8 · Java · JUnit"]
-    subgraph J0["ATF J0"]
-        Governance["Governance Kit"]
-        Reporting["ATF Reporting"]
+    accTitle: Java peers, Shop ports, and J0 dependencies
+    subgraph Java["Java frameworks"]
+        J8["ATF J8"]
+        Peers["ATF AI · J1 · J2"]
     end
-    Ports -.->|follow| J8
-    Ports -->|call| Bridge
-    J8 -->|uses| J0
-    Bridge -->|loads| J0
+    Ports["C# · TS · ATF-PY"]
+    J0["ATF J0"]
+    Java -->|uses| J0
+    Ports -->|via bridges| J0
+    Ports -.->|Shop model| J8
 ```
 
 <details>
-<summary>Legend — runtimes, dependencies, and governance</summary>
+<summary>Legend — Java peers and Shop ports</summary>
 
-- Dashed lines mark the reference.
-- Solid lines mark dependencies.
-- J8 uses J0 directly.
+- J8, J1 and ATF AI are Java peers.
+- J2 covers messaging integration.
+- J8 is the Shop port reference.
+- JVM suites use selected J0 JARs.
 - Ports call J0 via Java bridges.
+- Playwright or Selenium for UI.
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
 - [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
 - [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
@@ -98,9 +81,7 @@ flowchart LR
 
 </details>
 
-</details>
-
-| Framework | Role in the ecosystem |
+| Java framework | Role in the ecosystem |
 | --- | --- |
 | [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop. JUnit runs the same UI contract with Playwright and Selenium. |
 | [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API verification with separate contracts, adapters, and evidence. [Architecture](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
@@ -124,10 +105,7 @@ The governance rules are executable. A failed check identifies the rule and what
 
 ## RAG and release qualification
 
-Whist, Rentz, and Chess use RAG to guide test selection from Git changes. Each project checks its own release evidence.
-
-<details>
-<summary>Shared game release flow</summary>
+### Shared game release flow
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -149,13 +127,12 @@ flowchart LR
 - Native runs produce receipts.
 - The manifest identifies the APK.
 - The gate qualifies the release.
+- [Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
+- [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
 
 </details>
 
-</details>
-
-<details>
-<summary>Chess LangGraph pilot</summary>
+### Chess LangGraph pilot
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -175,34 +152,33 @@ flowchart LR
 - It compares the test selection.
 - It reconciles native receipts.
 - The pilot returns advice.
+- [Chess pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76).
 
 </details>
-
-</details>
-
-[Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) · [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Chess pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md)
-
-ATF TS binds citations to evidence in a checkpoint. It rechecks both on resume.
 
 ### Test levels
 
-- **Unit** · isolated rules.
-- **Component** · one contract.
-- **Integration** · module links.
-- **E2E** · a real platform flow.
+| Level | Test from a lab |
+| --- | --- |
+| Unit | [Whist · computes trick scores](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java#L10-L28) |
+| Component | [Rentz · rejects stale saves](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java#L14-L25) |
+| Integration | [Chess · JVM and Web worker parity](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java#L34-L70) |
+| E2E | [Whist · resumes game on Android](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java#L36-L40) |
 
 ### Release evidence
 
-- **Receipts** · native outcomes.
-- **Extent** · steps and captures.
-- **Manifest** · commit and APK.
-- **SHA-256** · download integrity.
+| Artifact | Evidence from a lab |
+| --- | --- |
+| Receipt | [Whist · native Android verdict](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/e2e/signed-release-smoke/execution.json) |
+| Extent | [Chess · review steps and captures](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/android-game-review.html) |
+| Manifest | [Rentz · source commit and APK](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/release-validation.json) |
+| SHA-256 | [Chess · full download digest](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/browser-download.json) |
 
 <a id="automatizare"></a>
 
 ## One Shop contract, four languages
 
-The same expectations carry across Java, C#, TypeScript, and Python. Each native runner produces its own verdict. [Shop in J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [The TypeScript port](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
+The Shop cluster carries J8’s contract across Java, C#, TypeScript, and Python. Each native runner produces its own verdict. [Shop in J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [The TypeScript port](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
 
 | Edition | Native verification |
 | --- | --- |
