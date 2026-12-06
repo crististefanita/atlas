@@ -120,15 +120,19 @@ flowchart LR
 
 ## Shared libraries and executable governance
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries. Each consumer verifies the version it uses and applies its own policy.
-
 | Library | Shared mechanism | Local decision |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Neutral contracts and ports | Adapters and configuration |
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Executable checks and diagnostics | Active rules and thresholds |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Native evidence in Extent | Assertions and execution verdict |
 
-J8 verifies the shared library and runs its local profile through JUnit. Diagnostics identify the rule, location and reason. A wrong root, an empty required inventory or an unexecuted rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+<details>
+<summary>Legend — publication and local verification</summary>
+
+- [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries. Each consumer verifies the version it uses and applies its own policy.
+- J8 verifies the shared library and runs its local profile through JUnit. Diagnostics identify the rule, location and reason. A wrong root, an empty required inventory or an unexecuted rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+
+</details>
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
