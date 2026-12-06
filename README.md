@@ -164,21 +164,21 @@ Leagă fiecare constatare de revizia sursei, de rezultatul așteptat și de dova
 <details>
 <summary>Strategii de testare pe proiect</summary>
 
-`ATF_TestingStrategy.md` este numele canonic. Unde numele urmează să fie adoptat, indexul trimite la ghidul curent. Fiecare proiect își documentează nivelurile, selecțiile și dovezile.
+Fiecare strategie stabilește perimetrul, selecția testelor și dovezile. Linkurile de artefacte deschid dosare publice de rapoarte, indexuri sau pachete de bibliotecă. Unde fișierul canonic urmează să fie publicat, rămâne linkul la ghidul curent.
 
-| Proiect | Strategie |
-| --- | --- |
-| ATF J8 | [Ghid curent](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#alege-nivelul-care-poate-observa-eșecul) |
-| ATF C# | [Ghid curent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Testing.md#separă-nivelurile-de-dovadă) |
-| ATF TypeScript | [Ghid curent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#test-coverage) |
-| ATF Python | [Ghid curent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă) |
-| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) |
-| ATF AI | [Ghid curent](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/Testing.md#framework-testing) |
-| ATF J1 | [Ghid curent](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/README.md#alegerea-după-risc) |
-| ATF J2 | [Perimetrul probelor](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
-| Whist | [Ghid curent](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md#strategia-comună) |
-| Rentz | [ATF_TestingStrategy.md](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md#alegerea-nivelului) |
-| Chess | [Ghid curent](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) |
+| Proiect | Strategie | Artefacte |
+| --- | --- | --- |
+| ATF J8 | [Ghid curent](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#alege-nivelul-care-poate-observa-eșecul) | [Rapoarte](https://github.com/crististefanita/atf_j8/tree/main_RO/artifacts/reports) |
+| ATF C# | [Ghid curent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Testing.md#separă-nivelurile-de-dovadă) | [Rapoarte](https://github.com/crististefanita/atf_CS/tree/main_RO/artifacts/reports) |
+| ATF TypeScript | [Ghid curent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#test-coverage) | [Rapoarte](https://github.com/crististefanita/atf_ts/tree/main_RO/artifacts/reports) |
+| ATF Python | [Ghid curent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă) | [Rapoarte](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
+| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j0/tree/main_RO/lib) |
+| ATF AI | [Ghid curent](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/Testing.md#framework-testing) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
+| ATF J1 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j1/tree/main_RO/lib) |
+| ATF J2 | [Perimetrul probelor](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) | [JAR/POM](https://github.com/crististefanita/atf_j2/tree/master/lib) |
+| Whist | [Ghid curent](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md#strategia-comună) | [Rapoarte de release](https://github.com/crististefanita/whist/tree/main_RO/release/0.26.0/reports) |
+| Rentz | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/tree/main_RO/release/0.34.0/reports) |
+| Chess | [Ghid curent](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) | [Rapoarte de release](https://github.com/crististefanita/chess/tree/main_RO/release/0.18.1/reports) |
 
 </details>
 
