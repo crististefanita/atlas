@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="159" viewBox="0 0 330 159" role="img" aria-labelledby="title description">
-  <title id="title">Cadrele Java, porturile Shop și dependențele J0</title>
-  <desc id="description">J8, ATF AI, J1 și J2 sunt cadre Java. Suitele lor consumă J0. Porturile Shop folosesc punți către J0 și urmează contractul de scenarii J8.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="190" viewBox="0 0 540 190" role="img" aria-labelledby="title description">
+  <title id="title">Cadrele ATF, porturile Shop și bibliotecile comune</title>
+  <desc id="description">Porturile atf_CS, atf_ts și atf_py urmează reperul Shop atf_j8 și folosesc atf_j0 prin puntea JVM. Cadrele Java folosesc la rândul lor atf_j0.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
       <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
@@ -8,12 +8,13 @@
   </defs>
   <style>
     .background { fill: #fafafa; }
-    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; stroke-width: 1; }
     .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
     text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
     .node { font-size: 13px; font-weight: 650; }
-    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    .group-title, .edge { font-size: 12px; }
+    .edge { paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
     @media (prefers-color-scheme: dark) {
       .background { fill: #181818; }
       rect:not(.background) { fill: #303030; stroke: #929292; }
@@ -22,23 +23,31 @@
       text { fill: #ededed; }
       .edge { stroke: #181818; }
     }
-    rect.framework-group { fill: none; stroke-dasharray: 4 3; }
+    rect.group { fill: none; }
   </style>
-  <rect class="background" width="330" height="159" rx="8"/>
-  <rect class="framework-group" x="8" y="9" width="116" height="91" rx="4"/>
-  <text class="edge" x="66" y="24">Java</text>
-  <path class="route" d="M124 52 H218"/>
-  <path class="route" d="M267 110 V80"/>
-  <path class="route advisory" d="M188 124 L121 46"/>
-  <text class="edge" x="169" y="46">consumă</text>
-  <text class="edge" x="292" y="95">punți</text>
-  <text class="edge" x="150" y="112">Shop</text>
-  <rect x="14" y="31" width="104" height="24" rx="4"/>
-  <text class="node" x="66" y="47">ATF J8</text>
-  <rect x="14" y="65" width="104" height="25" rx="4"/>
-  <text class="node" x="66" y="81.5">ATF AI · J1 · J2</text>
-  <rect x="221" y="38" width="98" height="39" rx="4"/>
-  <text class="node" x="270" y="61.5">ATF J0</text>
-  <rect x="188" y="110" width="131" height="38" rx="4"/>
-  <text class="node" x="253.5" y="133">C# · TS · ATF-PY</text>
+  <rect class="background" width="540" height="190" rx="8"/>
+  <rect class="group" x="10" y="15" width="140" height="126" rx="4"/>
+  <rect class="group" x="220" y="15" width="140" height="126" rx="4"/>
+  <text class="group-title" x="80" y="31">Porturi Shop</text>
+  <text class="group-title" x="290" y="31">Cadre Java</text>
+  <path class="route" d="M360 89 H430"/>
+  <path class="route" d="M80 141 V155 H400 V89 H430"/>
+  <path class="route advisory" d="M150 55 H234"/>
+  <text class="edge" x="390" y="81">folosesc</text>
+  <text class="edge" x="242" y="151">prin JVM</text>
+  <text class="edge" x="192" y="48">reper Shop</text>
+  <rect x="24" y="43" width="112" height="24" rx="4"/>
+  <rect x="24" y="73" width="112" height="24" rx="4"/>
+  <rect x="24" y="103" width="112" height="24" rx="4"/>
+  <text class="node" x="80" y="59">atf_CS</text>
+  <text class="node" x="80" y="89">atf_ts</text>
+  <text class="node" x="80" y="119">atf_py</text>
+  <rect x="234" y="43" width="112" height="24" rx="4"/>
+  <rect x="234" y="73" width="112" height="24" rx="4"/>
+  <rect x="234" y="103" width="112" height="24" rx="4"/>
+  <text class="node" x="290" y="59">atf_j8</text>
+  <text class="node" x="290" y="89">ATF_AI</text>
+  <text class="node" x="290" y="119">atf_j1 · atf_j2</text>
+  <rect x="430" y="74" width="98" height="30" rx="4"/>
+  <text class="node" x="479" y="93">atf_j0</text>
 </svg>
