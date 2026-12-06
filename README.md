@@ -181,30 +181,23 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 <a id="nivelurile-de-testare"></a>
 
 <details>
-<summary>Test levels · examples by project</summary>
+<summary>Project testing strategies</summary>
 
-Each cell introduces one documented example, test selection or status. A level can include several kinds of checks and suites. See the [common test model](docs/testing/README.md#shared-test-model) and the project guides for scope and selection.
+`ATF_TestingStrategy.md` is the canonical filename. Where that filename is pending, the index links the project’s current guide. Each project documents its test levels, selections and evidence.
 
-**ATF frameworks and libraries**
-
-| Project | Unit | Component | Integration | E2E |
-| --- | --- | --- | --- | --- |
-| ATF J8 | [Configuration](https://github.com/crististefanita/atf_j8/blob/main/atf-core/README.md#verification) | [Account and checkout](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md#account-and-checkout-component-evidence) | [JUnit launcher](https://github.com/crististefanita/atf_j8/blob/main/atf-junit/README.md#ownership) | [Catalog and purchases](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#existing-application-selection) |
-| ATF C# | [Configuration](https://github.com/crististefanita/atf_CS/blob/main/atf-core/README.md#at-a-glance) | [Account and checkout](https://github.com/crististefanita/atf_CS/blob/main/atf-shop/README.md#account-and-checkout-component-evidence) | [Java reporting bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/README.md#at-a-glance) | [Catalog identity](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#report-catalog) |
-| ATF TypeScript | [Configuration rules](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) | [Local browser fixture](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#select-an-engine) | [JVM report publication](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/README.md#operational-boundary) | [Shop purchases](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#qualify-the-five-shop-purchase-cases) |
-| ATF Python | [Invalid budgets](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) | [Local browser fixture](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#browser-selections) | [Java bridge and audit](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#automated-verification) | [Catalog and purchases](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#report-catalog) |
-| ATF J0 | [Runner rules](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md#tests) | [Report rendering contracts](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#choose-level-of-proof) | [Published JAR consumer](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#distributed-library-gate) | [Browser purchase flow](https://github.com/crististefanita/atf_j0/blob/main/atf-test-practice-shop/README.md#e2e-variants) |
-| ATF AI | [Provider registry](https://github.com/crististefanita/ATF_AI/blob/main/atf-core/src/main/java/com/ui/engine/README.md#verification) | [Product validation](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#package-map) | [Browser HTTP exchange](https://github.com/crististefanita/ATF_AI/blob/main/atf-playwright/README.md#verification) | [Opt-in UI journeys](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#execution) |
-| ATF J1 | [API rules](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/README.md#quick-verification) | [Local Shop suite](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/api/README.md#quick-verification) | [Live Shop HTTP contract](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/api/README.md#api-test-boundary) | [Guest and signed-in purchases](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/journeys/README.md#e2e-variants) |
-| ATF J2 | [Convergence history](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#istoricul-convergenței--snapshot-terminal) | [Mock and embedded SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#verificare-și-navigare) | [Kafka observer and SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#live-și-sql-generic--intrări-curente) | [Saga not demonstrated](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
-
-**Architecture labs**
-
-| Project | Unit | Component | Integration | E2E |
-| --- | --- | --- | --- | --- |
-| Whist | [Scoring rules](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/src/test/README.md#collections-and-oracles) | [Profile name input](https://github.com/crististefanita/whist/blob/main/whist-lab-app/atf-card-table-ui/src/test/README.md#overview) | [Shared binaries](https://github.com/crististefanita/whist/blob/main/atf-tests/src/test/README.md#how-to-pick-evidence) | [Resume on signed APK](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/release/README.md#overview) |
-| Rentz | [Trick rules](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md#contracts) | [Session recovery](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/app/README.md#verification) | [Shared UI binary adoption](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#at-a-glance) | [Hands and history on Android](https://github.com/crististefanita/rentz/blob/main/atf-tests/README.md#local-android-acceptance) |
-| Chess | [Draw scoring](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#preservation-checks) | [Archive recovery](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#persistence-coverage) | [JVM and Web parity](https://github.com/crististefanita/chess/blob/main/web/README.md#build-and-verification) | [Game Review restart](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#resuming-game-review-on-android-and-the-web) |
+| Project | Strategy |
+| --- | --- |
+| ATF J8 | [Current guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#select-the-layer-that-can-observe-the-failure) |
+| ATF C# | [Current guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md#keep-proof-levels-distinct) |
+| ATF TypeScript | [Current guide](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) |
+| ATF Python | [Current guide](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) |
+| ATF J0 | [Current guide](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_Testing_Guide.md#choosing-the-level) |
+| ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) |
+| ATF J1 | [Current guide](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/README.md#choose-by-risk) |
+| ATF J2 | [Test scope · RO](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
+| Whist | [Current guide](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#common-strategy) |
+| Rentz | [ATF_TestingStrategy.md](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md#choosing-a-test-level) |
+| Chess | [Current guide](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) |
 
 </details>
 
@@ -270,8 +263,8 @@ flowchart LR
 <summary>Steps and references</summary>
 
 1. **Criterion.** Record the gap, owner and observable acceptance criterion in feedback.
-2. **Cited plan.** Pin the revision and cite the code, assertions and README. Resolve disagreements with the owner before editing.
-3. **Test evidence.** Reproduce the issue with a check at the appropriate [test level](#test-levels). Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
+2. **Cited plan.** Record the [engineering context](#engineering-context) and cite the code, assertions and README. Resolve disagreements with the owner before editing.
+3. **Test evidence.** Reproduce the issue with a check at the level chosen using the [testing strategy](#test-levels). Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
 4. **Decision.** Apply local governance and record the revision accepted in [human review](#philosophy) before closing feedback.
 
 Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
@@ -302,6 +295,18 @@ flowchart LR
 
 <details>
 <summary>Principles and examples</summary>
+
+<a id="engineering-context"></a>
+
+### Context
+
+Context lets AI, test owners and reviewers work from the same facts.
+
+- **Scope.** Identify the requirement, source revision and platform.
+- **Constraints.** Cite the contracts and shared versions in force.
+- **Evidence.** Separate observations, assumptions and checks still due.
+
+Update the context when an input changes. [Source and evidence](#evidence-contract).
 
 <a id="contract-and-verification"></a>
 
