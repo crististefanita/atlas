@@ -282,38 +282,41 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Dovezi și revizuire umană
-    accDescr: Testele native consemnează comportamentul observat. Cazurile de control verifică regula de admitere. În revizuirea umană, echipa confruntă dovezile cu criteriul și decide acceptarea schimbării.
-    Native["Teste native"] -->|rezultate| HITL["HITL"]
-    Controls["Cazuri de control"] -->|verifică admiterea| HITL
+    accTitle: AI propune, ATF verifică, HITL decide
+    accDescr: AI formulează recomandări pe baza surselor citate. ATF consemnează verificările native față de criteriul convenit. În revizuirea umană, echipa confruntă propunerile cu dovezile și decide acceptarea.
+    AI["AI propune"] -.->|recomandare| HITL["HITL decide"]
+    ATF["ATF verifică"] -->|dovezi native| HITL
 ```
 
 <details>
-<summary>Legendă — dovezi și decizie</summary>
+<summary>Legendă — propunere, dovezi și decizie</summary>
 
-- Testele native consemnează comportamentul observat.
-- Cazurile de control verifică regula de admitere.
-- HITL (human-in-the-loop) înseamnă revizuire și decizie umană.
+- AI formulează propuneri pe baza surselor citate.
+- ATF verifică comportamentul și regulile de admitere.
+- HITL (human-in-the-loop) examinează probele și decide acceptarea.
 
 </details>
+
+<details>
+<summary>Principii și exemple</summary>
 
 <a id="contract-și-verificare"></a>
 
 ### Stabilește criteriul înainte de probă
 
-Descrie ce rezultat ar îndeplini cerința și ce observație ar infirma-o. Leagă criteriul de test și păstrează defectele confirmate ca regresii reproductibile. [Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Regresiile J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
+Definește rezultatul așteptat și observația care l-ar infirma înainte de rulare. Scenariul stabilește așteptarea, adaptorul consemnează observația, iar runnerul înregistrează verdictul. Păstrează defectele confirmate ca regresii reproductibile. [Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict).
 
 <a id="guvernanță-și-reutilizare"></a>
 
 ### Testează regulile de acceptare
 
-Califică regula cu un caz admis, unul respins și unul corectat. Când reutilizezi un mecanism, verifică artefactul încărcat și aplică politica proprie. Păstrează sensul contractului între runnere. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare) · [Politica locală J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Contractul Shop](#automatizare).
+Califică mecanismele comune cu cazuri admise, respinse și corectate. Consumatorul verifică pachetul încărcat și aplică politica proprie. Criteriul Shop rămâne același când se schimbă limbajul sau browserul. Fiecare runner își păstrează verdictul și dovezile rulării. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare) · [Politica locală J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Cele patru ediții Shop](#automatizare).
 
 <a id="învățare-și-autoritate"></a>
 
 ### Decide pe dovezi și păstrează ce ai învățat
 
-AI poate propune o explicație și cita sursele. Echipa verifică dacă observația susține concluzia înainte de acceptarea schimbării. Consemnează revizia, criteriul și proba nativă, astfel încât altcineva să poată audita decizia. Folosește corecțiile validate la următoarea revizuire asistată de AI. [Rolurile în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) · [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+Consemnează revizia, criteriul și proba nativă care susțin acceptarea. În ATF TS, reluarea revalidează intrările înainte și după probă. Păstrează corecțiile validate ca surse pentru următoarea revizuire sau ca regresii reproductibile. [Rolurile în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) · [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
 
 ### Ce susțin dovezile
 
@@ -321,4 +324,6 @@ AI poate propune o explicație și cita sursele. Echipa verifică dacă observa�
 - **Consistența** arată acordul dintre implementări.
 - **Validitatea** depinde de criteriul independent și de probe reprezentative.
 
-Raportează verdictul în limitele scenariilor, datelor și mediilor verificate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
+Alege proba la nivelul care poate observa comportamentul. J2 separă transportul simulat de observațiile pe Kafka real. Rentz reutilizează masa din Whist și își verifică propriile reguli și comportamentul pe platformă. Chess leagă probele de pe platformă de candidatul exact al release-ului. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Contractul mesei Rentz](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități) · [Calificarea livrării Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#calificare-și-publicare).
+
+</details>
