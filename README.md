@@ -216,11 +216,11 @@ Fiecare rând trimite la probele documentate sau la selecțiile explicite de tes
 <details>
 <summary>Dovezile de release</summary>
 
-| Artefact | Dovadă din laborator |
-| --- | --- |
-| Recepție | [Whist · verdict nativ Android](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/e2e/README.md#fluxuri) |
-| Extent | [Chess · pași și capturi](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#acceptare) |
-| Manifest | [Rentz · commit și APK](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) |
+| Laborator | Recepții | Extent | Manifest |
+| --- | --- | --- | --- |
+| Whist | [Verdicte Android](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/e2e/README.md#fluxuri) | [Rapoarte de componentă](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/README.md#rapoarte-de-componentă) | [Identitatea ediției](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
+| Rentz | [Index probe native](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) | [Index arhivă Extent](https://github.com/crististefanita/rentz/blob/main_RO/release/0.34.0/reports/README.md#dovezi-de-calificare-pentru-rentz-lab-0340) | [Sursă și APK semnat](https://github.com/crististefanita/rentz/blob/main_RO/release/0.34.0/README.md#rentz-lab-0340) |
+| Chess | [Identități de execuție](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#identitățile-execuțiilor-și-probele-înlocuitoare) | [Pași și capturi](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#acceptare) | [Calificare și build](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#proveniență-și-audit-offline) |
 
 </details>
 
@@ -232,7 +232,7 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 | Laborator | Graniță | Joacă | Teste | RAG | Dovezi |
 | --- | --- | --- | --- | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract masă comună | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) | [Audit](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
+| [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract masă comună | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) | [Audit](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/README.md) |
 | [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/README.md) | [Masă comună](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități), punctaj separat | [Web](https://github.com/crististefanita/rentz/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/README.md#ghiduri) | [Ghid](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare) | [Audit](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md) |
 | [Chess](https://github.com/crististefanita/chess/blob/main_RO/README.md) | Paritate JVM, Android și Web | [Web](https://github.com/crististefanita/chess/blob/main_RO/README.md#play) | [Strategie](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#context-consultativ) | [Audit](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#dovezi-și-arhivare) |
 
@@ -309,26 +309,34 @@ flowchart LR
 
 ### Stabilește criteriul înainte de probă
 
-Definește rezultatul așteptat și observația care l-ar infirma înainte de rulare. Scenariul stabilește așteptarea, adaptorul consemnează observația, iar runnerul înregistrează verdictul. Păstrează defectele confirmate ca regresii reproductibile. [Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict).
+- **Criteriu.** Definește rezultatul așteptat și ce l-ar infirma.
+- **Observație.** Scenariul fixează așteptarea. Adaptorul consemnează ce s-a întâmplat.
+- **Verdict.** Compară observația cu așteptarea. Runnerul consemnează rezultatul.
+
+[Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict).
 
 <a id="guvernanță-și-reutilizare"></a>
 
 ### Testează regulile de acceptare
 
-Califică mecanismele comune cu cazuri admise, respinse și corectate. Consumatorul verifică pachetul încărcat și aplică politica proprie. Criteriul Shop rămâne același când se schimbă limbajul sau browserul. Fiecare runner își păstrează verdictul și dovezile rulării. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare) · [Verificarea locală](#platforma-atf) · [Cele patru ediții Shop](#automatizare).
+- **Regulă.** Verifică un caz admis, unul respins și corecția. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare).
+- **Reutilizare.** Proprietarul califică pachetul. Consumatorul verifică versiunea și aplică politica locală. [Verificarea locală](#platforma-atf).
+- **Portabilitate.** Shop păstrează criteriul în toate limbajele. Fiecare runner înregistrează propriul verdict. [Cele patru ediții Shop](#automatizare).
 
 <a id="învățare-și-autoritate"></a>
 
 ### Decide pe dovezi și păstrează ce ai învățat
 
-Leagă acceptarea de [revizie, criteriu și dovada originală](#evidence-contract). Reverifică legătura când se schimbă intrările. Păstrează corecțiile validate ca surse pentru următoarea revizuire sau ca regresii reproductibile. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+- **Decizie.** Echipa leagă acceptarea de [revizie, criteriu și dovada originală](#evidence-contract).
+- **Schimbare.** Reverifică dovada când se schimbă o intrare.
+- **Învățare.** Păstrează defectele confirmate ca regresii sau cazuri citabile în revizuiri asistate de AI. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
 
 ### Ce susțin dovezile
 
 - **Determinismul** ajută la reproducerea unui rezultat, inclusiv a unei erori.
-- **Consistența** arată acordul dintre implementări.
-- **Validitatea** depinde de criteriul independent și de probe reprezentative.
+- **Consistența** arată acordul între implementări.
+- **Validitatea** depinde de criteriul independent și de ce poate observa proba.
 
-Alege proba la nivelul care poate observa comportamentul. J2 separă transportul simulat de observațiile pe Kafka real. Rentz reutilizează masa din Whist și își verifică propriile reguli și comportamentul pe platformă. Chess leagă probele de pe platformă de candidatul exact al release-ului. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Verificările din laboratoare](#games) · [Dovezile de release](#release-evidence).
+J2 separă transportul simulat de observațiile pe Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Verificările din laboratoare](#games) · [Dovezile de release](#release-evidence).
 
 </details>
