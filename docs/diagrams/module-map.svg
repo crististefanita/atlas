@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="151" viewBox="0 0 330 151" role="img" aria-labelledby="title description">
+  <title id="title">Java peers, Shop ports, and J0 dependencies</title>
+  <desc id="description">Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #f7f9fc; }
+    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
+    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <rect class="background" width="330" height="151" rx="8"/>
+  <path class="route" d="M114 31 H216"/>
+  <text class="edge" x="165" y="26">use</text>
+  <path class="route" d="M114 110 C159 110 169 44 216 44"/>
+  <text class="edge" x="167" y="73">via bridge</text>
+  <path class="route advisory" d="M114 121 H216"/>
+  <text class="edge" x="165" y="117">follow</text>
+  <rect x="9" y="13" width="105" height="38" rx="6"/>
+  <text class="node" x="61.5" y="37">Java suites</text>
+  <rect x="9" y="98" width="105" height="38" rx="6"/>
+  <text class="node" x="61.5" y="122">Shop ports</text>
+  <rect x="217" y="13" width="104" height="38" rx="6"/>
+  <text class="node" x="269" y="37">ATF J0</text>
+  <rect x="217" y="98" width="104" height="38" rx="6"/>
+  <text class="node" x="269" y="122">J8 scenarios</text>
+</svg>

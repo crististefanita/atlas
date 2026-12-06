@@ -22,14 +22,7 @@ Start by running `git diff --check` in each checkout. Apply the J0 documentation
 
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
-```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Choosing a check from the behavior at risk
-    accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
-    Focus["Focused test"] -->|records| Result["Native result"]
-    Platform["Platform probe"] -->|records| Result
-```
+![Choosing a check from the behavior at risk](../diagrams/test-selection.svg)
 
 <details>
 <summary>Legend — what each route observes</summary>
@@ -78,14 +71,7 @@ ATF J8 runs the same Shop scenarios with Playwright and Selenium. Compare class,
 
 RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
 
-```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Advisory review and native qualification
-    accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
-    Review["RAG checkpoint"] -.->|advises| Decision["Project decision"]
-    Native["Native result"] -->|supplies| Decision
-```
+![Advisory review and native qualification](../diagrams/langgraph-decision.svg)
 
 <details>
 <summary>Legend — who owns the decision</summary>
@@ -109,19 +95,7 @@ A checkpoint records what can be resumed. Each project revalidates the evidence 
 - **Whist** ties recovery to the source manifest, the release inventory, and the release index. The LangGraph shadow compares routes. Opt-in recovery dispatches the existing admission and verdict stages.
 - **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
 
-```mermaid
-%%{init: {"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-stateDiagram-v2
-    accTitle: Checkpoint recovery
-    accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
-    state "Checkpoint" as Saved
-    state "Validate evidence" as Verify
-    state "Resume work" as Resume
-    state "Follow policy" as Policy
-    Saved --> Verify: Recheck inputs
-    Verify --> Resume: Match
-    Verify --> Policy: Differ
-```
+![Checkpoint recovery](../diagrams/checkpoint-recovery.svg)
 
 <details>
 <summary>Legend — when evidence can be reused</summary>

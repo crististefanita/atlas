@@ -12,15 +12,7 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 Follow a rule from the code that implements it to the evidence used to verify it.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Reusable model from business rules to verifiable evidence
-    accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
-    Rules["Rules + tests"] -->|prove| Checks["Verification"]
-    Libraries["Libraries"] -->|supply checks| Checks
-    Review["AI review"] -.->|advises| Checks
-```
+![Reusable model from business rules to verifiable evidence](docs/diagrams/verification-model.svg)
 
 <details>
 <summary>Legend — ownership and evidence</summary>
@@ -51,19 +43,7 @@ flowchart LR
 
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
-flowchart LR
-    accTitle: Java peers, Shop ports, and J0 dependencies
-    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
-    Java["Java suites"]
-    Ports["Shop ports"]
-    J0["ATF J0"]
-    J8["J8 scenarios"]
-    Java -->|use| J0
-    Ports -->|via bridge| J0
-    Ports -.->|follow| J8
-```
+![Java peers, Shop ports, and J0 dependencies](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
@@ -136,7 +116,7 @@ flowchart LR
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Shared game release qualification
     accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
@@ -271,7 +251,7 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false},"themeCSS":"@media (max-width: 500px) { & { padding-bottom: 112px; } }"}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: ATF requirements, local calibration and verification
     accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
@@ -282,7 +262,7 @@ sequenceDiagram
     L->>L: Read references
     L-->>H: Propose change
     H->>N: Approve checks
-    N-->>H: Audit evidence
+    N-->>L: Audit evidence
 ```
 
 <details>
