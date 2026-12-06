@@ -21,6 +21,7 @@ Start by running `git diff --check` in each checkout. Apply the J0 documentation
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
 flowchart LR
     accTitle: Choosing a check from the behavior at risk
     accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
@@ -54,12 +55,12 @@ When porting a Shop contract, compare the scenario, expected outcome, fixture, a
 RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
 flowchart LR
     accTitle: Advisory review and native qualification
     accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
     Source["Pinned Git source"] -->|supplies| Context["RAG context"]
-    Context -->|feeds| Review["LangGraph review"]
-    Review -->|records| Checkpoint["Checkpoint"]
+    Context -->|feeds| Checkpoint["LangGraph checkpoint"]
     Checkpoint -.->|informs| Decision["Project decision"]
     Native["Native verification"] -->|supplies| Decision
 ```

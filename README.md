@@ -42,10 +42,8 @@ flowchart LR
 <details>
 <summary>Legend — runtimes, dependencies, and governance</summary>
 
-- Dashed lines mark the reference.
-- Solid lines mark dependencies.
-- J8 uses J0 directly.
-- Ports call J0 via Java bridges.
+- Dashed lines mark the reference. Solid lines mark dependencies.
+- J8 uses J0 directly. Ports call J0 via Java bridges.
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
 - [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
 - [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
