@@ -1,10 +1,12 @@
 # Atlas — ecosistem de Quality Engineering
 
+> **„Un sistem matur de inginerie nu trebuie doar să producă rezultate verificabile, ci să permită verificarea mecanismelor prin care ajunge să considere acele rezultate corecte.”**
+
 ## Pe scurt
 
 Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
 
-[Model](#model-executabil) · [Framework-uri ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii)
+[Model](#model-executabil) · [Framework-uri ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -18,7 +20,7 @@ Urmărește traseul unei reguli de la implementare la dovezile folosite pentru v
 <summary>Legendă — responsabilitate și dovezi</summary>
 
 - [Codul și testele](#test-levels) fac regula executabilă.
-- Regula stabilește rezultatul testului.
+- Regula fixează rezultatul așteptat.
 - Producătorul califică pachetul.
 - Consumatorul verifică [pachetul încărcat](#publication-references).
 - RAG și LangGraph oferă recomandări.
@@ -281,3 +283,52 @@ sequenceDiagram
 4. **Revizuiește dovezile.** Rulează politica de guvernanță a proiectului. Verifică verdictul nativ și dovezile Extent, consemnează revizia acceptată și închide feedback-ul.
 
 Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau revizia folosită. Propunerile pentru un mecanism comun merg la proprietar, iar consumatorul preia versiunea calificată. [Regulile comune J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#mecanisme-și-politică-locală) · [Corespondența schimbare–dovadă în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa) · [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback).
+
+<a id="philosophy"></a>
+
+## Filozofie de inginerie
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":12}}}%%
+flowchart LR
+    accTitle: Două verificări susțin o decizie de inginerie
+    accDescr: Un criteriu independent ghidează proba nativă. Cazurile de control testează guvernanța. Rezultatul observat și dovada calificată susțin decizia.
+    Criterion["Criteriu"] -->|fixează așteptarea| Native["Probă nativă"]
+    Native -->|dă rezultatul| Decision["Decizie"]
+    Controls["Cazuri de control"] -->|testează| Governance["Guvernanță"]
+    Governance -->|califică dovada| Decision
+```
+
+<details>
+<summary>Legendă — comportament și verificare</summary>
+
+- Criteriul fixează comportamentul așteptat.
+- Proba nativă consemnează rezultatul.
+- Cazurile de control testează admiterea.
+- Echipa decide în perimetrul probelor.
+
+</details>
+
+### Contract și verificare
+
+- **Calitatea traversează întregul ciclu de dezvoltare.** Criteriul de acceptanță leagă cerința de implementare, regresie și dovada livrării. [Verificările J8 pe tip de schimbare](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa).
+- **Codul și testele păstrează cunoașterea executabilă.** Un defect de raportare confirmat devine o regresie nativă care îl poate reproduce. [Regresiile J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
+- **Criteriul se stabilește înainte de execuție.** ATF AI distinge așteptarea declarată în test, observația adaptorului și verdictul runnerului. [Execuția unui test în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs).
+
+### Guvernanță și reutilizare
+
+- **Guvernanța se verifică.** J0 își califică mecanismele prin cazuri admise, respinse și corectate. [Verificarea publicațiilor J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare).
+- **Reutilizăm mecanisme, păstrăm răspunderea locală.** J8 verifică biblioteca partajată și își execută politica proprie prin JUnit. [Politica locală J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală).
+- **Sensul contractului traversează tehnologia.** Porturile Shop păstrează scenariul și rezultatul așteptat, cu verdict propriu pentru fiecare runner. [Contractul Shop în patru limbaje](#automatizare).
+
+### Învățare și autoritate
+
+- **AI-ul recomandă, proiectul decide acceptarea.** În ATF TS, LangGraph aduce rezultatul verificatorului nativ în revizuire. [Rolurile în revizuirea ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională).
+- **Verificările și revizuirile cu AI evoluează împreună.** Confruntăm explicația asistată cu sursa și dovezile live. Corecțiile validate devin context pentru următoarea revizuire. [Calibrarea explicațiilor](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#artifact-calibration).
+- **Cunoașterea devine accesibilă echipei.** Legăturile explicite între cerință, sursă, test și dovadă permit colaboratorilor să le găsească și să le verifice. [Contractul de trasabilitate](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+
+### Ce susțin dovezile
+
+Determinismul susține reproducerea, inclusiv reproducerea unei erori. Consistența arată acordul între implementări. Validitatea depinde de criteriul independent și de reprezentativitatea probelor. Verdictul favorabil se interpretează în limitele scenariilor, datelor și mediilor rulate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
+
+> **Pe măsură ce integrăm inteligența artificială în practicile noastre de inginerie, nu devenim oare, colectiv, parte din mecanismul de asigurare a calității inteligenței artificiale?**
