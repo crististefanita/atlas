@@ -48,7 +48,7 @@ flowchart LR
 Follow the dependency arrows to atf_j0 and the dashed line to the Shop reference.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":0,"rankSpacing":0,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":12,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: ATF frameworks, Shop ports, and shared libraries
     accDescr: atf_j0 publishes shared libraries. Java frameworks consume selected atf_j0 packages directly. The Shop ports follow atf_j8's scenario contract and use a JVM reporting bridge.
@@ -58,9 +58,9 @@ flowchart LR
         Peers["atf_j1 · atf_j2"]
     end
     subgraph Ports["Shop ports"]
-        direction LR
-        CS["atf_CS"] ~~~ TS["atf_ts"]
-        TS ~~~ Python["atf_py"]
+        CS["atf_CS"]
+        TS["atf_ts"]
+        Python["atf_py"]
     end
     J0["atf_j0"]
     Java -->|uses| J0
