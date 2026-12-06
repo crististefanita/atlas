@@ -39,6 +39,12 @@ flowchart LR
 - RAG suggests what to check.
 - The project decides on evidence.
 - LangGraph orders pilot steps.
+
+</details>
+
+<details>
+<summary>References — publishing and verification</summary>
+
 - [J0 publication contract](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md#publication-evidence).
 - [J8 loaded binary check](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java#L90-L110).
 
@@ -73,8 +79,14 @@ flowchart LR
 - JVM suites use selected J0 JARs.
 - Ports call J0 via Java bridges.
 - Playwright or Selenium for UI.
+
+</details>
+
+<details>
+<summary>References — runtimes and libraries</summary>
+
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
-- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
+- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · [ATF-PY · pytest](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack).
 - [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
 - [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md).
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md).
@@ -184,7 +196,7 @@ The Shop cluster carries J8’s contract across Java, C#, TypeScript, and Python
 | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit, Playwright and Selenium. The reference reports directly through ATF Reporting. |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit keeps the verdict and the bridge publishes the evidence. [Reporting contract](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| ATF-PY · Python (local) | pytest · Playwright/Selenium · Java bridges. |
+| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest supplies the verdict. Playwright and Selenium share a UI contract. [Extent reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
 | [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` runs the scenarios. The RAG review binds its claims to native evidence. [Testing strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
 
 <a id="games"></a>
