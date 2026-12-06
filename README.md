@@ -120,15 +120,19 @@ flowchart LR
 
 ## Biblioteci comune și guvernanță executabilă
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) califică și publică bibliotecile versionate. Fiecare consumator verifică versiunea folosită și aplică politica proprie.
-
 | Bibliotecă | Mecanism comun | Decizie locală |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracte și porturi neutre | Adaptoare și configurație |
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Verificări executabile și diagnostice | Reguli active și praguri |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Dovezi native în Extent | Aserțiuni și verdictul execuției |
 
-J8 verifică biblioteca primită și rulează profilul propriu prin JUnit. Diagnosticul arată regula, locul și cauza. O rădăcină greșită, un inventar obligatoriu gol sau regulile nerulate blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+<details>
+<summary>Legendă — publicare și verificare locală</summary>
+
+- [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) califică și publică bibliotecile versionate. Fiecare consumator verifică versiunea folosită și aplică politica proprie.
+- J8 verifică biblioteca primită și rulează profilul propriu prin JUnit. Diagnosticul arată regula, locul și cauza. O rădăcină greșită, un inventar obligatoriu gol sau regulile nerulate blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+
+</details>
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
