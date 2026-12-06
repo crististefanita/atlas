@@ -283,10 +283,9 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Evidence and human review
-    accDescr: Native tests record the observed behavior. Control cases verify the admission rule. AI offers advice from sources. In human-in-the-loop review, the team checks the evidence against the criterion and decides whether to accept the change.
+    accDescr: Native tests record the observed behavior. Control cases verify the admission rule. In human-in-the-loop review, the team checks the evidence against the criterion and decides whether to accept the change.
     Native["Native tests"] -->|record results| HITL["HITL"]
     Controls["Control cases"] -->|test admission| HITL
-    AI["AI assistance"] -.->|advises| HITL
 ```
 
 <details>
@@ -294,7 +293,6 @@ flowchart LR
 
 - Native tests record observed behavior.
 - Control cases test the admission rule.
-- AI proposes explanations from cited sources.
 - HITL (human-in-the-loop) is the human acceptance review.
 
 </details>
@@ -315,7 +313,7 @@ Qualify an admission rule with accepted, rejected and corrected cases. When reus
 
 ### Decide from evidence and keep what you learn
 
-The team checks that the observation supports the conclusion before accepting a change. Record the revision, criterion and native evidence so someone else can audit the decision. Reuse validated corrections to improve the next AI-assisted review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) · [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+AI can propose an explanation and cite the sources. The team checks that the observation supports the conclusion before accepting a change. Record the revision, criterion and native evidence so someone else can audit the decision. Reuse validated corrections to improve the next AI-assisted review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) · [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
 
 ### What the evidence supports
 
