@@ -168,17 +168,17 @@ Each strategy defines test scope, selection and evidence. The artifact links ope
 
 | Project | Strategy | Artifacts |
 | --- | --- | --- |
-| ATF J8 | [Current guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#select-the-layer-that-can-observe-the-failure) | [Reports](https://github.com/crististefanita/atf_j8/tree/main/artifacts/reports) |
-| ATF C# | [Current guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md#keep-proof-levels-distinct) | [Reports](https://github.com/crististefanita/atf_CS/tree/main/artifacts/reports) |
-| ATF TypeScript | [Current guide](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) | [Reports](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports) |
-| ATF Python | [Current guide](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) | [Reports](https://github.com/crististefanita/atf_py/tree/main/artifacts/reports) |
+| ATF J8 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_j8/tree/main/artifacts/reports) |
+| ATF C# | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_CS/tree/main/artifacts/reports) |
+| ATF TypeScript | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports) |
+| ATF Python | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingStrategy.md) | [Reports](https://github.com/crististefanita/atf_py/tree/main/artifacts/reports) |
 | ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j0/tree/main/lib) |
 | ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) | [Reports](https://github.com/crististefanita/ATF_AI/tree/main/artifacts/reports) |
 | ATF J1 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j1/tree/main/lib) |
-| ATF J2 | [Test scope · RO](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) | [JAR/POM](https://github.com/crististefanita/atf_j2/tree/master/lib) |
-| Whist | [Current guide](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#common-strategy) | [Release reports](https://github.com/crististefanita/whist/tree/main/release/0.26.0/reports) |
+| ATF J2 | [`ATF_TestingStrategy.md` · RO](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j2/tree/master/lib) |
+| Whist | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingStrategy.md) | [Release reports](https://github.com/crististefanita/whist/tree/main/release/0.26.0/reports) |
 | Rentz | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) | [Evidence index](https://github.com/crististefanita/rentz/tree/main/release/0.34.0/reports) |
-| Chess | [Current guide](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | [Release reports](https://github.com/crististefanita/chess/tree/main/release/0.18.1/reports) |
+| Chess | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md) | [Release reports](https://github.com/crististefanita/chess/tree/main/release/0.18.1/reports) |
 
 </details>
 
