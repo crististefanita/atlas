@@ -280,44 +280,47 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 ## Filozofie de inginerie
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":78,"rankSpacing":14,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Dovezi, acceptare și revizuire cu AI
-    accDescr: Testul nativ măsoară rezultatul față de un criteriu independent. Cazurile de control verifică guvernanța. Echipa decide pe baza lor, iar constatările validate ghidează următoarea revizuire cu AI.
-    Test["Test nativ"] -->|rezultat| Decision["Decizie"]
-    Controls["Controale"] -->|validare| Decision
+    accTitle: Dovezi și revizuire umană
+    accDescr: Testele native consemnează comportamentul observat. Cazurile de control verifică regula de admitere. AI formulează recomandări pe baza surselor. În revizuirea umană, echipa confruntă dovezile cu criteriul și decide acceptarea schimbării.
+    Native["Teste native"] -->|rezultate| HITL["HITL"]
+    Controls["Cazuri de control"] -->|verifică admiterea| HITL
+    AI["Asistență AI"] -.->|recomandă| HITL
 ```
 
 <details>
-<summary>Legendă — comportament și verificare</summary>
+<summary>Legendă — dovezi și decizie</summary>
 
-- Testele native verifică criteriul independent.
-- Cazurile de control verifică regula de guvernanță.
-- Echipa decide în perimetrul probelor.
-- Constatările validate ghidează următoarea revizuire cu AI.
+- Testele native consemnează comportamentul observat.
+- Cazurile de control verifică regula de admitere.
+- AI propune explicații pe baza surselor citate.
+- HITL (human-in-the-loop) înseamnă revizuire și decizie umană.
 
 </details>
 
-### Contract și verificare
+<a id="contract-și-verificare"></a>
 
-- **Calitatea traversează întregul ciclu de dezvoltare.** Criteriul de acceptanță leagă cerința de implementare, regresie și dovada livrării. [Verificările J8 pe tip de schimbare](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa).
-- **Codul și testele păstrează cunoașterea executabilă.** Un defect de raportare confirmat devine o regresie nativă care îl poate reproduce. [Regresiile J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
-- **Criteriul se stabilește înainte de execuție.** ATF AI distinge așteptarea declarată în test, observația adaptorului și verdictul runnerului. [Execuția unui test în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs).
+### Stabilește criteriul înainte de probă
 
-### Guvernanță și reutilizare
+Descrie ce rezultat ar îndeplini cerința și ce observație ar infirma-o. Leagă criteriul de test și păstrează defectele confirmate ca regresii reproductibile. [Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Regresiile J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
 
-- **Guvernanța se verifică.** J0 își califică mecanismele prin cazuri admise, respinse și corectate. [Verificarea publicațiilor J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare).
-- **Reutilizăm mecanisme, păstrăm răspunderea locală.** J8 verifică biblioteca partajată și își execută politica proprie prin JUnit. [Politica locală J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală).
-- **Sensul contractului traversează tehnologia.** Porturile Shop păstrează scenariul și rezultatul așteptat, cu verdict propriu pentru fiecare runner. [Contractul Shop în patru limbaje](#automatizare).
+<a id="guvernanță-și-reutilizare"></a>
 
-### Învățare și autoritate
+### Testează regulile de acceptare
 
-- **AI-ul recomandă, proiectul decide acceptarea.** În ATF TS, LangGraph aduce rezultatul verificatorului nativ în revizuire. [Rolurile în revizuirea ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională).
-- **Verificările și revizuirile cu AI evoluează împreună.** Confruntăm explicația asistată cu sursa și dovezile live. Corecțiile validate devin context pentru următoarea revizuire. [Calibrarea explicațiilor](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#artifact-calibration).
-- **Cunoașterea devine accesibilă echipei.** Legăturile explicite între cerință, sursă, test și dovadă permit colaboratorilor să le găsească și să le verifice. [Contractul de trasabilitate](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+Califică regula cu un caz admis, unul respins și unul corectat. Când reutilizezi un mecanism, verifică artefactul încărcat și aplică politica proprie. Păstrează sensul contractului între runnere. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare) · [Politica locală J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Contractul Shop](#automatizare).
+
+<a id="învățare-și-autoritate"></a>
+
+### Decide pe dovezi și păstrează ce ai învățat
+
+Echipa verifică dacă observația susține concluzia înainte de acceptarea schimbării. Consemnează revizia, criteriul și proba nativă, astfel încât altcineva să poată audita decizia. Folosește corecțiile validate la următoarea revizuire asistată de AI. [Rolurile în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) · [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
 
 ### Ce susțin dovezile
 
 - **Determinismul** ajută la reproducerea unui rezultat, inclusiv a unei erori.
-- **Consistența** arată dacă implementările sunt de acord.
-- **Validitatea** depinde de criteriul independent și de reprezentativitatea probelor. Interpretează verdictul favorabil în limitele scenariilor, datelor și mediilor rulate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
+- **Consistența** arată acordul dintre implementări.
+- **Validitatea** depinde de criteriul independent și de probe reprezentative.
+
+Raportează verdictul în limitele scenariilor, datelor și mediilor verificate. [Perimetrul dovezilor](docs/testing/README.md#dovezi-și-responsabili).
