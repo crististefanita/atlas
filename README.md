@@ -31,7 +31,7 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- Cod și teste = memorie executabilă.
+- [Cod și teste = memorie executabilă](#test-levels).
 - Regula fixează așteptarea.
 - Pachetele publicate sunt fixe.
 - Proprietarul califică versiunea.
@@ -39,8 +39,11 @@ flowchart LR
 - RAG propune ce să verifici.
 - Proiectul decide pe dovezi.
 - LangGraph ordonează pașii pilotului.
+- [Publicare și verificare](#publication-references).
 
 </details>
+
+<a id="publication-references"></a>
 
 <details>
 <summary>Referințe — publicare și verificare</summary>
@@ -73,14 +76,17 @@ flowchart LR
 <details>
 <summary>Legendă — cadre Java și porturi Shop</summary>
 
-- J8, J1 și ATF AI sunt cadre Java.
+- [J8, J1 și ATF AI sunt cadre Java](#java-examples).
 - J2 acoperă mesageria și datele.
-- J8 este reperul porturilor Shop.
+- [J8 este reperul porturilor Shop](#automatizare).
 - Suitele JVM folosesc direct J0.
 - Porturile folosesc punți Java.
 - UI cu Playwright sau Selenium.
+- [Runnere și surse de bibliotecă](#runtime-references).
 
 </details>
+
+<a id="runtime-references"></a>
 
 <details>
 <summary>Referințe — runnere și biblioteci</summary>
@@ -93,12 +99,19 @@ flowchart LR
 
 </details>
 
+<a id="java-examples"></a>
+
+<details>
+<summary>Exemple Java</summary>
+
 | Framework Java | Rol în ecosistem |
 | --- | --- |
 | [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Referința Java pentru Practice Shop. JUnit rulează același contract UI cu Playwright și Selenium. |
 | [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Verificare UI și API cu contracte, adaptoare și dovezi separate. [Arhitectură](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
 | [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Contracte proprii aplicațiilor Shop și AutoEx pentru fluxuri API și UI. |
 | [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Teste Eventuate pe transport simulat și observator separat pentru Kafka real. [Perimetru](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
+
+</details>
 
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
@@ -137,38 +150,52 @@ flowchart LR
 
 - RAG orientează selecția.
 - Probele native emit recepții.
-- Manifestul identifică APK-ul.
+- [Manifestul identifică APK-ul](#release-evidence).
 - Poarta califică livrarea.
 - [Release Whist](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Release Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
 - [Release Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Revizuire TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
+- [Probe pe patru niveluri](#test-levels).
 
 </details>
 
-### Pilotul LangGraph din Chess
+### Revizuire reluabilă cu LangGraph
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Etapele pilotului consultativ Chess
-    Resume["verifyResume"]
-    Selection["compareSelection"]
-    Receipts["reconcileReceipts"]
-    Resume -->|apoi| Selection
-    Selection -->|apoi| Receipts
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: Revizuire reluabilă cu verificare nativă
+    participant G as LangGraph
+    participant C as Checkpoint
+    participant N as Control nativ
+    G->>C: Fixează sursa, planul și dovezile
+    G->>C: Reia revizuirea
+    C-->>G: Starea fixată
+    alt Contextul concordă
+        G->>N: Cere verificarea nativă
+        N-->>G: Verdict și dovezi
+    else Contextul s-a schimbat
+        G->>G: Reface planul
+    end
 ```
 
 <details>
-<summary>Legendă — etape consultative</summary>
+<summary>Legendă — reluare și verdict nativ</summary>
 
-- Verifică reluarea revizuirii.
-- Compară selecția de teste.
-- Reconciliază recepțiile.
-- Pilotul oferă un aviz.
-- [Pilot Chess](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76).
+- Checkpointul leagă intrările.
+- La reluare se verifică intrările.
+- Intrările noi cer alt plan.
+- Controlul nativ emite verdictul.
+- [Reluarea cu dovezi în ATF TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review).
+- [Reluarea etapelor Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
+- [Exemple de dovezi de release](#release-evidence).
 
 </details>
 
-### Nivelurile de testare
+<a id="test-levels"></a>
+<a id="nivelurile-de-testare"></a>
+
+<details>
+<summary>Nivelurile de testare</summary>
 
 | Nivel | Exemplu din laborator |
 | --- | --- |
@@ -177,7 +204,13 @@ flowchart LR
 | Integrare | [Chess · paritate JVM și worker Web](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java#L34-L70) |
 | E2E | [Whist · reia partida pe Android](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java#L36-L40) |
 
-### Dovezile de release
+</details>
+
+<a id="release-evidence"></a>
+<a id="dovezile-de-release"></a>
+
+<details>
+<summary>Dovezile de release</summary>
 
 | Artefact | Dovadă din laborator |
 | --- | --- |
@@ -185,6 +218,8 @@ flowchart LR
 | Extent | [Chess · pași și capturi](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/android-game-review.html) |
 | Manifest | [Rentz · commit și APK](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/release-validation.json) |
 | SHA-256 | [Chess · hash după descărcare](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/browser-download.json) |
+
+</details>
 
 <a id="automatizare"></a>
 
