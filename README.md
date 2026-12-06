@@ -13,20 +13,13 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 Urmărește traseul unei reguli de la implementare la dovezile folosite pentru verificare.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Model reutilizabil de la reguli de domeniu la dovezi
     accDescr: Regulile modelează codul și testele. Testele produc dovezi, bibliotecile furnizează verificări de guvernanță, iar AI propune ce să fie revizuit.
-    Domain["Reguli de domeniu"]
-    Memory["Cod + teste"]
-    Packages["Module versionate"]
-    Review["RAG · LangGraph"]
-    Checks["Verificări"]
-    Domain -->|modelează| Memory
-    Memory -->|alimentează| Review
-    Memory -->|produce dovezi| Checks
-    Packages -->|oferă reguli| Checks
-    Review -.->|propune| Checks
+    Rules["Reguli + teste"] -->|dovedesc| Checks["Verificări"]
+    Libraries["Biblioteci"] -->|oferă reguli| Checks
+    Review["Revizuire AI"] -.->|propune| Checks
 ```
 
 <details>
@@ -59,19 +52,17 @@ flowchart LR
 Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Cadrele Java, porturile Shop și dependențele J0
     accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
-    subgraph Java["Framework-uri Java"]
-        J8["ATF J8"]
-        Peers["ATF AI · J1 · J2"]
-    end
-    Ports["C# · TS · ATF-PY"]
+    Java["Suite Java"]
+    Ports["Porturi Shop"]
     J0["ATF J0"]
-    Java -->|consumă| J0
-    Ports -->|prin punți| J0
-    Ports -.->|reper Shop| J8
+    J8["Scenarii J8"]
+    Java -->|folosesc| J0
+    Ports -->|prin punte| J0
+    Ports -.->|urmează| J8
 ```
 
 <details>
@@ -130,7 +121,8 @@ flowchart LR
 <summary>Legendă — publicare și verificare locală</summary>
 
 - [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) califică și publică bibliotecile versionate. Fiecare consumator verifică versiunea folosită și aplică politica proprie.
-- J8 verifică biblioteca primită și rulează profilul propriu prin JUnit. Diagnosticul arată regula, locul și cauza. O rădăcină greșită, un inventar obligatoriu gol sau regulile nerulate blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+- J8 verifică biblioteca primită și rulează profilul propriu prin JUnit. Diagnosticul arată regula, locul și cauza.
+- O rădăcină greșită, un inventar obligatoriu gol sau o regulă nerulată blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
 
 </details>
 
@@ -144,17 +136,12 @@ flowchart LR
 Poarta de release citește recepțiile native și verifică identitatea candidatului pe care îl susțin.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Calificarea livrării pe baza dovezilor
     accDescr: RAG orientează selecția testelor. Recepțiile native și manifestul APK-ului furnizează intrările pentru poarta proiectului.
-    Plan["Plan RAG"]
-    Tests["Probe native"]
-    Artifact["APK + manifest"]
-    Gate["Poarta de release"]
-    Plan -.->|orientează| Tests
-    Tests -->|dau rezultate| Gate
-    Artifact -->|identifică| Gate
+    Tests["Recepții native"] -->|dau rezultate| Gate["Poarta de release"]
+    APK["Manifest APK"] -->|identifică| Gate
 ```
 
 <details>
@@ -175,15 +162,15 @@ flowchart LR
 ATF TypeScript ilustrează o revizuire în mod citire care pornește dintr-un checkpoint existent și returnează rezultatul verificatorului nativ.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: Reluarea unei revizuiri ATF TypeScript
     accDescr: Graful citește checkpointul și confruntă sursa și dovezile. Intrările care coincid permit verificarea nativă. O schimbare oprește reluarea.
     participant G as LangGraph
     participant C as Checkpoint
     participant N as Verificator
-    G->>C: Citește contextul
-    C-->>G: Sursă și dovezi
+    G->>C: Citește starea
+    C-->>G: Sursă + probe
     alt Intrări identice
         G->>N: Verifică dovezile
         N-->>G: Verdict nativ
@@ -295,22 +282,21 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 Regulile, codul și testele versionate, împreună cu dovezile rulărilor, îi dau AI-ului context verificabil. Așa poate clarifica cerințe, propune implementări și regresii, apoi explica unde s-a rupt contractul.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":46,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":5,"messageMargin":23,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
+sequenceDiagram
+    accDescr: AI propune o verificare pe baza regulilor. Echipa o aprobă înainte ca suita nativă să furnizeze dovezi.
     accTitle: Context cu surse, revizuire umană și regresie nativă
-    Context["Contracte + teste"]
-    Assist["AI · LangGraph"]
-    Human["Revizuire HITL"]
-    Suite["Suite native"]
-    Evidence["Dovezi de audit"]
-    Context -->|oferă context| Assist
-    Assist -.->|propune| Human
-    Human -->|aprobă| Suite
-    Suite -->|consemnează| Evidence
+    participant A as AI
+    participant H as Echipă
+    participant N as Suită
+    A->>A: Citește regulile
+    A-->>H: Propune un test
+    H->>N: Aprobă cazul
+    N-->>H: Trimite dovezi
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary>Legendă — revizuire umană și dovezi</summary>
 
 - AI-ul propune schimbări și cazuri.
 - Revizorul aprobă așteptările.
@@ -321,4 +307,4 @@ flowchart LR
 
 RAG găsește sursele relevante. LangGraph păstrează starea revizuirii. Prin revizuire umană (HITL), echipa clarifică ambiguitățile, aprobă rezultatul așteptat și actualizează regulile și testele după ce verifică dovezile.
 
-**Pornim de la intenția jucătorului.** După restart, jocul redeschide mâna salvată. Un test de componentă verifică starea restaurată, iar o probă Android verifică restartul real. Raportul arată mâna așteptată și ce a apărut. [Alegerea nivelului](docs/testing/README.md#model-comun-de-testare).
+**Intenția jucătorului.** După restart, jocul redeschide mâna salvată. Verifică starea restaurată în componentă și repornirea reală într-o probă Android. [Alegerea nivelului](docs/testing/README.md#model-comun-de-testare).

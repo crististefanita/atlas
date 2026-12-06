@@ -23,14 +23,12 @@ Rulează întâi `git diff --check` în fiecare checkout. Aplică regulile J0 de
 Pornește de la comportamentul care poate fi afectat. Alege cel mai mic test care îl poate observa și derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Alegerea verificării după comportamentul afectat
     accDescr: O schimbare selectează un test focalizat sau o probă de platformă. Runnerul consemnează ce dovedește fiecare probă.
-    Risk["Comportament afectat"] -->|selectează| Focus["Test focalizat"]
-    Risk -->|poate cere| Platform["Probă pe platformă"]
-    Focus -->|consemnează| Evidence["Rezultat nativ"]
-    Platform -->|consemnează| Evidence
+    Focus["Test focalizat"] -->|consemnează| Result["Rezultat nativ"]
+    Platform["Probă pe platformă"] -->|consemnează| Result
 ```
 
 <details>
@@ -50,7 +48,11 @@ flowchart LR
 | Sanity sau E2E pe platformă | Interacțiunea reală în browser, lifecycle Android, accesibilitate, randare sau publicare | O probă Android redeschide jocul salvat după repornirea procesului. |
 | Guvernanță | Limite de sursă, documentație, selecția testelor sau admiterea dovezilor | Poarta respinge o recepție care aparține altei rulări. |
 
-Păstrează împreună cerința, rezultatul așteptat și cazul nativ. Pentru o schimbare de regulă, pornește de la un test unitar. Pentru un ecran sau o salvare, alege o componentă. Adaugă o probă pe platformă când comportamentul depinde de randare, interacțiune sau repornire. Auditează regresia prin așteptat, observat și cazul negativ. [Contract, test și dovadă în Shop](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă).
+Păstrează împreună cerința, rezultatul așteptat și cazul nativ.
+
+- Pornește de la un test unitar pentru o regulă și de la o componentă pentru un ecran sau o salvare.
+- Adaugă o probă pe platformă când comportamentul depinde de randare, interacțiune sau repornire.
+- Auditează rezultatele așteptate și observate, inclusiv cazul negativ. [Contract, test și dovadă în Shop](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă).
 
 ## Exemple din Whist și Chess
 
@@ -77,13 +79,12 @@ ATF J8 rulează aceleași scenarii Shop cu Playwright și Selenium. Confruntă c
 RAG recuperează contextul proiectului cu citări. LangGraph poate consemna starea revizuirii și coordona reluarea ei. Verificările proiectului furnizează rezultatul folosit la acceptanță.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Revizuire consultativă și calificare nativă
     accDescr: Traseul consultativ leagă sursa Git de un checkpoint. Rezultatele native ajung direct la responsabilul acceptanței.
-    Source["Sursă Git fixată"] -->|prin RAG| Checkpoint["Checkpoint LangGraph"]
-    Checkpoint -.->|informează| Decision["Decizia proiectului"]
-    Native["Verificare nativă"] -->|furnizează| Decision
+    Review["Checkpoint RAG"] -.->|informează| Decision["Decizia proiectului"]
+    Native["Rezultat nativ"] -->|furnizează| Decision
 ```
 
 <details>
@@ -109,13 +110,16 @@ Un checkpoint consemnează ce se poate relua. Fiecare proiect revalidează dovez
 - **Chess** compară planul JVM ordonat cu recepțiile și lasă calificarea în seama `ReleaseGate`. [Execuție și recuperare în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) · [Procesul de release Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
-flowchart LR
+stateDiagram-v2
     accTitle: Recuperarea din checkpoint
     accDescr: Recuperarea verifică intrările și recepțiile anterioare. Dovezile compatibile lasă de executat doar lucrul rămas. O diferență se tratează după politica proiectului.
-    Checkpoint["Checkpoint"] -->|revalidează| Review["Intrări și recepții"]
-    Review -->|coincid| Resume["Reia lucrul rămas"]
-    Review -->|diferă| Policy["Aplică politica proiectului"]
+    state "Checkpoint" as Saved
+    state "Validare dovezi" as Verify
+    state "Reluare" as Resume
+    state "Politica proiectului" as Policy
+    Saved --> Verify: Verifică intrările
+    Verify --> Resume: Coincid
+    Verify --> Policy: Diferă
 ```
 
 <details>
