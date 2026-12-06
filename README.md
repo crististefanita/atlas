@@ -13,9 +13,11 @@ Atlas connects test automation frameworks, shared libraries, and applications th
 
 ## Module map
 
-- **Test execution.** J8 supplies the Shop reference. All four editions run the same browser contract with Playwright or Selenium.
-- **Integration.** JVM suites use J0 directly. C#, TypeScript, and Python call it through Java bridges.
-- **Verification.** Governance Kit executes shared rules. ATF Reporting publishes the native verdict and its evidence in Extent.
+- J8 defines the Shop contract.
+- Playwright or Selenium runs it.
+- Ports own their scenarios.
+- Runners return the verdict.
+- J0 shares rules and reporting.
 
 <details>
 <summary>Dependency diagram</summary>
@@ -24,7 +26,7 @@ Atlas connects test automation frameworks, shared libraries, and applications th
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: J8 reference, native runtimes, and shared verification libraries
-    Ports["C# · TS · Python"]
+    Ports["C# · TS · ATF-PY"]
     Bridge["Java bridges"]
     J8["J8 · Java · JUnit"]
     subgraph J0["ATF J0"]
@@ -40,9 +42,15 @@ flowchart LR
 <details>
 <summary>Legend — runtimes, dependencies, and governance</summary>
 
-- **Reference and runtimes.** The dashed arrow marks how each language carries the J8 contracts in its native runner, which owns the scenario and verdict. [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) · [TypeScript · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · Python with [pytest](https://docs.pytest.org/en/stable/) (local project).
-- **Library dependencies.** Solid arrows show how the runner reaches the published libraries. Each consumer declares its selected artifacts and scopes. [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TypeScript bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
-- **Rules and proof.** J0 supplies the mechanisms. Each project owns the policy and acceptance decision. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) · [J8 governance integration](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md)
+- Dashed lines mark the reference.
+- Solid lines mark dependencies.
+- J8 uses J0 directly.
+- Ports call J0 via Java bridges.
+- [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
+- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
+- [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TS bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
+- [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [J8 governance](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md).
+- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md).
 
 </details>
 
@@ -70,38 +78,81 @@ The governance rules are executable. A failed check identifies the rule and what
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
 
-## AI and acceptance
+## RAG and release qualification
 
-RAG ties recommendations to Git sources. LangGraph can preserve the review state. Native checks produce the evidence, and each project decides whether it qualifies the change.
+Whist, Rentz, and Chess use RAG to guide test selection from Git changes. Each project checks its own release evidence.
 
 <details>
-<summary><strong>Diagram — from a Git commit to acceptance</strong></summary>
+<summary>Shared game release flow</summary>
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Advisory review and native evidence for a Git change
-    Commit["Git commit"]
-    Review["RAG · LangGraph"]
-    Checks["Native evidence"]
-    Gate["Acceptance"]
-    Commit -->|feeds| Review
-    Commit -->|identifies| Checks
-    Review -.->|informs| Gate
-    Checks -->|supports| Gate
+    accTitle: Shared game release qualification
+    Plan["RAG plan"]
+    Tests["Native tests"]
+    Artifact["APK + manifest"]
+    Gate["Release gate"]
+    Plan -.->|guides| Tests
+    Tests -->|emit proof| Gate
+    Artifact -->|is checked| Gate
 ```
 
 <details>
-<summary>Legend — advisory review and native verdict</summary>
+<summary>Legend — selection and release evidence</summary>
 
-- The paths meet at the project decision. The dashed path supplies advice and the solid path ties execution evidence to the change.
-- In ATF TS, LangGraph binds citations and evidence in a checkpoint, revalidates them on resume, and returns the native verdict. In Chess Lab, the pilot advises and `ReleaseGate` qualifies the release.
+- RAG guides the test selection.
+- Native runs produce receipts.
+- The manifest identifies the APK.
+- The gate qualifies the release.
 
 </details>
 
 </details>
 
-[ATF TS review contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Chess pilot and qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+<details>
+<summary>Chess LangGraph pilot</summary>
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Chess advisory LangGraph stages
+    Resume["verifyResume"]
+    Selection["compareSelection"]
+    Receipts["reconcileReceipts"]
+    Resume -->|then| Selection
+    Selection -->|then| Receipts
+```
+
+<details>
+<summary>Legend — advisory stages</summary>
+
+- It checks the resumed review.
+- It compares the test selection.
+- It reconciles native receipts.
+- The pilot returns advice.
+
+</details>
+
+</details>
+
+[Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) · [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Chess pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md)
+
+ATF TS binds citations to evidence in a checkpoint. It rechecks both on resume.
+
+### Test levels
+
+- **Unit** · isolated rules.
+- **Component** · one contract.
+- **Integration** · module links.
+- **E2E** · a real platform flow.
+
+### Release evidence
+
+- **Receipts** · native outcomes.
+- **Extent** · steps and captures.
+- **Manifest** · commit and APK.
+- **SHA-256** · download integrity.
 
 <a id="automatizare"></a>
 
@@ -113,7 +164,7 @@ Compare the same scenario, expected result, and retained evidence. Each port kee
 | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit, Playwright and Selenium. The reference reports directly through ATF Reporting. |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit keeps the verdict and the bridge publishes the evidence. [Reporting contract](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| Python · ATF Py | pytest and uv, with the Shop contracts and local bridges. Public README pending. |
+| ATF-PY · Python (local) | pytest · Playwright/Selenium · Java bridges. |
 | [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` runs the scenarios. The RAG review binds its claims to native evidence. [Testing strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
 
 <a id="games"></a>
@@ -134,6 +185,6 @@ The games exercise the same verification principles on real deliveries. Componen
 
 ## Evidence and limits
 
-- **Compare execution fairly.** The J8 cohort records six scenarios per browser engine and 12 outcomes. Each new comparison retains the commit, selection, and original results. [J8 evidence](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md)
-- **Measure governance on a fixed scope.** The J0 reuse map records what is governed. The benchmark preserves the input, findings, runtime, and heap measurements. [J0 measurements](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json)
-- **Qualify each delivery from its evidence.** Chess ties its release decision to the built artifact and native receipts. [Release qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+- [J8 browser test cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
+- [J0 governance benchmark](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json).
+- [Chess release qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md).
