@@ -175,7 +175,7 @@ flowchart LR
 ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
 sequenceDiagram
     accTitle: Resume an ATF TypeScript review
     accDescr: The graph reads a checkpoint and checks source and evidence. Matching inputs permit native verification, and changed inputs stop the resumed review.
@@ -188,7 +188,7 @@ sequenceDiagram
         G->>N: Verify evidence
         N-->>G: Native verdict
     else Inputs changed
-        G->>G: Stop resume
+        Note over G: Stop resume
     end
 ```
 
