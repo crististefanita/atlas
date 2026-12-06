@@ -6,7 +6,7 @@
 
 Atlas turns business rules into checks that teams can reuse and audit.
 
-[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [Evidence](#indicators)
+[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [Lessons](#lectii)
 
 <a id="model-executabil"></a>
 
@@ -119,11 +119,15 @@ flowchart LR
 
 ## Shared libraries and executable governance
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) owns the reusable mechanisms. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) checks declared rules over code, dependencies, and documentation. [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes native outcomes and their evidence in Extent.
+[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries. Each consumer verifies the version it uses and applies its own policy.
 
-Each consumer owns its policy, test selection, and acceptance criteria.
+| Library | Shared mechanism | Local decision |
+| --- | --- | --- |
+| [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Neutral contracts and ports | Adapters and configuration |
+| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Executable checks and diagnostics | Active rules and thresholds |
+| [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Native evidence in Extent | Assertions and execution verdict |
 
-The governance rules are executable. A failed check identifies the rule and what was observed. The owner fixes the source and reruns the check. [Reuse and rule ownership](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) · [Documentation governance](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
+J8 checks the JAR and POM, then runs its governance profile through JUnit. The diagnostics identify the rule and its location. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md#verifiable-contract) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
@@ -225,35 +229,62 @@ sequenceDiagram
 
 ## One Shop contract, four languages
 
-The Shop cluster carries J8’s contract across Java, C#, TypeScript, and Python. Each native runner produces its own verdict. [Shop in J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [The TypeScript port](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
+J8 defines the Practice Shop scenarios. Each port implements the contract and issues its verdict through its native runner. [Scenario contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md).
 
-| Edition | Native verification |
-| --- | --- |
-| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit, Playwright and Selenium. The reference reports directly through ATF Reporting. |
-| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit keeps the verdict and the bridge publishes the evidence. [Reporting contract](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest supplies the verdict. Playwright and Selenium share a UI contract. [Extent reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
-| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` runs the scenarios. The RAG review binds its claims to native evidence. [Testing strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) |
+| Edition | Runner | Verification |
+| --- | --- | --- |
+| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) |
+| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) |
+| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` | [Strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md) |
+| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest | [Strategy](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
+
+<details>
+<summary>Technologies and reporting</summary>
+
+All four editions exercise the UI with Playwright and Selenium. Java uses ATF Reporting directly. The ports publish through a JVM bridge.
+
+- [Java · Maven](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack).
+- [C# · .NET](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
+- [TypeScript · Node.js](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack).
+- [Python · uv](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack).
+
+</details>
 
 <a id="games"></a>
 
 ## Architecture labs
 
-Each lab applies the model to real rules, code, tests, and a release.
+The labs show where to reuse a module, where to keep rules local, and how to verify each boundary.
 
-| Lab | From rules to evidence |
-| --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) · [Play](https://crististefanita.github.io/whist/) | Tricks and a reusable card table. [Rules](https://github.com/crististefanita/whist/blob/main/docs/game/README.md) · [Code](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/README.md) · [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [Run RAG](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md#candidate-lifecycle) · [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
-| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) · [Play](https://crististefanita.github.io/rentz/) | Eight games share the table and keep their own scoring. [Rules](https://github.com/crististefanita/rentz/blob/main/docs/rentz/game/ATF_Rules.md) · [Code](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md) · [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) · [Run RAG](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) · [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) · [Play](https://crististefanita.github.io/chess/) | One chess engine runs on Android and the web. [Rules](https://github.com/crististefanita/chess/blob/main/docs/board/README.md#rules-and-puzzles) · [Code](https://github.com/crististefanita/chess/blob/main/chess-core/README.md) · [Tests](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) · [Run RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) · [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
+| Lab | What it verifies | README | Play |
+| --- | --- | --- | --- |
+| Whist | Reusable card-table contract | [README](https://github.com/crististefanita/whist/blob/main/README.md) | [Web](https://crististefanita.github.io/whist/) |
+| Rentz | Shared table with separate scoring | [README](https://github.com/crististefanita/rentz/blob/main/README.md) | [Web](https://crististefanita.github.io/rentz/) |
+| Chess | Engine parity on JVM, Android and Web | [README](https://github.com/crististefanita/chess/blob/main/README.md) | [Web](https://crististefanita.github.io/chess/) |
+
+<details>
+<summary>Lab verification and delivery</summary>
+
+| Lab | Strategy | RAG | Evidence |
+| --- | --- | --- | --- |
+| Whist | [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [RAG](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md#candidate-lifecycle) | [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| Rentz | [Strategy](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) | [RAG](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) | [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| Chess | [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) | [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
 
 [Shared table provenance in Rentz](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/provenance.json).
+
+</details>
 
 <a id="status"></a>
 <a id="indicators"></a>
 <a id="lectii"></a>
 
-## Evidence and limits
+<a id="evidence-and-limits"></a>
 
-- [J8 browser test cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
-- [J0 governance benchmark](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json).
-- [Chess release qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md).
+## Design lessons
+
+**Preserve the contract across adapters.** J8 runs the same scenarios through Playwright and Selenium and records each execution separately. [J8 cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
+
+**Test each rule at the smallest useful boundary.** Whist checks scoring in the engine and uses Android to verify that a game resumes. [Lab test levels](#test-levels).
+
+**Bind evidence to what ran.** Whist checks source and evidence identities on resume and reruns stages whose proofs no longer qualify. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery).
