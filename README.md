@@ -282,38 +282,41 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Evidence and human review
-    accDescr: Native tests record the observed behavior. Control cases verify the admission rule. In human-in-the-loop review, the team checks the evidence against the criterion and decides whether to accept the change.
-    Native["Native tests"] -->|record results| HITL["HITL"]
-    Controls["Control cases"] -->|test admission| HITL
+    accTitle: AI proposes, ATF verifies, HITL decides
+    accDescr: AI supplies recommendations based on cited sources. ATF records the native checks against the agreed criterion. The team reviews both inputs in human-in-the-loop review and decides acceptance.
+    AI["AI proposes"] -.->|recommendation| HITL["HITL decides"]
+    ATF["ATF verifies"] -->|native evidence| HITL
 ```
 
 <details>
-<summary>Legend — evidence and decision</summary>
+<summary>Legend — proposal, evidence and decision</summary>
 
-- Native tests record observed behavior.
-- Control cases test the admission rule.
-- HITL (human-in-the-loop) is the human acceptance review.
+- AI proposes explanations from cited sources.
+- ATF verifies behavior and admission rules.
+- HITL (human-in-the-loop) reviews evidence and decides acceptance.
 
 </details>
+
+<details>
+<summary>Principles and examples</summary>
 
 <a id="contract-and-verification"></a>
 
 ### Set the criterion before the check
 
-State what would satisfy the requirement and what observation would disprove it. Link that criterion to the test and keep confirmed defects as reproducible regressions. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J0 regression practice](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
+State the expected outcome and what observation would disprove it before the test runs. The scenario owns the expectation, the adapter records the observation, and the runner records the verdict. Keep confirmed defects as reproducible regressions. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict).
 
 <a id="governance-and-reuse"></a>
 
 ### Test the rules that qualify results
 
-Qualify an admission rule with accepted, rejected and corrected cases. When reusing a shared mechanism, verify the artifact you load and apply your own policy. Preserve the meaning of the contract across runners. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication) · [J8 consumer policy](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Shop contract](#automatizare).
+Qualify shared controls with accepted, rejected and corrected cases. The consumer verifies the loaded publication and applies its own policy. A shared Shop criterion survives changes in language or browser provider, with original evidence from each runner. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication) · [J8 consumer policy](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [The four Shop editions](#automatizare).
 
 <a id="learning-and-authority"></a>
 
 ### Decide from evidence and keep what you learn
 
-AI can propose an explanation and cite the sources. The team checks that the observation supports the conclusion before accepting a change. Record the revision, criterion and native evidence so someone else can audit the decision. Reuse validated corrections to improve the next AI-assisted review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) · [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+Record the revision, criterion and native evidence that support acceptance. In ATF TS, replay revalidates the inputs before and after the check. Carry validated corrections into the next review as cited context or a repeatable regression. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) · [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
 
 ### What the evidence supports
 
@@ -321,4 +324,6 @@ AI can propose an explanation and cite the sources. The team checks that the obs
 - **Consistency** shows agreement across implementations.
 - **Validity** depends on an independent criterion and representative checks.
 
-Report the verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
+Match each claim to a check that can observe it. J2 separates simulated transport from live Kafka observations. Rentz reuses Whist's table and verifies its own rules and platform behavior. Chess binds platform evidence to the exact release candidate. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Rentz table contract](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsibilities) · [Chess release qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication).
+
+</details>
