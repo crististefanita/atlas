@@ -13,7 +13,9 @@ Atlas connects test automation frameworks, shared libraries, and applications th
 
 ## Module map
 
-Read the two paths first. **Reference.** C#, TypeScript, and Python port the Shop contracts from J8. **Libraries.** J8 and other JVM suites use J0 directly. The ports use J0 through JVM bridges and keep their native verdict.
+- **Test execution.** J8 supplies the Shop reference. All four editions run the same browser contract with Playwright or Selenium.
+- **Integration.** JVM suites use J0 directly. C#, TypeScript, and Python call it through Java bridges.
+- **Verification.** Governance Kit executes shared rules. ATF Reporting publishes the native verdict and its evidence in Extent.
 
 <details>
 <summary>Dependency diagram</summary>
@@ -21,11 +23,14 @@ Read the two paths first. **Reference.** C#, TypeScript, and Python port the Sho
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: J8 as reference and J0 library dependencies
-    Ports["C# · TS · Py"]
-    Bridge["JVM bridges"]
-    J0["J0 libraries"]
-    J8["ATF J8"]
+    accTitle: J8 reference, native runtimes, and shared verification libraries
+    Ports["C# · TS · Python"]
+    Bridge["Java bridges"]
+    J8["J8 · Java · JUnit"]
+    subgraph J0["ATF J0"]
+        Governance["Governance Kit"]
+        Reporting["ATF Reporting"]
+    end
     Ports -.->|follow| J8
     Ports -->|call| Bridge
     J8 -->|uses| J0
@@ -33,11 +38,11 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — reference, libraries, and consumers</summary>
+<summary>Legend — runtimes, dependencies, and governance</summary>
 
-- The dashed arrow marks J8 as the reference for the Shop contracts. Each port supplies its own scenarios, adapters, and native runner.
-- Solid arrows mark library integration. J8 consumes the published Java libraries directly. The ports invoke the relevant libraries through their own bridges. [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TypeScript bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
-- Other JVM suites include ATF AI, J1, J2, and the games' test suites. Their artifact selections and dependency scopes are defined in each consumer's manifests.
+- **Reference and runtimes.** The dashed arrow marks the J8 contracts carried into each language. The scenario and verdict stay with its native runner. [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) · [TypeScript · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · Python with [pytest](https://docs.pytest.org/en/stable/) (local project).
+- **Library dependencies.** Solid arrows show how the runner reaches the published libraries. Each consumer declares its selected artifacts and scopes. [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TypeScript bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
+- **Rules and proof.** J0 supplies the mechanisms. Each project owns the policy and acceptance decision. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) · [J8 governance integration](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md)
 
 </details>
 
