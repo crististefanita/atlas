@@ -1,10 +1,12 @@
 # Atlas — a Quality Engineering ecosystem
 
+> **A mature engineering system produces verifiable results and lets us verify the mechanisms it uses to judge whether those results are correct.**
+
 ## At a glance
 
 Atlas turns business rules into checks that teams can reuse and audit.
 
-[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii)
+[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -18,7 +20,7 @@ Follow a rule from the code that implements it to the evidence used to verify it
 <summary>Legend — ownership and evidence</summary>
 
 - [Code and tests](#test-levels) make the rule executable.
-- The rule supplies the test expectation.
+- The rule defines the expected result.
 - The producer qualifies the package.
 - The consumer verifies [the loaded package](#publication-references).
 - RAG and LangGraph provide advice.
@@ -281,3 +283,52 @@ sequenceDiagram
 4. **Review the evidence.** Run the project's governance policy. Check the native verdict and its Extent evidence, record the accepted revision and close the feedback item.
 
 Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
+
+<a id="philosophy"></a>
+
+## Engineering Philosophy
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":12}}}%%
+flowchart LR
+    accTitle: Two checks support an engineering decision
+    accDescr: An independent criterion guides a native probe. Control cases test governance. The observed result and the qualified evidence support the decision.
+    Criterion["Criterion"] -->|sets expectation| Native["Native probe"]
+    Native -->|reports result| Decision["Decision"]
+    Controls["Control cases"] -->|test| Governance["Governance"]
+    Governance -->|qualifies evidence| Decision
+```
+
+<details>
+<summary>Legend — behavior and its verification</summary>
+
+- The criterion sets the expected behavior.
+- The native probe records the result.
+- Control cases test the admission rule.
+- The team decides within the observed scope.
+
+</details>
+
+### Contract and verification
+
+- **Quality spans the lifecycle.** Trace the acceptance criterion from the requirement through implementation, regression and release evidence. [J8 verification by change](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof).
+- **Code and tests preserve executable knowledge.** A confirmed reporting defect becomes a native regression that can reproduce it. [J0 regression practice](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
+- **Define the criterion before the run.** ATF AI keeps the test-authored expectation separate from the provider observation and runner verdict. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs).
+
+### Governance and reuse
+
+- **Verify governance itself.** J0 qualifies its controls with admissible, rejected and corrected cases. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication).
+- **Reuse mechanisms and keep ownership local.** J8 verifies the shared library and runs its own policy through JUnit. [J8 consumer policy](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy).
+- **Preserve meaning across technologies.** Shop ports carry the scenario and expected outcome across languages, with a native verdict from each runner. [Shop contract across languages](#automatizare).
+
+### Learning and authority
+
+- **AI advises and the project owns acceptance.** In ATF TS, LangGraph carries the native verifier’s result into the review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary).
+- **Quality checks and AI-assisted reviews evolve together.** Compare each explanation with live sources and evidence. Validated corrections inform the next review. [Calibrating explanations](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#artifact-calibration).
+- **Make knowledge accessible to the team.** Explicit links connect the requirement, source, check and evidence so collaborators can find and verify them. [Traceability contract](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+
+### What the evidence supports
+
+Determinism supports reproduction, including reproduction of an error. Consistency shows agreement across implementations. Validity depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
+
+> **As we integrate artificial intelligence into our engineering practices, do we collectively become part of the mechanism that assures the quality of AI?**
