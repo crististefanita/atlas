@@ -16,19 +16,16 @@ Atlas connects test automation frameworks, shared libraries, and applications th
 J0 publishes the shared libraries. JVM suites consume them directly. The ports use JVM bridges for shared services while their own runners execute the tests and retain the verdict.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: J8 as reference and J0 library dependencies
-    Ports["C# · TS · Python"]
+    Ports["C# · TS · Py"]
     Bridge["JVM bridges"]
     J0["J0 libraries"]
-    subgraph Direct["Direct JVM use"]
-        J8["ATF J8 · Java"]
-        Suites["Other JVM suites"]
-    end
+    J8["ATF J8"]
     Ports -.->|follow| J8
     Ports -->|call| Bridge
-    Direct -->|uses| J0
+    J8 -->|uses| J0
     Bridge -->|loads| J0
 ```
 
@@ -69,7 +66,7 @@ RAG ties recommendations to Git sources. LangGraph can preserve the review state
 <summary><strong>Diagram — from a Git commit to acceptance</strong></summary>
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Advisory review and native evidence for a Git change
     Commit["Git commit"]
