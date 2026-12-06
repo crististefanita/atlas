@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Atlas turns business rules into checks that teams can reuse and audit.
+Atlas connects business rules to reusable checks and auditable evidence.
 
 [Model](#model-executabil) · [ATF project map](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
@@ -191,7 +191,7 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 | ATF C# | [Current guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md#keep-proof-levels-distinct) |
 | ATF TypeScript | [Current guide](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) |
 | ATF Python | [Current guide](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) |
-| ATF J0 | [Current guide](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_Testing_Guide.md#choosing-the-level) |
+| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) |
 | ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) |
 | ATF J1 | [Current guide](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/README.md#choose-by-risk) |
 | ATF J2 | [Test scope · RO](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
@@ -287,9 +287,9 @@ flowchart LR
 <details>
 <summary>Legend — proposal, evidence and decision</summary>
 
-- AI proposes explanations from cited sources.
-- ATF verifies behavior and admission rules.
-- HITL (human-in-the-loop) reviews evidence and decides acceptance.
+- **AI** proposes explanations from cited sources.
+- **ATF** verifies behavior and admission rules.
+- **HITL** (human-in-the-loop) reviews evidence and decides acceptance.
 
 </details>
 
