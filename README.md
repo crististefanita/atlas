@@ -13,20 +13,13 @@ Atlas turns business rules into checks that teams can reuse and audit.
 Follow a rule from the code that implements it to the evidence used to verify it.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Reusable model from business rules to verifiable evidence
     accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
-    Domain["Business rules"]
-    Memory["Code + tests"]
-    Packages["Versioned modules"]
-    Review["RAG · LangGraph"]
-    Checks["Verification"]
-    Domain -->|shapes| Memory
-    Memory -->|feeds| Review
-    Memory -->|produces proof| Checks
-    Packages -->|supply rules| Checks
-    Review -.->|advises| Checks
+    Rules["Rules + tests"] -->|prove| Checks["Verification"]
+    Libraries["Libraries"] -->|supply checks| Checks
+    Review["AI review"] -.->|advises| Checks
 ```
 
 <details>
@@ -59,19 +52,17 @@ flowchart LR
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Java peers, Shop ports, and J0 dependencies
     accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
-    subgraph Java["Java frameworks"]
-        J8["ATF J8"]
-        Peers["ATF AI · J1 · J2"]
-    end
-    Ports["C# · TS · ATF-PY"]
+    Java["Java suites"]
+    Ports["Shop ports"]
     J0["ATF J0"]
-    Java -->|uses| J0
-    Ports -->|via bridges| J0
-    Ports -.->|Shop model| J8
+    J8["J8 scenarios"]
+    Java -->|use| J0
+    Ports -->|via bridge| J0
+    Ports -.->|follow| J8
 ```
 
 <details>
@@ -130,7 +121,8 @@ flowchart LR
 <summary>Legend — publication and local verification</summary>
 
 - [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries. Each consumer verifies the version it uses and applies its own policy.
-- J8 verifies the shared library and runs its local profile through JUnit. Diagnostics identify the rule, location and reason. A wrong root, an empty required inventory or an unexecuted rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+- J8 verifies the shared library and runs its local profile through JUnit. Diagnostics identify the rule, location and reason.
+- A wrong root, missing inventory or unexecuted rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
 
 </details>
 
@@ -144,17 +136,12 @@ flowchart LR
 The release gate reads the native receipts and checks the identity of the candidate they support.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":6,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Shared game release qualification
     accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
-    Plan["RAG plan"]
-    Tests["Native tests"]
-    Artifact["APK + manifest"]
-    Gate["Release gate"]
-    Plan -.->|guides| Tests
-    Tests -->|give results| Gate
-    Artifact -->|identifies| Gate
+    Tests["Native receipts"] -->|supply results| Gate["Release gate"]
+    APK["APK manifest"] -->|identifies| Gate
 ```
 
 <details>
@@ -175,15 +162,15 @@ flowchart LR
 ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":32,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":4,"boxTextMargin":2,"noteMargin":5,"messageMargin":14,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: Resume an ATF TypeScript review
     accDescr: The graph reads a checkpoint and checks source and evidence. Matching inputs permit native verification, and changed inputs stop the resumed review.
     participant G as LangGraph
     participant C as Checkpoint
     participant N as Verifier
-    G->>C: Read saved context
-    C-->>G: Source and evidence
+    G->>C: Read context
+    C-->>G: Sources + proof
     alt Inputs match
         G->>N: Verify evidence
         N-->>G: Native verdict
@@ -295,18 +282,17 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 Versioned rules, code, tests and run evidence give AI context it can verify. It can clarify requirements, draft implementations and regression cases, and explain where behavior departed from the contract.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":46,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":5,"messageMargin":23,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
+sequenceDiagram
+    accDescr: AI drafts a check from the rules. Human review approves it before native execution supplies evidence.
     accTitle: Traceable context, human review and native regression
-    Context["Contracts + tests"]
-    Assist["AI · LangGraph"]
-    Human["HITL review"]
-    Suite["Native suites"]
-    Evidence["Audit evidence"]
-    Context -->|grounds| Assist
-    Assist -.->|proposes| Human
-    Human -->|approves| Suite
-    Suite -->|records| Evidence
+    participant A as AI
+    participant H as Team
+    participant N as Native
+    A->>A: Read rules
+    A-->>H: Draft check
+    H->>N: Approve case
+    N-->>H: Audit evidence
 ```
 
 <details>
@@ -321,4 +307,4 @@ flowchart LR
 
 RAG finds relevant sources. LangGraph records the state of the review. In human-in-the-loop (HITL) review, the team resolves ambiguities, approves the expected result and updates the rules and tests after reviewing the evidence.
 
-**Start with the player’s intent.** After a restart, the game should reopen at the saved hand. Check the restored state in a component, then verify the real restart in an Android probe. The report shows the expected hand and what appeared. [Choose the test level](docs/testing/README.md#shared-test-model).
+**Player intent.** The game should reopen at the saved hand after restart. Check the restored state in a component and the real restart in an Android probe. [Choose the test level](docs/testing/README.md#shared-test-model).

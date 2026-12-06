@@ -23,14 +23,12 @@ Start by running `git diff --check` in each checkout. Apply the J0 documentation
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Choosing a check from the behavior at risk
     accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
-    Risk["Behavior at risk"] -->|selects| Focus["Focused test"]
-    Risk -->|may require| Platform["Platform probe"]
-    Focus -->|records| Evidence["Native result"]
-    Platform -->|records| Evidence
+    Focus["Focused test"] -->|records| Result["Native result"]
+    Platform["Platform probe"] -->|records| Result
 ```
 
 <details>
@@ -50,7 +48,11 @@ flowchart LR
 | Platform sanity or E2E | Actual browser input, Android lifecycle, accessibility, rendering, or deployment | An Android probe reopens a saved game after a process restart. |
 | Governance | Source boundaries, documentation, test selection, or evidence admission | The gate rejects a receipt from a different run. |
 
-Keep the requirement, expected result and native case identity together. For a rule change, start with a unit check. For a screen or saved state, start with a component case. Add a platform probe when the claim depends on rendering, input or process lifecycle. Audit the selected regression through expected and observed behavior, including the negative case. [Shop contract, test and evidence](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence).
+Keep the requirement, expected result and native case identity together.
+
+- Start with a unit check for a rule and a component case for a screen or saved state.
+- Add a platform probe when the claim depends on rendering, input or process lifecycle.
+- Audit expected and observed behavior, including the negative case. [Shop contract, test and evidence](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence).
 
 ## Worked examples from Whist and Chess
 
@@ -77,13 +79,12 @@ ATF J8 runs the same Shop scenarios with Playwright and Selenium. Compare class,
 RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":16,"padding":7,"diagramPadding":38}}}%%
 flowchart LR
     accTitle: Advisory review and native qualification
     accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
-    Source["Pinned Git source"] -->|via RAG| Checkpoint["LangGraph checkpoint"]
-    Checkpoint -.->|informs| Decision["Project decision"]
-    Native["Native verification"] -->|supplies| Decision
+    Review["RAG checkpoint"] -.->|advises| Decision["Project decision"]
+    Native["Native result"] -->|supplies| Decision
 ```
 
 <details>
@@ -109,13 +110,16 @@ A checkpoint records what can be resumed. Each project revalidates the evidence 
 - **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
-flowchart LR
+stateDiagram-v2
     accTitle: Checkpoint recovery
     accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
-    Checkpoint["Checkpoint"] -->|revalidates| Review["Inputs and receipts"]
-    Review -->|match| Resume["Resume remaining work"]
-    Review -->|differ| Policy["Apply project policy"]
+    state "Checkpoint" as Saved
+    state "Validate evidence" as Verify
+    state "Resume work" as Resume
+    state "Follow policy" as Policy
+    Saved --> Verify: Recheck inputs
+    Verify --> Resume: Match
+    Verify --> Policy: Differ
 ```
 
 <details>
