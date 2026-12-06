@@ -55,23 +55,23 @@ flowchart LR
 
 <a id="module-map"></a>
 
-Follow the dependency arrows to J0 and the dashed line to the Shop reference.
+Follow the dependency arrows to atf_j0 and the dashed line to the Shop reference.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":12,"rankSpacing":8,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: ATF frameworks, Shop ports, and shared libraries
-    accDescr: ATF J0 publishes shared libraries. Java frameworks consume selected J0 packages directly. The Shop ports follow ATF J8's scenario contract and use a JVM reporting bridge.
+    accDescr: atf_j0 publishes shared libraries. Java frameworks consume selected atf_j0 packages directly. The Shop ports follow atf_j8's scenario contract and use a JVM reporting bridge.
     subgraph Java["Java frameworks"]
-        J8["ATF J8"]
-        AI["ATF AI"]
-        Peers["ATF J1 · ATF J2"]
+        J8["atf_j8"]
+        AI["ATF_AI"]
+        Peers["atf_j1 · atf_j2"]
     end
     subgraph Ports["Shop ports"]
-        DotnetTs["ATF CS · ATF TS"]
-        Python["ATF-PY"]
+        DotnetTs["atf_CS · atf_ts"]
+        Python["atf_py"]
     end
-    J0["ATF J0"]
+    J0["atf_j0"]
     Java -->|uses| J0
     Ports -->|via JVM| J0
     Ports -.->|Shop model| J8
@@ -80,10 +80,10 @@ flowchart LR
 <details>
 <summary>Legend — libraries, Java frameworks and Shop ports</summary>
 
-- [ATF J0](#platforma-atf) publishes shared libraries.
-- [Java frameworks](#java-examples) consume selected J0 packages directly.
-- ATF J8 defines the [Shop scenario contract](#automatizare).
-- [Shop ports](#runtime-references) run natively and report via JVM.
+- [atf_j0](#platforma-atf) publishes shared libraries.
+- [Java frameworks](#java-examples): atf_j8, ATF_AI, atf_j1 and atf_j2; they consume selected atf_j0 packages directly.
+- atf_j8 defines the [Shop scenario contract](#automatizare).
+- [Shop ports](#runtime-references): atf_CS, atf_ts and atf_py; they run natively and report via JVM.
 
 </details>
 
@@ -94,10 +94,10 @@ flowchart LR
 
 | Project | Role in the ecosystem |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop with JUnit, Playwright and Selenium. |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API checks with separate contracts, adapters and evidence. |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | UI and API journeys owned by the Shop and AutoEx suites. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate on simulated transport with a separate live Kafka observer. |
+| [atf_j8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java reference for Practice Shop with JUnit, Playwright and Selenium. |
+| [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API checks with separate contracts, adapters and evidence. |
+| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | UI and API journeys owned by the Shop and AutoEx suites. |
+| [atf_j2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate on simulated transport with a separate live Kafka observer. |
 
 </details>
 
@@ -108,10 +108,10 @@ flowchart LR
 
 | Project | Role in the ecosystem |
 | --- | --- |
-| [ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | .NET port of Shop. NUnit records the verdict and the JVM bridge publishes Extent. |
-| [ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript port of Shop. Node records the verdict and LangGraph can replay the review. |
-| [ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | Python port of Shop. pytest records verdicts for Playwright and Selenium runs. |
-| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) | Owns and publishes shared Java contracts, governance and reporting. |
+| [atf_CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | .NET port of Shop. NUnit records the verdict and the JVM bridge publishes Extent. |
+| [atf_ts](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript port of Shop. Node records the verdict and LangGraph can replay the review. |
+| [atf_py](https://github.com/crististefanita/atf_py/blob/main/README.md) | Python port of Shop. pytest records verdicts for Playwright and Selenium runs. |
+| [atf_j0](https://github.com/crististefanita/atf_j0/blob/main/README.md) | Owns and publishes shared Java contracts, governance and reporting. |
 
 </details>
 
