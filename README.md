@@ -1,18 +1,34 @@
 # Atlasul proiectelor publice
 
+## Pe scurt
+
 Joacă Whist, Rentz sau șah direct în browser. Apoi vezi cum sunt verificate regulile și interfețele, cum arată același model de testare în patru limbaje și cum devine un rezultat o dovadă pe care o poți inspecta. Atlasul reunește proiectele publice ale contului [crististefanita](https://github.com/crististefanita).
 
 [Jocuri](#jocuri) · [ATF Shop](#automatizare) · [Platforma ATF](#platforma-atf) · [AI și verificare](#ai-si-verificare) · [Lecții învățate](#lectii)
 
+### Harta portofoliului
+
 ```mermaid
-flowchart TD
-    Atlas["Atlasul proiectelor"]
-    Atlas --> Jocuri["Jocuri<br/>Whist · Rentz · Șah"]
-    Atlas --> Shop["ATF Shop<br/>Java · C# · Python · TypeScript"]
-    Atlas --> Platforma["Platforma ATF<br/>Biblioteci · integrări · cadre"]
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Atlas["Atlas"]
+    Jocuri["Jocuri"]
+    ATF["Automatizare"]
+    Shop["ATF Shop"]
+    Platforma["Platforma ATF"]
+    Atlas -->|prezintă| Jocuri
+    Atlas -->|grupează| ATF
+    ATF -->|include| Shop
+    ATF -->|include| Platforma
 ```
 
-**Legendă.** Săgețile grupează proiectele după scop. Legăturile către README-urile proiectelor sunt în tabele.
+<details>
+<summary><strong>Legendă — familiile din atlas</strong></summary>
+
+- Primele săgeți separă jocurile de proiectele de automatizare, astfel încât cititorul să poată alege unde începe.
+- Ramura ATF distinge variantele suitei Shop de bibliotecile și integrările reutilizabile. Relațiile sunt editoriale.
+
+</details>
 
 ## Jocuri
 
@@ -41,16 +57,31 @@ Runnerul și integrarea cu browserul se adaptează la fiecare limbaj. Modelul de
 
 <a id="verificare"></a>
 
+### De la scenariul Shop la dovadă
+
 ```mermaid
-flowchart TD
-    Variante["J8 · C# · Python · TypeScript"] --> Scenariu["Scenarii Practice Shop"]
-    Scenariu --> Browser["Playwright sau Selenium"]
-    Browser --> Comparatie["Observații comparate"]
-    Comparatie --> Verdict["Verdictul runnerului"]
-    Comparatie --> Extent["Raport Extent"]
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Scenariu["Scenariu Shop"]
+    Browser["Browser"]
+    Probe["Observații"]
+    Verdict["Verdict"]
+    HTML["Extent HTML"]
+    Scenariu -->|controlează| Browser
+    Browser -->|furnizează| Probe
+    Probe -->|susțin| Verdict
+    Probe -->|alimentează| HTML
 ```
 
-**Legendă.** Variantele folosesc același model de testare. Runnerul păstrează verdictul, iar Extent prezintă dovezile. J8 folosește direct biblioteca Java de raportare. Variantele C#, Python și TypeScript o apelează printr-o punte locală. [Playwright](https://playwright.dev/) · [Selenium](https://www.selenium.dev/documentation/).
+<details>
+<summary><strong>Legendă — execuție, verdict și raportare</strong></summary>
+
+- În J8, C#, Python și TypeScript, Playwright sau Selenium furnizează observațiile. Scenariul le compară cu așteptările, iar runnerul consemnează verdictul.
+- Raportul păstrează comparațiile și dovezile. J8 apelează direct biblioteca Java, iar celelalte variante folosesc o punte locală.
+
+</details>
+
+[Playwright](https://playwright.dev/) · [Selenium](https://www.selenium.dev/documentation/)
 
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
@@ -80,32 +111,70 @@ Folosim AI pentru analiza schimbărilor și pentru propuneri de cod, teste și d
 
 <a id="rag-langgraph"></a>
 
-### RAG și LangGraph
+### Ce orchestrează LangGraph
 
-În ATF TS, fluxul caută fragmente în sursele Git și le asociază verdictului produs de verificarea proiectului. În Chess Lab, pilotul de release compară suitele și dovezile într-un flux consultativ. Calificarea livrării rămâne la `ReleaseGate`.
+ATF TS folosește RAG pentru a găsi surse relevante și LangGraph pentru a lega citările de verificarea nativă. În Chess Lab, pilotul de release verifică reluarea, compară selecția de suite și reconciliază dovezile.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    T["ATF TS · revizuire"] --> C["Citări din Git și verdictul verificării"]
-    S["Chess Lab · pilot de release"] --> D["Selecția suitelor și verificarea dovezilor"]
+    TS["ATF TS"]
+    Citate["Citări Git"]
+    Nativ["Verdict nativ"]
+    Chess["Chess · reluare"]
+    Suite["Selecție suite"]
+    Dovezi["Dovezi"]
+    Stare["Stare pilot"]
+    TS -->|extrage| Citate
+    Citate -->|precedă| Nativ
+    Chess -->|precedă| Suite
+    Suite -->|delimitează| Dovezi
+    Dovezi -->|determină| Stare
 ```
 
-**Legendă.** Fiecare ramură arată rezultatul unui flux documentat în proiectul său. [README ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) · [README Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) · [Documentație LangGraph](https://docs.langchain.com/oss/javascript/langgraph/overview).
+<details>
+<summary><strong>Legendă — citări și autoritate</strong></summary>
+
+- ATF TS citează fragmente dintr-un commit și preia verdictul calculat de verificarea proiectului. Săgețile indică ordinea etapelor.
+- În Chess, pilotul leagă suitele selectate de dovezile disponibile și raportează o stare consultativă. `ReleaseGate` stabilește calificarea livrării.
+
+</details>
+
+<details>
+<summary><strong>Referințe — implementări și verificare</strong></summary>
+
+- [Contractul RAG ATF TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Fluxul LangGraph ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
+- [Pilotul Chess Lab](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Procedura de release Chess Lab](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+- [Documentație LangGraph](https://docs.langchain.com/oss/javascript/langgraph/overview)
+
+</details>
 
 <a id="lectii"></a>
 
 ## Lecții învățate
 
+### Cum alegem nivelul de verificare
+
 ```mermaid
-flowchart TD
-    Schimbare["Schimbare în proiect"] --> Criteriu["Alege comportamentul de verificat"]
-    Criteriu -->|reguli sau stare| Componente["Teste de componentă"]
-    Criteriu -->|afișare sau reluare| Platforma["Probă pe platformă"]
-    Componente --> Dovezi["Aserțiuni, raport și sursa rulării"]
-    Platforma --> Dovezi
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+flowchart LR
+    Schimbare["Schimbare"]
+    Componente["Componente"]
+    Platforma["Platformă"]
+    Dovezi["Dovezi"]
+    Schimbare -->|alege proba| Componente
+    Schimbare -->|alege proba| Platforma
+    Componente -->|produc| Dovezi
+    Platforma -->|produce| Dovezi
 ```
 
-**Legendă.** Nivelul probei urmează comportamentul schimbat. Dacă actualizarea afectează și regulile, și interfața, sunt necesare dovezi din ambele ramuri.
+<details>
+<summary><strong>Legendă — acoperirea unei schimbări</strong></summary>
+
+- Componentele verifică reguli și stare pe intrări controlate. Probele pe platformă urmăresc afișarea, interacțiunea și reluarea în mediul țintă.
+- Când o schimbare atinge ambele responsabilități, verificăm ambele ramuri. Dovezile păstrează rezultatul și sursa rulării.
+
+</details>
 
 | Lecție | Cum se aplică |
 | --- | --- |
