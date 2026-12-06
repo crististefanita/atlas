@@ -14,17 +14,29 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 
 Urmărește traseul unei reguli de la implementare la dovezile folosite pentru verificare.
 
-![Model reutilizabil de la reguli de domeniu la dovezi](docs/diagrams/verification-model.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Model reutilizabil de la reguli de domeniu la dovezi
+    Domain["Reguli de domeniu"]
+    Memory["Cod + teste"]
+    Packages["Module versionate"]
+    Review["RAG · LangGraph"]
+    Checks["Guvernanță + probe"]
+    Domain -->|modelează| Memory
+    Memory -->|alimentează| Review
+    Memory -->|produce dovezi| Checks
+    Packages -->|oferă reguli| Checks
+    Review -.->|propune| Checks
+```
 
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- [Codul și testele](#test-levels) fac regula executabilă.
-- Regula fixează rezultatul așteptat.
-- Producătorul califică pachetul.
-- Consumatorul verifică [pachetul încărcat](#publication-references).
-- RAG și LangGraph oferă recomandări.
-- Verificările proiectului stabilesc rezultatul.
+- Regulile de domeniu devin verificabile prin [cod și teste](#test-levels).
+- [J0 califică modulele comune](#publication-references).
+- Consumatorii verifică modulele pe care le încarcă.
+- [RAG orientează revizuirea](#rag-langgraph). Proiectul decide pe dovezi native.
 
 </details>
 
@@ -49,7 +61,6 @@ Săgețile continue arată dependențele față de J0. Săgeata întreruptă ara
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Cadrele Java, porturile Shop și dependențele J0
-    accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
     subgraph Java["Framework-uri Java"]
         J8["ATF J8"]
         Peers["ATF AI · J1 · J2"]
@@ -64,40 +75,37 @@ flowchart LR
 <details>
 <summary>Legendă — cadre Java și porturi Shop</summary>
 
-- [J8, J1 și ATF AI sunt cadre Java](#java-examples).
-- J2 acoperă mesageria și datele.
-- [J8 este reperul porturilor Shop](#automatizare).
-- Suitele JVM folosesc direct J0.
-- Porturile folosesc punți Java.
-- UI cu Playwright sau Selenium.
-- [Runnere și surse de bibliotecă](#runtime-references).
-
-</details>
-
-<a id="runtime-references"></a>
-
-<details>
-<summary>Referințe — runnere și biblioteci</summary>
-
-- [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
-- [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · [ATF-PY · pytest](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#tehnologii).
-- [Punte C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-reporting/README.md#technology-stack) · [Punte TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-reporting/README.md#limita-operațională).
-- [Proveniență J8](https://github.com/crististefanita/atf_j8/blob/main_RO/lib/README.md) · [Guvernanță J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală).
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md).
+- [Cadrele Java](#java-examples) folosesc biblioteci J0.
+- [Porturile Shop](#runtime-references) folosesc o punte JVM pentru raportare.
+- Săgeata întreruptă indică [scenariile de referință J8](#automatizare).
 
 </details>
 
 <a id="java-examples"></a>
 
 <details>
-<summary>Exemple Java</summary>
+<summary>Cadre Java</summary>
 
-| Framework Java | Rol în ecosistem |
+| Proiect | Rol în ecosistem |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Referința Java pentru Practice Shop. JUnit rulează același contract UI cu Playwright și Selenium. |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Verificare UI și API cu contracte, adaptoare și dovezi separate. [Arhitectură](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Contracte proprii aplicațiilor Shop și AutoEx pentru fluxuri API și UI. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Teste Eventuate pe transport simulat și observator separat pentru Kafka real. [Perimetru](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#limite-curente-ale-scaffold-ului) |
+| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | Referința Java pentru Practice Shop cu JUnit, Playwright și Selenium. |
+| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
+| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
+| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
+
+</details>
+
+<a id="runtime-references"></a>
+
+<details>
+<summary>Porturi Shop și biblioteci comune</summary>
+
+| Proiect | Rol în ecosistem |
+| --- | --- |
+| [ATF CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | Port .NET pentru Shop. NUnit emite verdictul, iar puntea JVM publică Extent. |
+| [ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | Port TypeScript pentru Shop, cu verdict Node și revizuire reluabilă prin LangGraph. |
+| [ATF-PY](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | Port Python pentru Shop, cu verdict pytest pentru Playwright și Selenium. |
+| [ATF J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) | Deține și publică bibliotecile Java pentru contracte, guvernanță și raportare. |
 
 </details>
 
@@ -107,7 +115,7 @@ flowchart LR
 
 ## Biblioteci comune și guvernanță executabilă
 
-| Bibliotecă | Rol | Politică |
+| Bibliotecă | Mecanism comun | Politică locală |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracte și porturi | Adaptoare și setări |
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Verificări | Reguli și praguri |
@@ -116,9 +124,9 @@ flowchart LR
 <details>
 <summary>Legendă — publicare și verificare locală</summary>
 
-- [ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) califică și publică bibliotecile versionate. Fiecare consumator verifică versiunea folosită și aplică politica proprie.
-- J8 verifică biblioteca primită și rulează profilul propriu prin JUnit. Diagnosticul arată regula, locul și cauza.
-- O rădăcină greșită, un inventar obligatoriu gol sau o regulă nerulată blochează acceptarea. [Verificarea în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) · [Proprietarii regulilor](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy)
+- [J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) califică și publică bibliotecile versionate.
+- [J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) verifică pachetul și aplică politica locală.
+- Diagnosticul indică regula, locul și cauza.
 
 </details>
 
@@ -131,18 +139,26 @@ flowchart LR
 
 Poarta de release citește recepțiile native și verifică identitatea candidatului pe care îl susțin.
 
-![Calificarea livrării pe baza dovezilor](docs/diagrams/release-evidence.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Calificarea livrării pe baza dovezilor
+    Plan["Plan RAG"]
+    Tests["Probe native"]
+    Artifact["APK + manifest"]
+    Gate["Poarta de release"]
+    Plan -.->|orientează| Tests
+    Tests -->|emit dovezi| Gate
+    Artifact -->|se verifică| Gate
+```
 
 <details>
 <summary>Legendă — selecție și dovezi</summary>
 
-- RAG propune ce să verifici.
-- Proiectul își aplică politica de selecție.
-- Poarta confruntă recepțiile cu buildul.
-- [Dovezile de release](#release-evidence) identifică buildul.
-- [Release Whist](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Release Rentz](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare).
-- [Release Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Revizuire TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională).
-- [Probe pe patru niveluri](#test-levels).
+- RAG propune verificări pentru fiecare schimbare.
+- [Suitele native](#test-levels) emit recepții.
+- [Manifestul](#release-evidence) identifică revizia sursei și APK-ul.
+- Poarta de release verifică recepțiile candidatului.
 
 </details>
 
@@ -150,16 +166,31 @@ Poarta de release citește recepțiile native și verifică identitatea candidat
 
 ATF TypeScript ilustrează o revizuire în mod citire care pornește dintr-un checkpoint existent și returnează rezultatul verificatorului nativ.
 
-![Revizuirea reluabilă în LangGraph](docs/diagrams/langgraph-review.svg)
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: Revizuire reluabilă cu verificare nativă
+    participant G as LangGraph
+    participant C as Checkpoint
+    participant N as Control nativ
+    G->>C: Fixează sursa, planul și dovezile
+    G->>C: Reia revizuirea
+    C-->>G: Starea fixată
+    alt Contextul concordă
+        G->>N: Cere verificarea nativă
+        N-->>G: Verdict și dovezi
+    else Contextul s-a schimbat
+        G->>G: Reface planul
+    end
+```
 
 <details>
 <summary>Legendă — reluare și verdict nativ</summary>
 
-- [ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) revalidează revizia, citările și dovezile.
-- Verificatorul nativ emite verdictul.
-- [Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) reia etapele pe baza recepțiilor admise.
-- [Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph) confruntă planul JVM cu dovezile.
-- ReleaseGate califică și publică.
+- Checkpointul leagă sursa, citările și dovezile.
+- Reluarea verifică din nou aceste intrări.
+- Intrările schimbate opresc reluarea și cer un checkpoint nou.
+- [Verificatorul nativ](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) emite verdictul.
 
 </details>
 
@@ -198,7 +229,7 @@ ATF TypeScript ilustrează o revizuire în mod citire care pornește dintr-un ch
 
 J8 definește scenariile Practice Shop. Fiecare port implementează contractul și emite verdictul prin propriul runner. [Contractul scenariilor](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/README.md).
 
-| Ediție | Runner | Teste |
+| Ediție | Runner | Teste și rapoarte |
 | --- | --- | --- |
 | [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | JUnit | [Strategie](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md) |
 | [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit | [Strategie](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#rulare-și-înțelegere) · [Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md) |
@@ -223,7 +254,7 @@ Toate cele patru ediții verifică UI-ul cu Playwright și Selenium. Java folose
 
 Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și cum verificăm fiecare graniță.
 
-| Joc | Probă | Web | Dovezi |
+| Laborator | Graniță verificată | Joacă | Verificare |
 | --- | --- | --- | --- |
 | [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract masă comună | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Teste](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md)<br>[RAG](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării)<br>[Dovezi](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
 | [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/README.md) | [Masă comună](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități), punctaj separat | [Web](https://github.com/crististefanita/rentz/blob/main_RO/README.md#jocul) | [Teste](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/README.md#ghiduri)<br>[RAG](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare)<br>[Dovezi](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md) |
@@ -243,7 +274,21 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 AI-ul pornește de la revizia curentă a proiectului. RAG găsește sursele relevante, iar LangGraph poate păstra revizia, planul și dovezile. Prin revizuire umană (HITL), echipa clarifică așteptările înainte de schimbarea implementării.
 
-![Cerințe ATF, calibrare locală și verificare](docs/diagrams/atf-change.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Cerințe ATF, calibrare locală și verificare
+    accDescr: Cerința se confruntă cu codul, testele și documentația live. Reperele externe ajută calibrarea în regim de citire. Echipa aprobă schimbarea locală, apoi testele și guvernanța o verifică.
+    Requirement["Cerință"]
+    Live["Cod · teste · README"]
+    Reference["Repere externe"]
+    Change["Schimbare locală"]
+    Proof["Probe + guvernanță"]
+    Requirement -->|verificăm în| Live
+    Reference -.->|calibrează| Live
+    Live -->|HITL aprobă| Change
+    Change -->|trece prin| Proof
+```
 
 <details>
 <summary>Legendă — responsabilitatea verificării</summary>
