@@ -1,7 +1,5 @@
 # Atlas — a Quality Engineering ecosystem
 
-[English](https://github.com/crististefanita/atlas/blob/main/README.md) · [Română](https://github.com/crististefanita/atlas/blob/main_RO/README.md)
-
 ## At a glance
 
 Atlas turns business rules into checks that teams can reuse and audit.
@@ -172,8 +170,7 @@ sequenceDiagram
     participant C as Checkpoint
     participant N as Native check
     G->>C: Pin source, plan and evidence
-    G->>C: Resume the review
-    C-->>G: Pinned state
+    C-->>G: Pinned state on resume
     alt Inputs match
         G->>N: Request native verification
         N-->>G: Verdict and evidence
