@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="114" viewBox="0 0 330 114" role="img" aria-labelledby="title description">
+  <title id="title">Calificarea livrării pe baza dovezilor</title>
+  <desc id="description">Planul RAG ghidează alegerea probelor native. Poarta compară recepțiile probelor cu ediția identificată de manifestul APK.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #fafafa; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      rect:not(.background) { fill: #303030; stroke: #929292; }
+      .route { stroke: #b9b9b9; }
+      .arrow { fill: #b9b9b9; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+  </style>
+  <rect class="background" width="330" height="114" rx="8"/>
+  <path class="route advisory" d="M92 29 H104"/>
+  <path class="route" d="M205 29 L223 54"/>
+  <path class="route" d="M205 87 L223 61"/>
+  <rect x="10" y="12" width="82" height="34" rx="4"/>
+  <text class="node" x="51" y="33">Plan RAG</text>
+  <rect x="107" y="12" width="98" height="34" rx="4"/>
+  <text class="node" x="156" y="33">Probe native</text>
+  <rect x="107" y="70" width="98" height="34" rx="4"/>
+  <text class="node" x="156" y="91">Manifest APK</text>
+  <rect x="226" y="40" width="94" height="38" rx="4"/>
+  <text class="node" x="273" y="56">Poartă de</text>
+  <text class="node" x="273" y="70">release</text>
+</svg>
