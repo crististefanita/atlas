@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="140" viewBox="0 0 330 140" role="img" aria-labelledby="title description">
+  <title id="title">ATF requirements, local calibration and verification</title>
+  <desc id="description">The requirement and external references are checked against live code, tests and documentation. Human review approves a local change, then native checks and governance verify it.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #fafafa; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      rect:not(.background) { fill: #303030; stroke: #929292; }
+      .route { stroke: #b9b9b9; }
+      .arrow { fill: #b9b9b9; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+    rect.framework-group { fill: none; stroke-dasharray: 4 3; }
+  </style>
+  <rect class="background" width="330" height="140" rx="8"/>
+  <path class="route" d="M99 28 L119 62"/>
+  <path class="route advisory" d="M99 111 L119 75"/>
+  <path class="route" d="M211 62 L228 29"/>
+  <path class="route" d="M275 46 V91"/>
+  <text class="edge" x="216" y="27">HITL</text>
+  <rect x="10" y="11" width="89" height="35" rx="4"/>
+  <text class="node" x="54.5" y="32.5">Criterion</text>
+  <rect x="10" y="94" width="89" height="35" rx="4"/>
+  <text class="node" x="54.5" y="108.5">External</text>
+  <text class="node" x="54.5" y="122.5">references</text>
+  <rect x="122" y="49" width="89" height="39" rx="4"/>
+  <text class="node" x="166.5" y="65.5">Code · tests</text>
+  <text class="node" x="166.5" y="79.5">README</text>
+  <rect x="231" y="11" width="88" height="35" rx="4"/>
+  <text class="node" x="275" y="25.5">Local</text>
+  <text class="node" x="275" y="39.5">change</text>
+  <rect x="231" y="94" width="88" height="35" rx="4"/>
+  <text class="node" x="275" y="108.5">Checks +</text>
+  <text class="node" x="275" y="122.5">governance</text>
+</svg>

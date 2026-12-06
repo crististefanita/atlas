@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="159" viewBox="0 0 330 159" role="img" aria-labelledby="title description">
+  <title id="title">Java peers, Shop ports, and J0 dependencies</title>
+  <desc id="description">J8, ATF AI, J1 and J2 are Java frameworks that use J0. The Shop ports use J0 through bridges and follow the J8 scenario contract.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="arrow" d="M0 0L7 3.5L0 7Z" fill="#555555"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #fafafa; }
+    rect:not(.background) { fill: #eeeeee; stroke: #858585; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 12px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      rect:not(.background) { fill: #303030; stroke: #929292; }
+      .route { stroke: #b9b9b9; }
+      .arrow { fill: #b9b9b9; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+    rect.framework-group { fill: none; stroke-dasharray: 4 3; }
+  </style>
+  <rect class="background" width="330" height="159" rx="8"/>
+  <rect class="framework-group" x="8" y="9" width="116" height="91" rx="4"/>
+  <text class="edge" x="66" y="24">Java</text>
+  <path class="route" d="M124 52 H218"/>
+  <path class="route" d="M267 110 V80"/>
+  <path class="route advisory" d="M188 124 L121 46"/>
+  <text class="edge" x="169" y="46">use</text>
+  <text class="edge" x="292" y="95">bridges</text>
+  <text class="edge" x="150" y="112">Shop</text>
+  <rect x="14" y="31" width="104" height="24" rx="4"/>
+  <text class="node" x="66" y="47">ATF J8</text>
+  <rect x="14" y="65" width="104" height="25" rx="4"/>
+  <text class="node" x="66" y="81.5">ATF AI · J1 · J2</text>
+  <rect x="221" y="38" width="98" height="39" rx="4"/>
+  <text class="node" x="270" y="61.5">ATF J0</text>
+  <rect x="188" y="110" width="131" height="38" rx="4"/>
+  <text class="node" x="253.5" y="133">C# · TS · ATF-PY</text>
+</svg>

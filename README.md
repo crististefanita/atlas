@@ -14,22 +14,7 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 Follow a rule from the code that implements it to the evidence used to verify it.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Reusable model from business rules to verifiable evidence
-    accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
-    Domain["Business rules"]
-    Memory["Code + tests"]
-    Packages["Versioned modules"]
-    Review["RAG · LangGraph"]
-    Checks["Verification"]
-    Domain -->|shapes| Memory
-    Memory -->|feeds| Review
-    Memory -->|produces proof| Checks
-    Packages -->|supply rules| Checks
-    Review -.->|advises| Checks
-```
+![Reusable model from business rules to verifiable evidence](docs/diagrams/verification-model.svg)
 
 <details>
 <summary>Legend — ownership and evidence</summary>
@@ -60,21 +45,7 @@ flowchart LR
 
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Java peers, Shop ports, and J0 dependencies
-    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
-    subgraph Java["Java frameworks"]
-        J8["ATF J8"]
-        Peers["ATF AI · J1 · J2"]
-    end
-    Ports["C# · TS · ATF-PY"]
-    J0["ATF J0"]
-    Java -->|uses| J0
-    Ports -->|via bridges| J0
-    Ports -.->|Shop model| J8
-```
+![Java peers, Shop ports, and J0 dependencies](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legend — Java peers and Shop ports</summary>
@@ -125,7 +96,7 @@ flowchart LR
 | Library | Role | Policy |
 | --- | --- | --- |
 | [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) | Contracts and ports | Adapters and settings |
-| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Checks and diagnostics | Rules and thresholds |
+| [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Checks | Rules and thresholds |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Evidence in Extent | Assertions and verdict |
 
 <details>
@@ -258,21 +229,7 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: ATF requirements, local calibration and verification
-    accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
-    Requirement["Requirement"]
-    Live["Code · tests · README"]
-    Reference["External references"]
-    Change["Local change"]
-    Proof["Tests + governance"]
-    Requirement -->|check against| Live
-    Reference -.->|calibrate| Live
-    Live -->|HITL approves| Change
-    Change -->|runs| Proof
-```
+![ATF requirements, local calibration and verification](docs/diagrams/atf-change.svg)
 
 <details>
 <summary>Legend — verification ownership</summary>
