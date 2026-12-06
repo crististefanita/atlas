@@ -21,6 +21,7 @@ Rulează întâi `git diff --check` în fiecare checkout. Aplică regulile J0 de
 Pornește de la comportamentul care poate fi afectat. Alege cel mai mic test care îl poate observa și derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă.
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
 flowchart LR
     accTitle: Alegerea verificării după comportamentul afectat
     accDescr: O schimbare selectează un test focalizat sau o probă de platformă. Runnerul consemnează ce dovedește fiecare probă.
@@ -54,12 +55,12 @@ La portarea unui contract Shop, compară scenariul, rezultatul așteptat, fixtur
 RAG recuperează contextul proiectului cu citări. LangGraph poate consemna starea revizuirii și coordona reluarea ei. Verificările proiectului furnizează rezultatul folosit la acceptanță.
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
 flowchart LR
     accTitle: Revizuire consultativă și calificare nativă
     accDescr: Traseul consultativ leagă sursa Git de un checkpoint. Rezultatele native ajung direct la responsabilul acceptanței.
     Source["Sursă Git fixată"] -->|furnizează| Context["Context RAG"]
-    Context -->|alimentează| Review["Revizuire LangGraph"]
-    Review -->|consemnează| Checkpoint["Checkpoint"]
+    Context -->|alimentează| Checkpoint["Checkpoint LangGraph"]
     Checkpoint -.->|informează| Decision["Decizia proiectului"]
     Native["Verificare nativă"] -->|furnizează| Decision
 ```

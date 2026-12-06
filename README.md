@@ -42,10 +42,8 @@ flowchart LR
 <details>
 <summary>Legendă — runnere, dependențe și guvernanță</summary>
 
-- Linia punctată arată referința.
-- Linia plină arată o dependență.
-- J8 folosește direct J0.
-- Porturile folosesc punți Java.
+- Linia punctată arată referința. Linia plină arată o dependență.
+- J8 folosește direct J0. Porturile folosesc punți Java.
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
 - [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
 - [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TS](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
