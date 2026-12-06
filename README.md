@@ -58,7 +58,9 @@ flowchart LR
         Peers["atf_j1 · atf_j2"]
     end
     subgraph Ports["Shop ports"]
-        DotnetTs["atf_CS · atf_ts"]
+        direction LR
+        CS["atf_CS"]
+        TS["atf_ts"]
         Python["atf_py"]
     end
     J0["atf_j0"]
