@@ -4,192 +4,201 @@
 
 ## Pe scurt
 
-Atlas reunește framework-uri ATF, biblioteci comune și reguli executabile pentru Quality Engineering. Arhitectura separă scenariul, adaptorul de execuție, verdictul și publicarea dovezilor. Echipele pot reutiliza mecanismele și își pot păstra propriile reguli de acceptanță. Jocurile arată cum se aplică aceste contracte în produse cu stare, interfață și livrare pe mai multe platforme.
+Framework-urile ATF execută testele. Bibliotecile comune publică dovezile, iar guvernanța verifică regulile. Proiectele își păstrează verdictul. Jocurile pun aceste contracte la probă pe Android și Web.
 
-[Framework-uri ATF](#frameworks) · [Biblioteci și guvernanță](#platforma-atf) · [AI și orchestrare](#ai-si-verificare) · [Consistență între limbaje](#automatizare) · [Laboratoare](#games)
+[Framework-uri](#frameworks) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Patru limbaje](#automatizare) · [Laboratoare](#games)
 
-- **Recrutori:** [Arhitectura pe scurt](#architecture) și [reperele măsurate](#indicators).
-- **Ingineri:** [contractul comun Shop](#automatizare) și [dovezile de execuție](#indicators).
-- **Arhitecți:** [proprietatea bibliotecilor și a regulilor](#platforma-atf), plus [stadiul inițiativelor](#status).
+Pentru o lectură rapidă, începe cu [arhitectura](#architecture). Pentru o evaluare tehnică, urmărește [regula și testul](#verificare), apoi [dovada](#indicators).
 
 <a id="architecture"></a>
 <a id="frameworks"></a>
 
-## 1. Framework-uri de automatizare a testării
+## 1. Framework-uri ATF
 
-Contractul definește așteptarea înainte de execuție. Adaptorul observă sistemul, verificarea proiectului calculează verdictul, iar raportarea păstrează comparațiile și contextul rulării. Selecția de teste pornește de la comportamentul care poate eșua.
+Scenariul stabilește așteptarea. Adaptorul observă sistemul. Testul compară cele două și emite verdictul.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    Contract["Contract"]
-    Exec["Execuție"]
+    accTitle: Cum se formează verdictul testului
+    Contract["Așteptare"]
     Evidence["Observații"]
     Verdict["Verdict"]
-    Contract -->|configurează| Exec
+    Contract -->|oferă reper| Verdict
     Evidence -->|susțin| Verdict
 ```
 
 <details>
-<summary><strong>Legendă — contract și dovadă</strong></summary>
+<summary><strong>Legendă — cine decide</strong></summary>
 
-- Fluxul de execuție produce observații în limitele contractului și ale configurației.
-- Testul compară observațiile cu așteptarea. Extent păstrează comparația și rezultatul furnizat.
+- Scenariul definește criteriul înainte de rulare. Playwright, Selenium sau adaptorul API furnizează observația.
+- Verdictul aparține testului. Extent păstrează comparația și contextul rulării.
 
 </details>
 
-| Proiect | Ce demonstrează |
+| Proiect | Atu demonstrat |
 | --- | --- |
-| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Framework Java modular pentru REST API și browser, cu TestNG, REST Assured, Playwright și Selenium. |
-| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Teste API și browser pentru Practice Shop și Automation Exercise, cu Java, JUnit și Playwright. |
-| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Mesagerie Eventuate cu Java, Kafka și JDBC. Scope-ul separă transportul simulat, observerul Kafka probat și aplicația completă. |
-| [ATF Shop](#automatizare) | O familie de suite de browser care păstrează același model de verificare în patru limbaje. |
+| [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Contracte UI/API cu adaptoare Playwright și Selenium, REST Assured și TestNG. [Arhitectură](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
+| [ATF J1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Teste API și Web pentru Shop și AutoEx, cu contracte proprii fiecărei aplicații. |
+| [ATF J2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Separă probele Eventuate pe transport simulat de observarea Kafka reală. [Perimetru](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
+| [ATF Shop](#automatizare) | Același model de verificare în patru limbaje. |
 
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
 
-## 2. Biblioteci comune și guvernanță executabilă
+## 2. Biblioteci și guvernanță
 
-[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) publică mecanismele reutilizabile. Governance Kit inspectează surse, dependențe și documentație prin politici explicite. ATF Reporting publică în Extent comparațiile și verdictul furnizate de proiect. Consumatorul deține politica locală, inventarul testelor și decizia de acceptanță.
+[ATF J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) publică mecanismele comune. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) verifică surse, dependențe și documentație. [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publică rezultatul furnizat de proiect. Politica locală și acceptanța rămân la consumator.
+
+<details>
+<summary><strong>Exemple de guvernanță</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    J0["ATF J0"]
-    Kit["Governance Kit"]
-    Project["Proiect"]
-    Policy["Politică locală"]
-    J0 -->|publică| Kit
-    Project -->|definește| Policy
+    accTitle: Politică și reverificare
+    Policy["Politică"]
+    Check["Verificare"]
+    Finding["Constatare"]
+    Repair["Reverificare"]
+    Policy -->|ghidează| Check
+    Finding -->|orientează| Repair
 ```
 
 <details>
-<summary><strong>Legendă — proprietate și control</strong></summary>
+<summary><strong>Legendă — abatere și reverificare</strong></summary>
 
-- Biblioteca deține regulile reutilizabile. Proiectul fixează versiunea și configurează perimetrul.
-- Testele de guvernanță verifică atât cazul invalid, cât și remedierea lui. Raportul păstrează regula și observația.
+- Testul de guvernanță respinge cazul invalid și acceptă remedierea.
+- Constatarea păstrează regula, observația și selecția de reverificare.
 
 </details>
 
-- **Dependențe:** în J0, testul respinge o copie a mecanismului de guvernanță ascunsă în Core și acceptă sursa reparată. [Harta reutilizării și a responsabilităților](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
-- **Diagnostic:** în ATF AI, o încălcare `IMPORT-WILDCARD` păstrează calea Java și regula. Mesajul indică proprietarul contractului și selecția de reverificare. [Exemplul și procedura de remediere](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/guides/Failure_Diagnostics.md)
-- **Raportare:** biblioteca publică rezultatul evaluat de consumator. Contractul descrie conținutul raportului și limitele verificării lui. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md)
+- **J0.** Testul respinge o copie a mecanismului de guvernanță ascunsă în Core. [Regula și proprietarul](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
+- **ATF AI.** `IMPORT-WILDCARD` păstrează calea Java și indică testul de reverificare. [Diagnostic și remediere](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/guides/Failure_Diagnostics.md)
+
+</details>
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
 
-## 3. Integrare AI și orchestrare
+## 3. AI, RAG și dovezi
 
-AI asistă analiza codului și propune schimbări, teste sau documentație. Decizia urmează criteriile proiectului și dovezile produse de verificări independente. RAG aduce context citabil din surse. LangGraph ordonează pașii și face vizibil rezultatul fiecărui flux.
+AI propune schimbări. RAG leagă răspunsul de sursa citată, iar LangGraph ordonează pașii. Acceptanța aparține verificării native a proiectului.
 
-- **ATF TS · implementat.** Fluxul citează fragmente dintr-un commit Git și preia verdictul verificării native a proiectului.
-- **Chess Lab · pilot.** Fluxul verifică reluarea, selecția suitelor și dovezile. Rezultatul este consultativ. `ReleaseGate` decide calificarea livrării.
+- **ATF TS · implementat.** Commitul și dovezile rulării sunt legate în checkpoint. La reluare, fluxul verifică aceste intrări și preia verdictul nativ. [Contract RAG](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Strategie de testare](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md)
+- **Chess Lab · pilot.** LangGraph reconciliază suitele și dovezile. `ReleaseGate` califică livrarea. [Pilot](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Calificare și dovezi](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+
+<details>
+<summary><strong>Schema LangGraph · ATF TS</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    TS["ATF TS"]
-    Native["Verdict nativ"]
-    Chess["Chess Lab"]
-    State["Stare pilot"]
-    TS -->|preia| Native
-    Chess -->|raportează| State
+    accTitle: Sursele checkpointului ATF TS
+    Git["Commit Git"]
+    Run["Dovezi native"]
+    Resume["Checkpoint"]
+    Git -->|fixează| Resume
+    Run -->|completează| Resume
 ```
 
 <details>
-<summary><strong>Legendă — autoritatea verdictului</strong></summary>
+<summary><strong>Legendă — sursă, dovadă, verdict</strong></summary>
 
-- ATF TS păstrează decizia verificării native și citările care permit urmărirea ei.
-- Pilotul Chess raportează concordanța dintre selecție și dovezi. Controlul de release își păstrează propriul verdict.
+- Checkpointul păstrează identitatea sursei și a dovezilor. La reluare se reconfirmă ambele.
+- Verificarea nativă decide verdictul. LangGraph îl returnează împreună cu citările.
 
 </details>
 
-<details>
-<summary><strong>Referințe LangGraph</strong></summary>
-
-- [Contractul RAG ATF TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) · [Implementarea ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
-- [Pilotul Chess Lab](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs) · [Calificarea livrării](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+[Implementarea checkpointului și a reluării](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
 
 </details>
 
 <a id="automatizare"></a>
 
-## 4. Consistență arhitecturală între limbaje
+## 4. Același contract, patru limbaje
 
-Practice Shop oferă un punct comun de comparație. Scenariul deține așteptarea, Playwright sau Selenium furnizează observațiile, runnerul nativ consemnează verdictul, iar Extent păstrează dovada. Versiunile și implementările adaptoarelor se aleg în fiecare proiect.
+În Practice Shop, scenariul deține comparația, Playwright sau Selenium observă browserul, iar runnerul păstrează rezultatul nativ. Extent este suprafața comună de audit.
 
-| Variantă | Limbaj · runner · build sau pachete |
+| Variantă | Atu |
 | --- | --- |
-| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java · JUnit · Maven |
-| [ATF C#](https://github.com/crististefanita/atf_CS/blob/main/README.md) | C# · NUnit · .NET |
-| ATF Python (`atf_py`) | Python · pytest · uv |
-| [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript · Node.js (`node:test`) · npm |
+| [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Java, JUnit și raportare directă. [Cohortă pe ambele motoare](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
+| [ATF C#](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit păstrează verdictul, iar o punte apelează biblioteca Java originală. [Contract de raportare](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
+| ATF Python (`atf_py`) | pytest și uv, cu același contract Shop. README public neconfirmat. |
+| [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | Scenarii cu `node:test` și revizuire RAG legată de dovezi. [Descrierea fluxului](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md) |
+
+<details>
+<summary><strong>Schema raportării comune</strong></summary>
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":12}}}%%
 flowchart LR
-    Observed["Observații"]
-    Verdict["Verdict"]
-    Extent["Extent"]
-    Observed -->|susțin| Verdict
-    Observed -->|alimentează| Extent
+    accTitle: Adaptoarele de raportare
+    Direct["J8"]
+    Bridge["Punte locală"]
+    Report["ATF Reporting"]
+    Direct -->|apelează| Report
+    Bridge -->|apelează| Report
 ```
 
 <details>
-<summary><strong>Legendă — verdict și raport</strong></summary>
+<summary><strong>Legendă — integrare și raport</strong></summary>
 
-- J8 apelează direct biblioteca Java de raportare. C#, Python și TypeScript o folosesc printr-o punte locală.
-- Paritatea se verifică prin scenarii și rezultate comparabile. Fiecare runner își păstrează dovezile native.
+- J8 apelează direct biblioteca. C#, Python și TypeScript o folosesc printr-o punte.
+- Rapoartele sunt comparabile prin scenariile selectate și dovezile native ale fiecărui runner.
 
 </details>
 
-Varianta Python există local. Un README public GitHub rămâne de confirmat. [Strategia C#](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md) · [Strategia TypeScript](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md)
+[Exemplu de dovadă Extent în J8](https://github.com/crististefanita/atf_j8/blob/main/docs/Reporting.md)
+
+</details>
 
 <a id="games"></a>
 
-## 5. Jocuri și medii experimentale
+## 5. Laboratoare de validare
 
-Jocurile sunt laboratoare arhitecturale cu utilizare directă. Ele exercită reutilizarea regulilor Java între Android și Web, diferența dintre testele de componentă și probele pe platformă, precum și legătura dintre o versiune și dovezile sale.
+Jocurile verifică reutilizarea regulilor Java, diferențele dintre Android și Web și trasabilitatea livrării.
 
-| Laborator | Ce validează | Joacă online |
-| --- | --- | --- |
-| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) | Reguli, punctaj și continuitatea mesei pe platforme. [Strategie](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Joacă Whist](https://crististefanita.github.io/whist/) |
-| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) | Punctajul celor opt subjocuri și trasabilitatea livrării. [Manifest și dovezi](https://github.com/crististefanita/rentz/blob/main/release/README.md) | [Joacă Rentz](https://crististefanita.github.io/rentz/) |
-| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) | Reguli, stare, Game Review și acceptanța Android/Web. [Strategie](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [Joacă șah](https://crististefanita.github.io/chess/) |
-
-Java păstrează regulile, Gradle construiește aplicațiile Android, iar TeaVM aduce motorul în browser. Ediția web Chess rulează și Stockfish Lite prin WebAssembly. [TeaVM](https://teavm.org/)
+| Laborator | Atu verificat |
+| --- | --- |
+| [Whist Lab](https://github.com/crististefanita/whist/blob/main/README.md) · [Joacă](https://crististefanita.github.io/whist/) | Levate și continuitatea mesei pe platforme. [Strategie](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) |
+| [Rentz Lab](https://github.com/crististefanita/rentz/blob/main/README.md) · [Joacă](https://crististefanita.github.io/rentz/) | Punctajul celor opt subjocuri și dovada asociată ediției. [Manifest și rapoarte](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Chess Lab](https://github.com/crististefanita/chess/blob/main/README.md) · [Joacă](https://crististefanita.github.io/chess/) | Reluarea partidei și Game Review pe Android și Web. [Strategie](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) |
 
 <a id="status"></a>
 
 ## Stadiu și direcții
 
-| Stadiu | Perimetru |
-| --- | --- |
-| Implementat | Framework-urile și bibliotecile publicate, suitele Shop documentate, revizuirea RAG din ATF TS, jocurile publicate pe Web. |
-| Experimental | Pilotul LangGraph din Chess. În J2, probele pentru observerul Kafka au propriul perimetru, iar aplicația Eventuate completă rămâne neexecutată. [Scope J2](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_J2_Scope.md) |
-| Direcții | Calificare Shop comparabilă între limbaje, cu aceeași selecție și dovezi native. Serii de indicatori legate de commit și perimetru. Teste de platformă pentru riscurile care cer un mediu real. |
+- **Implementat:** framework-uri, biblioteci, suitele Shop documentate, revizuirea RAG din ATF TS și jocurile publicate.
+- **Experimental:** pilotul LangGraph din Chess. În J2, probele Kafka rămân distincte de acceptanța aplicației Eventuate complete.
+- **Direcții:** calificare Shop comparabilă între limbaje și indicatori legați de commit și selecția testată.
 
 <a id="indicators"></a>
 
 ## Indicatori și dovezi
 
-Valorile de mai jos provin din selecții identificabile. Pentru comparații între versiuni, păstrăm commitul, inventarul, mediul și rezultatul brut. Scopul fiecărui exemplu limitează concluzia.
+Fiecare reper are un perimetru explicit. Comparațiile noi păstrează commitul, selecția, mediul și rezultatul brut.
 
-| Axă | Ce urmărim | Reper verificabil |
-| --- | --- | --- |
-| Mentenabilitate | Abateri de graniță pe schimbare și adopția bibliotecilor cu versiune fixată. | J0 declară 13 module în perimetrul guvernanței. [Inventar și controale](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) |
-| Fiabilitate | Teste trecute din totalul selectat, cu eșecuri, erori și cazuri sărite vizibile. | J8: 12/12 execuții Shop trecute în cohorta 20261203-082131. [Rapoarte originale](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
-| Acoperire | Scenarii funcționale acoperite pe motor. Liniile și ramurile sunt o măsurătoare distinctă. | J8: șase scenarii selectate pe fiecare dintre cele două motoare. [Cohorta J8](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) · [Metoda JaCoCo](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Test_Coverage.md) |
-| Eficiența guvernanței | Durată pe același inventar, rezultate echivalente și cost de memorie. | J0, 1.949 fișiere: 75,3 s → 17,4 s, cu aceleași amprente pentru fapte și constatări. Suma vârfurilor de heap a crescut. [Recepția brută](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json) |
+| Indicator | Reper public |
+| --- | --- |
+| Mentenabilitate | 13 module în perimetrul J0. [Inventar și controale](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md) |
+| Fiabilitate | J8: 12/12 execuții trecute în cohorta 20261203-082131. [Rapoarte](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) |
+| Acoperire | J8: 6 scenarii pe fiecare motor. [Cohortă](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md) · [Metoda JaCoCo](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Test_Coverage.md) |
+| Costul guvernanței | J0: 1.949 fișiere, 75,3 s → 17,4 s, aceleași constatări. Suma vârfurilor de heap a crescut. [Măsurători brute](https://github.com/crististefanita/atf_j0/blob/5c1ac08f7e574408bf896ec9bff1c2f1818f0c95/atf-governance-kit/tools/evidence/benchmark.json) |
 
 <a id="lectii"></a>
 
 ## Lecții de proiectare
 
-- **Testează la nivelul care observă defectul.** Folosește componente pentru reguli și stare, apoi probe pe platformă pentru afișare, interacțiune sau reluare. [Strategia Chess](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md)
-- **Leagă dovada de versiune.** Păstrează commitul, selecția de teste și rapoartele originale. Verifică și cazul respins, și remedierea. [Calificarea Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Guvernanța J8](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/Governance.md)
-- **Măsoară separat îmbunătățirea AI.** Folosește poziții noi pentru transfer și dueluri pereche pentru Elo. Raportează incertitudinea și partidele neterminate. [Protocolul Hard A/B](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md)
-- **Păstrează mecanismul simplu.** Extrage o bibliotecă atunci când două proiecte au nevoie de același contract. O regulă locală rămâne la proiectul care o verifică.
+<details>
+<summary><strong>Din probe în decizii</strong></summary>
 
-**Inventar public verificat la 6 decembrie 2026.** Zece proiecte cu README public, plus Atlas. [Depozite publice](https://github.com/crististefanita?tab=repositories).
+- **Alege testul care vede defectul.** Componente pentru reguli și stare, probe pe platformă pentru afișare sau reluare. [Strategia Chess](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md)
+- **Leagă dovada de sursă.** Păstrează commitul, selecția și raportul original. [Procesul de calificare](https://github.com/crististefanita/chess/blob/main/docs/release/README.md)
+- **Măsoară separat AI.** Poziții noi pentru transfer, dueluri pereche și incertitudine pentru Elo. [Protocol Hard A/B](https://github.com/crististefanita/chess/blob/main/docs/testing/hard-ab-elo.md)
+- **Extrage un mecanism când se repetă contractul.** Regula locală rămâne la proiectul care o verifică.
+
+</details>
+
+Inventar public verificat la 6 decembrie 2026. [Depozite](https://github.com/crististefanita?tab=repositories).
