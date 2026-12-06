@@ -13,7 +13,9 @@ Atlas leagă framework-uri de automatizare, biblioteci comune și aplicații car
 
 ## Harta modulelor
 
-**Referință.** C#, TypeScript și Python portează contractele Shop din J8. **Biblioteci.** J8 și celelalte suite JVM folosesc direct J0. Porturile folosesc J0 prin punți JVM și își păstrează verdictul nativ.
+- **Execuție.** J8 oferă referința Shop. Toate cele patru ediții rulează același contract de browser cu Playwright sau Selenium.
+- **Integrare.** Suitele JVM folosesc direct J0. C#, TypeScript și Python îl apelează prin punți Java.
+- **Verificare.** Governance Kit execută regulile comune. ATF Reporting publică în Extent verdictul nativ și dovezile rulării.
 
 <details>
 <summary>Schema dependențelor</summary>
@@ -21,11 +23,14 @@ Atlas leagă framework-uri de automatizare, biblioteci comune și aplicații car
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Referința J8 și dependențele de bibliotecile J0
-    Ports["C# · TS · Py"]
-    Bridge["Punți JVM"]
-    J0["Biblioteci J0"]
-    J8["ATF J8"]
+    accTitle: Referința J8, runnerele native și bibliotecile comune de verificare
+    Ports["C# · TS · Python"]
+    Bridge["Punți Java"]
+    J8["J8 · Java · JUnit"]
+    subgraph J0["ATF J0"]
+        Governance["Governance Kit"]
+        Reporting["ATF Reporting"]
+    end
     Ports -.->|urmează| J8
     Ports -->|apelează| Bridge
     J8 -->|consumă| J0
@@ -33,11 +38,11 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — referință, biblioteci și consumatori</summary>
+<summary>Legendă — runnere, dependențe și guvernanță</summary>
 
-- Săgeata întreruptă indică J8 ca referință pentru contractele Shop. Fiecare port are propriile scenarii, adaptoare și propriul runner.
-- Săgețile continue indică integrarea bibliotecilor. J8 consumă direct bibliotecile Java publicate. Porturile apelează bibliotecile relevante prin punți proprii. [Proveniență J8](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
-- Alte suite JVM includ ATF AI, J1, J2 și suitele jocurilor. Fiecare consumator își declară artefactele și scope-urile în manifestele proprii.
+- **Referința și runnerele.** Săgeata întreruptă indică portarea contractelor J8. Scenariul și verdictul rămân la runnerul nativ. [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) · [TypeScript · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · Python cu [pytest](https://docs.pytest.org/en/stable/) (proiect local).
+- **Dependențele de biblioteci.** Săgețile continue arată accesul la bibliotecile publicate. Fiecare consumator declară artefactele și scope-urile pe care le folosește. [Proveniența J8](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
+- **Regulile și dovezile.** J0 furnizează mecanismele. Fiecare proiect stabilește politica și criteriile de acceptanță. [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) · [ATF Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) · [Integrarea guvernanței în J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md)
 
 </details>
 
