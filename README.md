@@ -6,7 +6,7 @@
 
 Joacă Whist, Rentz sau șah direct în browser. Apoi vezi cum sunt verificate regulile și interfețele, cum arată același model de testare în patru limbaje și cum devine un rezultat o dovadă pe care o poți inspecta. Atlasul reunește proiectele publice ale contului [crististefanita](https://github.com/crististefanita).
 
-[Jocuri](#jocuri) · [ATF Shop](#automatizare) · [Platforma ATF](#platforma-atf) · [AI și verificare](#ai-si-verificare) · [Lecții învățate](#lectii)
+[Jocuri](#games) · [ATF Shop](#automatizare) · [Platforma ATF](#platforma-atf) · [AI și verificare](#ai-si-verificare) · [Lecții învățate](#lectii)
 
 ### Harta portofoliului
 
@@ -27,6 +27,8 @@ flowchart LR
 - Ramura ATF distinge variantele suitei Shop de bibliotecile și integrările reutilizabile. Relațiile sunt editoriale.
 
 </details>
+
+<a id="games"></a>
 
 ## Jocuri
 
@@ -53,7 +55,7 @@ Runnerul și integrarea cu browserul se adaptează la fiecare limbaj. Modelul de
 | ATF Python (`atf_py`) | Python · pytest · uv |
 | [ATF TypeScript](https://github.com/crististefanita/atf_ts/blob/main/README.md) | TypeScript · Node.js (`node:test`) · npm |
 
-ATF Python face parte din aceeași familie. Linkul către README va fi disponibil după publicarea proiectului pe GitHub.
+ATF Python face parte din aceeași familie. README-ul public pe GitHub este încă în așteptare.
 
 <a id="verificare"></a>
 
@@ -109,7 +111,8 @@ Folosim AI pentru analiza schimbărilor și pentru propuneri de cod, teste și d
 
 ### Ce orchestrează LangGraph
 
-**ATF TS** citează fragmente dintr-un commit Git și preia verdictul verificării proiectului. **Chess Lab** verifică reluarea pilotului, compară selecția suitelor și reconciliază dovezile. Rezultatul este consultativ. `ReleaseGate` decide calificarea livrării.
+- **ATF TS → verdict nativ.** Citează fragmente dintr-un commit Git și preia verdictul verificării proiectului.
+- **Chess Lab → stare consultativă.** Pilotul verifică reluarea, selecția suitelor și dovezile. `ReleaseGate` decide calificarea livrării.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":24}}}%%
