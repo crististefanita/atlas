@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
+Atlas leagă regulile de domeniu de verificări reutilizabile și de dovezi auditabile.
 
 [Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
@@ -191,7 +191,7 @@ Leagă fiecare constatare de revizia sursei, de rezultatul așteptat și de dova
 | ATF C# | [Ghid curent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Testing.md#separă-nivelurile-de-dovadă) |
 | ATF TypeScript | [Ghid curent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md#test-coverage) |
 | ATF Python | [Ghid curent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md#contract-test-și-dovadă) |
-| ATF J0 | [Ghid curent](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_Testing_Guide.md#alegerea-nivelului) |
+| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) |
 | ATF AI | [Ghid curent](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/Testing.md#framework-testing) |
 | ATF J1 | [Ghid curent](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/README.md#alegerea-după-risc) |
 | ATF J2 | [Perimetrul probelor](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
@@ -287,9 +287,9 @@ flowchart LR
 <details>
 <summary>Legendă — propunere, dovezi și decizie</summary>
 
-- AI formulează propuneri pe baza surselor citate.
-- ATF verifică comportamentul și regulile de admitere.
-- HITL (human-in-the-loop) examinează probele și decide acceptarea.
+- **AI** formulează propuneri pe baza surselor citate.
+- **ATF** verifică comportamentul și regulile de admitere.
+- **HITL** (human-in-the-loop) examinează probele și decide acceptarea.
 
 </details>
 
