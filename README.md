@@ -13,7 +13,10 @@ Atlas connects test automation frameworks, shared libraries, and applications th
 
 ## Module map
 
-J0 publishes the shared libraries. JVM suites consume them directly. The ports use JVM bridges for shared services while their own runners execute the tests and retain the verdict.
+Read the two paths first. **Reference.** C#, TypeScript, and Python port the Shop contracts from J8. **Libraries.** J8 and other JVM suites use J0 directly. The ports use J0 through JVM bridges and keep their native verdict.
+
+<details>
+<summary>Dependency diagram</summary>
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -35,6 +38,8 @@ flowchart LR
 - The dashed arrow marks J8 as the reference for the Shop contracts. Each port supplies its own scenarios, adapters, and native runner.
 - Solid arrows mark library integration. J8 consumes the published Java libraries directly. The ports invoke the relevant libraries through their own bridges. [J8 provenance](https://github.com/crististefanita/atf_j8/blob/main/lib/library-provenance.json) · [C# bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [TypeScript bridge](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml)
 - Other JVM suites include ATF AI, J1, J2, and the games' test suites. Their artifact selections and dependency scopes are defined in each consumer's manifests.
+
+</details>
 
 </details>
 
