@@ -1,7 +1,5 @@
 # Atlas — a Quality Engineering ecosystem
 
-> **A mature engineering system produces verifiable results and lets us verify the mechanisms it uses to judge whether those results are correct.**
-
 ## At a glance
 
 Atlas turns business rules into checks that teams can reuse and audit.
@@ -227,26 +225,14 @@ sequenceDiagram
 
 ## One Shop contract, four languages
 
-J8 defines the Practice Shop scenarios. Each port implements the contract and issues its verdict through its native runner. [Scenario contract](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md).
+J8 defines the Practice Shop scenarios. Each edition tests the same UI contract with Playwright and Selenium and records its native verdict. [Scenario contract](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md).
 
-| Edition | Runner | Tests and reports |
+| Edition | Technologies | Tests and reporting |
 | --- | --- | --- |
-| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) |
-| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/README.md#run-and-understand) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) |
-| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` | [Strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md) |
-| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest | [Strategy](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
-
-<details>
-<summary>Technologies and reporting</summary>
-
-All four editions exercise the UI with Playwright and Selenium. Java uses ATF Reporting directly. The ports publish through a JVM bridge.
-
-- [Java · Maven](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack).
-- [C# · .NET](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
-- [TypeScript · Node.js](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack).
-- [Python · uv](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack).
-
-</details>
+| [Java · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit · [Maven](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md)<br>Direct ATF Reporting |
+| [C# · ATF CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit · [.NET](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/README.md#run-and-understand) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
+| [TypeScript · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` · [Node.js](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
+| [Python · ATF-PY](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest · [uv](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
 
 <a id="games"></a>
 
@@ -309,7 +295,17 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 
 ## Engineering Philosophy
 
-![Two checks support an engineering decision](docs/diagrams/engineering-philosophy.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Native evidence, governance, and review
+    accDescr: An independent criterion guides the native test. Control cases verify governance. The test result and qualified evidence support the team's decision. Validated findings inform the next AI review.
+    Criterion["Criterion"] -->|guides| Native["Native test"]
+    Controls["Control cases"] -->|test| Governance["Governance"]
+    Native -->|records result| Decision["Team decision"]
+    Governance -->|qualifies evidence| Decision
+    Decision -.->|feeds back| Review["AI review"]
+```
 
 <details>
 <summary>Legend — behavior and its verification</summary>
@@ -318,6 +314,7 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 - The native probe records the result.
 - Control cases test the admission rule.
 - The team decides within the observed scope.
+- Validated findings inform the next AI review.
 
 </details>
 
@@ -342,5 +339,3 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 ### What the evidence supports
 
 Determinism supports reproduction, including reproduction of an error. Consistency shows agreement across implementations. Validity depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
-
-> **As we integrate artificial intelligence into our engineering practices, do we collectively become part of the mechanism that assures the quality of AI?**
