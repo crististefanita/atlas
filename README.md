@@ -164,21 +164,21 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 <details>
 <summary>Project testing strategies</summary>
 
-`ATF_TestingStrategy.md` is the canonical filename. Where that filename is pending, the index links the project’s current guide. Each project documents its test levels, selections and evidence.
+Each strategy defines test scope, selection and evidence. The artifact links open public report folders, indexes or library packages. The current guide remains linked until the canonical file is published.
 
-| Project | Strategy |
-| --- | --- |
-| ATF J8 | [Current guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#select-the-layer-that-can-observe-the-failure) |
-| ATF C# | [Current guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md#keep-proof-levels-distinct) |
-| ATF TypeScript | [Current guide](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) |
-| ATF Python | [Current guide](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) |
-| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) |
-| ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) |
-| ATF J1 | [Current guide](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/README.md#choose-by-risk) |
-| ATF J2 | [Test scope · RO](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
-| Whist | [Current guide](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#common-strategy) |
-| Rentz | [ATF_TestingStrategy.md](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md#choosing-a-test-level) |
-| Chess | [Current guide](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) |
+| Project | Strategy | Artifacts |
+| --- | --- | --- |
+| ATF J8 | [Current guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#select-the-layer-that-can-observe-the-failure) | [Reports](https://github.com/crististefanita/atf_j8/tree/main/artifacts/reports) |
+| ATF C# | [Current guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Testing.md#keep-proof-levels-distinct) | [Reports](https://github.com/crististefanita/atf_CS/tree/main/artifacts/reports) |
+| ATF TypeScript | [Current guide](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) | [Reports](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports) |
+| ATF Python | [Current guide](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) | [Reports](https://github.com/crististefanita/atf_py/tree/main/artifacts/reports) |
+| ATF J0 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j0/tree/main/lib) |
+| ATF AI | [Current guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/Testing.md#framework-testing) | [Reports](https://github.com/crististefanita/ATF_AI/tree/main/artifacts/reports) |
+| ATF J1 | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md) | [JAR/POM](https://github.com/crististefanita/atf_j1/tree/main/lib) |
+| ATF J2 | [Test scope · RO](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) | [JAR/POM](https://github.com/crististefanita/atf_j2/tree/master/lib) |
+| Whist | [Current guide](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#common-strategy) | [Release reports](https://github.com/crististefanita/whist/tree/main/release/0.26.0/reports) |
+| Rentz | [`ATF_TestingStrategy.md`](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) | [Evidence index](https://github.com/crististefanita/rentz/tree/main/release/0.34.0/reports) |
+| Chess | [Current guide](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | [Release reports](https://github.com/crististefanita/chess/tree/main/release/0.18.1/reports) |
 
 </details>
 
