@@ -4,7 +4,7 @@
 
 Atlas transformă regulile de domeniu în verificări pe care echipele le pot reutiliza și audita.
 
-[Model](#model-executabil) · [Framework-uri ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
+[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Porturi între limbaje](#automatizare) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -51,7 +51,9 @@ flowchart LR
 <a id="architecture"></a>
 <a id="frameworks"></a>
 
-## Harta modulelor
+<a id="harta-modulelor"></a>
+
+## Harta proiectelor ATF
 
 Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
 
