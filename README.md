@@ -10,15 +10,18 @@ Atlas turns business rules into checks that teams can reuse and audit.
 
 ## Reusable model
 
+Follow a rule from the code that implements it to the evidence used to verify it.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Reusable model from business rules to verifiable evidence
+    accDescr: Rules shape code and tests. Tests provide evidence, shared libraries provide governance checks, and AI suggests what to review.
     Domain["Business rules"]
     Memory["Code + tests"]
     Packages["Versioned modules"]
     Review["RAG · LangGraph"]
-    Checks["Governance gate"]
+    Checks["Verification"]
     Domain -->|shapes| Memory
     Memory -->|feeds| Review
     Memory -->|produces proof| Checks
@@ -29,15 +32,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and evidence</summary>
 
-- [Code + tests = executable memory](#test-levels).
-- A rule sets the expectation.
-- Published packages stay fixed.
-- The owner qualifies the version.
-- Consumers verify provenance.
-- RAG suggests what to check.
-- The project decides on evidence.
-- LangGraph orders pilot steps.
-- [Publication and verification](#publication-references).
+- [Code and tests](#test-levels) make the rule executable. The rule supplies the expectation used in the test.
+- The producer qualifies the package. The consumer verifies the copy it loads [against the publication](#publication-references).
+- The dashed arrow marks advice from RAG and LangGraph. Project checks establish the result.
 
 </details>
 
@@ -56,10 +53,13 @@ flowchart LR
 
 ## Module map
 
+Follow the dependency arrows to J0 and the dashed line to the Shop reference.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Java peers, Shop ports, and J0 dependencies
+    accDescr: Java suites use J0 libraries directly. Shop ports use a Java reporting bridge and follow J8's scenario contract.
     subgraph Java["Java frameworks"]
         J8["ATF J8"]
         Peers["ATF AI · J1 · J2"]
@@ -125,7 +125,7 @@ flowchart LR
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Executable checks and diagnostics | Active rules and thresholds |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Native evidence in Extent | Assertions and execution verdict |
 
-J8 checks the JAR and POM, then runs its governance profile through JUnit. The diagnostics identify the rule and its location. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md#verifiable-contract) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
+J8 verifies the published JAR and POM and checks the JAR loaded by the runner. Its JUnit wrapper runs the local profile and reports the rule, path, and reason for a finding. A wrong root, an empty required inventory, or an unexecuted mandatory rule blocks acceptance. [J8 verification](https://github.com/crististefanita/atf_j8/blob/main/lib/README.Governance.md#verifiable-contract) · [Rule ownership](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/Shared_Governance_Reuse_Map.md)
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
@@ -134,26 +134,28 @@ J8 checks the JAR and POM, then runs its governance profile through JUnit. The d
 
 ### Shared game release flow
 
+The release gate reads the native receipts and checks the identity of the candidate they support.
+
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Shared game release qualification
+    accDescr: RAG guides test selection. Native receipts and the APK manifest provide the inputs for the project's release gate.
     Plan["RAG plan"]
     Tests["Native tests"]
     Artifact["APK + manifest"]
     Gate["Release gate"]
     Plan -.->|guides| Tests
-    Tests -->|emit proof| Gate
-    Artifact -->|is checked| Gate
+    Tests -->|give results| Gate
+    Artifact -->|identifies| Gate
 ```
 
 <details>
 <summary>Legend — selection and release evidence</summary>
 
-- RAG guides the test selection.
-- Native runs produce receipts.
-- [The manifest identifies the APK](#release-evidence).
-- The gate qualifies the release.
+- The dashed arrow marks advice for test selection. Each project applies its own selection policy.
+- The gate matches receipts from the native runs to the build identified in the [release evidence](#release-evidence).
+- The gate checks both inputs before qualification.
 - [Whist release](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Rentz release](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
 - [Chess release](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [TS review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
 - [Tests at four levels](#test-levels).
@@ -162,33 +164,32 @@ flowchart LR
 
 ### Resumable LangGraph review
 
+ATF TypeScript illustrates a read-only review that resumes from an existing checkpoint and returns a native verifier's result.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
 sequenceDiagram
-    accTitle: Resumable review with native verification
+    accTitle: Resume an ATF TypeScript review
+    accDescr: The graph reads a checkpoint and checks source and evidence. Matching inputs permit native verification, and changed inputs stop the resumed review.
     participant G as LangGraph
     participant C as Checkpoint
-    participant N as Native check
-    G->>C: Pin source, plan and evidence
-    C-->>G: Pinned state on resume
+    participant N as Verifier
+    G->>C: Read saved context
+    C-->>G: Source and evidence
     alt Inputs match
-        G->>N: Request native verification
-        N-->>G: Verdict and evidence
+        G->>N: Verify evidence
+        N-->>G: Native verdict
     else Inputs changed
-        G->>G: Build a fresh plan
+        G->>G: Stop resume
     end
 ```
 
 <details>
 <summary>Legend — replay and native verdict</summary>
 
-- The checkpoint binds the inputs.
-- Resume rechecks those inputs.
-- Changed inputs need a new plan.
-- The native check owns the verdict.
-- [Resume with ATF TS evidence](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review).
-- [Resume Whist stages](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
-- [Examples of release evidence](#release-evidence).
+- **ATF TS** stops resume if the Git commit, citations, or evidence changed. Its verifier returns the native result [to the review](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review).
+- **Whist** reuses admitted receipts in [opt-in verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate). The runner and evaluator keep their responsibilities.
+- **Chess** reconciles receipts with the ordered JVM plan [in its advisory pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot). `ReleaseGate` owns qualification and publication.
 
 </details>
 
@@ -280,8 +281,6 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 ## Design lessons
 
-**Preserve the contract across adapters.** J8 runs the same scenarios through Playwright and Selenium and records each execution separately. [J8 cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
-
-**Test each rule at the smallest useful boundary.** Whist checks scoring in the engine and uses Android to verify that a game resumes. [Lab test levels](#test-levels).
-
-**Bind evidence to what ran.** Whist checks source and evidence identities on resume and reruns stages whose proofs no longer qualify. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery).
+- **Preserve the contract across adapters.** J8 runs the same scenarios through Playwright and Selenium and records each execution separately. [J8 cohort](https://github.com/crististefanita/atf_j8/blob/071fc310f56612463ab26e64820e2c76b392c7c4/artifacts/reports/README.md).
+- **Test each rule at the smallest useful boundary.** Whist checks scoring in the engine and uses Android to verify that a game resumes. [Lab test levels](#test-levels).
+- **Bind evidence to what ran.** Whist revalidates the run and its inputs before resuming. For an admitted run, recovery resumes stages that lack accepted receipts. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery).

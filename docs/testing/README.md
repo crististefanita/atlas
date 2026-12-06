@@ -60,6 +60,10 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 | Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. Use `ReplayBoardLayoutTest#longExplanationsCannotReallocateTheMeasuredSquare` as the entry point. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
 | Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
 
+### Compare runners on the same contract
+
+ATF J8 runs the same Shop scenarios with Playwright and Selenium. Compare class, method, source revision, and declared evidence scope before comparing results. Read the native result for each engine and use Extent to locate the comparisons that support it. [J8 testing strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
+
 ### Move a check to a lower level
 
 1. Keep the fixture, independent expected result, and a negative control that fails for the intended reason. Capture the old and new selection identifiers so the change can be reviewed.
@@ -91,6 +95,7 @@ flowchart LR
 
 | Project | Workflow output | Acceptance authority |
 | --- | --- | --- |
+| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery dispatches existing admission and evaluation stages after validating the run and its receipts. | The native runner owns execution and the existing evaluator owns the release verdict. [Whist orchestration](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
 | ATF TypeScript | The review checkpoint binds Git citations and evidence. Resume revalidates the inputs and returns the native verifier's result. | The native verifier supplies `PASS` or `BLOCKED`. [RAG and review contract](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md#langgraph-review) |
 | Chess Lab | The pilot reconciles the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. | `ReleaseGate` owns qualification and publication. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
@@ -135,7 +140,7 @@ Read the native result before the visualization. Match the Git commit, selected 
 | Question | Check |
 | --- | --- |
 | Did the requested checks run? | Reconcile the requested and executed case IDs. Record blocked and omitted checks with the reason. |
-| Does the report represent that run? | Match the receipt, report hash, and case outcomes. Open the published HTML to check the comparisons, expandable details, and original captures it promises. |
+| Does the report represent that run? | Match the receipt, report hash, and case outcomes. Open the published HTML to check the comparisons, expandable details, and original captures it promises. [J8 audit of one engine](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/Results.md#read-one-engine-report) |
 | Does the published artifact match the qualified artifact? | Follow the release index to the exact artifact and receipt. Confirm its digest and match the platform and variant that supplied the result. |
 
 A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
