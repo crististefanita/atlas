@@ -12,16 +12,6 @@ Atlas transformă regulile de domeniu în verificări pe care echipele le pot re
 
 ## Modelul reutilizabil
 
-Codul și testele formează memoria executabilă a aplicației. Modulele publicate sunt intrări fixe. Proprietarul califică versiunea nouă, iar consumatorul verifică proveniența.
-
-- Regula fixează așteptarea.
-- Testele păstrează așteptarea.
-- RAG propune ce să verifici.
-- Proiectul decide pe dovezi.
-
-<details>
-<summary>Schema memoriei executabile</summary>
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
@@ -41,14 +31,16 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- Testele fac regula executabilă.
-- Producătorii califică modulele.
-- Consumatorii fixează versiunile.
-- LangGraph ordonează pașii pilot.
+- Cod și teste = memorie executabilă.
+- Regula fixează așteptarea.
+- Pachetele publicate sunt fixe.
+- Proprietarul califică versiunea.
+- Consumatorul verifică proveniența.
+- RAG propune ce să verifici.
+- Proiectul decide pe dovezi.
+- LangGraph ordonează pașii pilotului.
 - [Publicarea bibliotecilor J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md#publication-evidence).
 - [Verificarea binarului în J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java#L90-L110).
-
-</details>
 
 </details>
 
@@ -57,39 +49,30 @@ flowchart LR
 
 ## Harta modulelor
 
-- J8 fixează contractul Shop.
-- Playwright sau Selenium îl rulează.
-- Porturile își rulează scenariile.
-- Runnerul emite verdictul.
-- J0 oferă reguli și raportare.
-
-<details>
-<summary>Schema dependențelor</summary>
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Referința J8, runnerele native și bibliotecile comune de verificare
-    Ports["C# · TS · ATF-PY"]
-    Bridge["Punți Java"]
-    J8["J8 · Java · JUnit"]
-    subgraph J0["ATF J0"]
-        Governance["Governance Kit"]
-        Reporting["ATF Reporting"]
+    accTitle: Cadrele Java, porturile Shop și dependențele J0
+    subgraph Java["Framework-uri Java"]
+        J8["ATF J8"]
+        Peers["ATF AI · J1 · J2"]
     end
-    Ports -.->|urmează| J8
-    Ports -->|apelează| Bridge
-    J8 -->|consumă| J0
-    Bridge -->|încarcă| J0
+    Ports["C# · TS · ATF-PY"]
+    J0["ATF J0"]
+    Java -->|consumă| J0
+    Ports -->|prin punți| J0
+    Ports -.->|reper Shop| J8
 ```
 
 <details>
-<summary>Legendă — runnere, dependențe și guvernanță</summary>
+<summary>Legendă — cadre Java și porturi Shop</summary>
 
-- Linia punctată arată referința.
-- Linia plină arată o dependență.
-- J8 folosește direct J0.
+- J8, J1 și ATF AI sunt cadre Java.
+- J2 acoperă mesageria și datele.
+- J8 este reperul porturilor Shop.
+- Suitele JVM folosesc direct J0.
 - Porturile folosesc punți Java.
+- UI cu Playwright sau Selenium.
 - [Java · JUnit](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) · [C# · NUnit](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack).
 - [TS · node:test](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) · ATF-PY · [pytest](https://docs.pytest.org/en/stable/).
 - [Punte C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/bridge/pom.xml) · [Punte TS](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/bridge/pom.xml).
@@ -98,9 +81,7 @@ flowchart LR
 
 </details>
 
-</details>
-
-| Framework | Rol în ecosistem |
+| Framework Java | Rol în ecosistem |
 | --- | --- |
 | [ATF J8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Referința Java pentru Practice Shop. JUnit rulează același contract UI cu Playwright și Selenium. |
 | [ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Verificare UI și API cu contracte, adaptoare și dovezi separate. [Arhitectură](https://github.com/crististefanita/ATF_AI/blob/main/docs/architecture/README.md) |
@@ -124,10 +105,7 @@ O verificare eșuată indică regula și observația. Proiectul responsabil core
 
 ## RAG și calificarea livrării
 
-Whist, Rentz și Chess folosesc RAG pentru a orienta selecția probelor după schimbări în Git. Fiecare joc își verifică dovezile de release.
-
-<details>
-<summary>Schema comună de release</summary>
+### Schema comună de release
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -149,13 +127,12 @@ flowchart LR
 - Probele native emit recepții.
 - Manifestul identifică APK-ul.
 - Poarta califică livrarea.
+- [Release Whist](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Release Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence).
+- [Release Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Revizuire TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md).
 
 </details>
 
-</details>
-
-<details>
-<summary>Pilotul LangGraph din Chess</summary>
+### Pilotul LangGraph din Chess
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
@@ -175,34 +152,33 @@ flowchart LR
 - Compară selecția de teste.
 - Reconciliază recepțiile.
 - Pilotul oferă un aviz.
+- [Pilot Chess](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76).
 
 </details>
-
-</details>
-
-[Release Whist](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) · [Release Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/delivery/ATF_Release.md#android-qualification-sequence) · [Release Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md) · [Pilot Chess](https://github.com/crististefanita/chess/blob/main/release-tools/langgraph/pilot.mjs#L66-L76) · [Revizuire TS](https://github.com/crististefanita/atf_ts/blob/main/docs/RAG.md)
-
-ATF TS leagă citările de dovezi într-un checkpoint. La reluare le validează din nou.
 
 ### Nivelurile de testare
 
-- **Unitare** · reguli izolate.
-- **Componente** · contracte.
-- **Integrare** · legături între module.
-- **E2E** · flux real pe platformă.
+| Nivel | Exemplu din laborator |
+| --- | --- |
+| Unitar | [Whist · calculează punctajul](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java#L10-L28) |
+| Componente | [Rentz · respinge salvarea veche](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java#L14-L25) |
+| Integrare | [Chess · paritate JVM și worker Web](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/ChessWebParityPublication.java#L34-L70) |
+| E2E | [Whist · reia partida pe Android](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java#L36-L40) |
 
 ### Dovezile de release
 
-- **Recepții** · rezultate native.
-- **Extent** · pași și capturi.
-- **Manifest** · commit și APK.
-- **SHA-256** · integritatea APK-ului.
+| Artefact | Dovadă din laborator |
+| --- | --- |
+| Recepție | [Whist · verdict nativ Android](https://github.com/crististefanita/whist/blob/main/release/0.26.0/reports/e2e/signed-release-smoke/execution.json) |
+| Extent | [Chess · pași și capturi](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/android-game-review.html) |
+| Manifest | [Rentz · commit și APK](https://github.com/crististefanita/rentz/blob/main/release/0.34.0/release-validation.json) |
+| SHA-256 | [Chess · hash după descărcare](https://github.com/crististefanita/chess/blob/main/release/0.18.1/reports/browser-download.json) |
 
 <a id="automatizare"></a>
 
 ## Același contract Shop, patru limbaje
 
-Aceleași așteptări se verifică în Java, C#, TypeScript și Python. Fiecare runner emite verdictul nativ. [Shop în J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [Portul TypeScript](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
+Clusterul Shop preia contractul J8 în Java, C#, TypeScript și Python. Fiecare runner emite verdictul nativ. [Shop în J8](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) · [Portul TypeScript](https://github.com/crististefanita/atf_ts/blob/main/docs/PracticeShop.md).
 
 | Ediție | Verificare nativă |
 | --- | --- |
