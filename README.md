@@ -45,7 +45,21 @@ Urmărește traseul unei reguli de la implementare la dovezile folosite pentru v
 
 Săgețile continue arată dependențele față de J0. Săgeata întreruptă arată referința pentru Shop.
 
-![Cadrele Java, porturile Shop și dependențele J0](docs/diagrams/module-map.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Cadrele Java, porturile Shop și dependențele J0
+    accDescr: Suitele Java folosesc direct bibliotecile J0. Porturile Shop folosesc o punte Java pentru raportare și urmează contractul de scenarii J8.
+    subgraph Java["Framework-uri Java"]
+        J8["ATF J8"]
+        Peers["ATF AI · J1 · J2"]
+    end
+    Ports["C# · TS · ATF-PY"]
+    J0["ATF J0"]
+    Java -->|consumă| J0
+    Ports -->|prin punți| J0
+    Ports -.->|reper Shop| J8
+```
 
 <details>
 <summary>Legendă — cadre Java și porturi Shop</summary>
