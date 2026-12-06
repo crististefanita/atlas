@@ -175,7 +175,7 @@ flowchart LR
 ATF TypeScript ilustrează o revizuire în mod citire care pornește dintr-un checkpoint existent și returnează rezultatul verificatorului nativ.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":22,"mirrorActors":false}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":28,"width":112,"messageMargin":14,"mirrorActors":false,"height":32,"boxMargin":4,"boxTextMargin":2,"diagramMarginY":3,"noteMargin":5}}}%%
 sequenceDiagram
     accTitle: Reluarea unei revizuiri ATF TypeScript
     accDescr: Graful citește checkpointul și confruntă sursa și dovezile. Intrările care coincid permit verificarea nativă. O schimbare oprește reluarea.
@@ -188,7 +188,7 @@ sequenceDiagram
         G->>N: Verifică dovezile
         N-->>G: Verdict nativ
     else Intrări schimbate
-        G->>G: Oprește reluarea
+        Note over G: Oprește reluarea
     end
 ```
 
