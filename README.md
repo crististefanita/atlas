@@ -31,7 +31,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership and evidence</summary>
 
-- Business rules define what [code and tests](#test-levels) make executable.
+- Business rules define what code and [tests](#test-levels) make executable.
 - Versioned modules supply [shared controls](#publication-references).
 - Projects verify the packages they load.
 - [RAG](#rag-langgraph) supplies cited context for review.
@@ -139,8 +139,6 @@ J8 defines the Practice Shop scenarios. Each edition tests the same UI contract 
 
 ### Shared game release flow
 
-The release gate reads the native receipts and checks the identity of the candidate they support.
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
@@ -158,9 +156,9 @@ flowchart LR
 <summary>Legend — selection and release evidence</summary>
 
 - RAG suggests the checks for each change.
-- [Native suites](#test-levels) issue receipts.
-- The [manifest](#release-evidence) identifies the commit and APK.
-- The release gate matches the receipts to that candidate.
+- Native runs produce [receipts](#release-evidence).
+- The manifest identifies the source revision and APK.
+- The release gate admits evidence for the candidate.
 
 </details>
 
@@ -177,36 +175,36 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 | [Source review · ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) | Cited source for the claimed behavior and the identity of any test that ran. |
 | [Library adoption · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.md#shared-governance) | Provenance of the loaded library and the consumer's own native checks. |
 | [Replay · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Pinned source and evidence inventory, revalidated around the native check. A LangGraph checkpoint retains the review context. |
-| Game releases | The candidate artifact and original receipts tied to its qualification run. [Lab audits](#games) · [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication). |
+| Game releases | The candidate artifact and the original receipts admitted for it. [Lab release evidence](#release-evidence) · [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication). |
 
 <a id="test-levels"></a>
 <a id="nivelurile-de-testare"></a>
 
 <details>
-<summary>Test levels</summary>
+<summary>Test levels · examples by project</summary>
 
-Each row links to the project's documented checks or explicit test selections.
+Each cell introduces one documented example, test selection or status. A level can include several kinds of checks and suites. See the [common test model](docs/testing/README.md#shared-test-model) and the project guides for scope and selection.
 
 **ATF frameworks and libraries**
 
 | Project | Unit | Component | Integration | E2E |
 | --- | --- | --- | --- | --- |
 | ATF J8 | [Configuration](https://github.com/crististefanita/atf_j8/blob/main/atf-core/README.md#verification) | [Account and checkout](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/README.md#account-and-checkout-component-evidence) | [JUnit launcher](https://github.com/crististefanita/atf_j8/blob/main/atf-junit/README.md#ownership) | [Catalog and purchases](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#existing-application-selection) |
-| ATF C# | [Configuration](https://github.com/crististefanita/atf_CS/blob/main/atf-core/README.md#at-a-glance) | [Account and checkout](https://github.com/crististefanita/atf_CS/blob/main/atf-shop/README.md#account-and-checkout-component-evidence) | [Java reporting bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/README.md#at-a-glance) | [Shop journeys](https://github.com/crististefanita/atf_CS/blob/main/atf-shop/README.md#at-a-glance) |
+| ATF C# | [Configuration](https://github.com/crististefanita/atf_CS/blob/main/atf-core/README.md#at-a-glance) | [Account and checkout](https://github.com/crististefanita/atf_CS/blob/main/atf-shop/README.md#account-and-checkout-component-evidence) | [Java reporting bridge](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/README.md#at-a-glance) | [Catalog identity](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#report-catalog) |
 | ATF TypeScript | [Configuration rules](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#test-coverage) | [Local browser fixture](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#select-an-engine) | [JVM report publication](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/README.md#operational-boundary) | [Shop purchases](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md#qualify-the-five-shop-purchase-cases) |
 | ATF Python | [Invalid budgets](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence) | [Local browser fixture](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#browser-selections) | [Java bridge and audit](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#automated-verification) | [Catalog and purchases](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#report-catalog) |
 | ATF J0 | [Runner rules](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md#tests) | [Report rendering contracts](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#choose-level-of-proof) | [Published JAR consumer](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#distributed-library-gate) | [Browser purchase flow](https://github.com/crististefanita/atf_j0/blob/main/atf-test-practice-shop/README.md#e2e-variants) |
-| ATF AI | [Provider registry](https://github.com/crististefanita/ATF_AI/blob/main/atf-core/README.md#verification) | [Product validation](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#package-map) | [Browser HTTP exchange](https://github.com/crististefanita/ATF_AI/blob/main/atf-playwright/README.md#verification) | [Registration flow](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#execution) |
+| ATF AI | [Provider registry](https://github.com/crististefanita/ATF_AI/blob/main/atf-core/src/main/java/com/ui/engine/README.md#verification) | [Product validation](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#package-map) | [Browser HTTP exchange](https://github.com/crististefanita/ATF_AI/blob/main/atf-playwright/README.md#verification) | [Opt-in UI journeys](https://github.com/crististefanita/ATF_AI/blob/main/atf-tests/README.md#execution) |
 | ATF J1 | [API rules](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/README.md#quick-verification) | [Local Shop suite](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/api/README.md#quick-verification) | [Live Shop HTTP contract](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/api/README.md#api-test-boundary) | [Guest and signed-in purchases](https://github.com/crististefanita/atf_j1/blob/main/atf-test-practice-shop/docs/journeys/README.md#e2e-variants) |
-| ATF J2 | [Convergence history](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#istoricul-convergenței--snapshot-terminal) | [Mock and embedded SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#verificare-și-navigare) | [Kafka observer and SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#live-și-sql-generic--intrări-curente) | [Saga pending](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
+| ATF J2 | [Convergence history](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#istoricul-convergenței--snapshot-terminal) | [Mock and embedded SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#verificare-și-navigare) | [Kafka observer and SQL](https://github.com/crististefanita/atf_j2/blob/master/atf-test-eventuate/README.md#live-și-sql-generic--intrări-curente) | [Saga not demonstrated](https://github.com/crististefanita/atf_j2/blob/master/README.md#harta-straturilor-de-test) |
 
 **Architecture labs**
 
 | Project | Unit | Component | Integration | E2E |
 | --- | --- | --- | --- | --- |
 | Whist | [Scoring rules](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/src/test/README.md#collections-and-oracles) | [Profile name input](https://github.com/crististefanita/whist/blob/main/whist-lab-app/atf-card-table-ui/src/test/README.md#overview) | [Shared binaries](https://github.com/crististefanita/whist/blob/main/atf-tests/src/test/README.md#how-to-pick-evidence) | [Resume on signed APK](https://github.com/crististefanita/whist/blob/main/atf-test-android/src/test/java/atf/android/e2e/release/README.md#overview) |
-| Rentz | [Trick rules](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md#contracts) | [Session recovery](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/app/README.md#verification) | [Simulated match](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md#verification) | [Hands and history on Android](https://github.com/crististefanita/rentz/blob/main/atf-tests/README.md#local-android-acceptance) |
-| Chess | [Final scoring](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#preservation-checks) | [Archive recovery](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#persistence-coverage) | [JVM and Web parity](https://github.com/crististefanita/chess/blob/main/web/README.md#build-and-verification) | [Game Review restart](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#resuming-game-review-on-android-and-the-web) |
+| Rentz | [Trick rules](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/game-core/README.md#contracts) | [Session recovery](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/app/README.md#verification) | [Shared UI binary adoption](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#at-a-glance) | [Hands and history on Android](https://github.com/crististefanita/rentz/blob/main/atf-tests/README.md#local-android-acceptance) |
+| Chess | [Draw scoring](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#preservation-checks) | [Archive recovery](https://github.com/crististefanita/chess/blob/main/atf-tests/README.md#persistence-coverage) | [JVM and Web parity](https://github.com/crististefanita/chess/blob/main/web/README.md#build-and-verification) | [Game Review restart](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#resuming-game-review-on-android-and-the-web) |
 
 </details>
 
@@ -215,6 +213,8 @@ Each row links to the project's documented checks or explicit test selections.
 
 <details>
 <summary>Release evidence</summary>
+
+Rentz’s public index documents the original receipts and Extent reports kept in its local archive.
 
 | Lab | Receipts | Extent | Manifest |
 | --- | --- | --- | --- |
@@ -269,11 +269,9 @@ flowchart LR
 <details>
 <summary>Steps and references</summary>
 
-Agree on what would prove the change before editing the code.
-
 1. **Criterion.** Record the gap, owner and observable acceptance criterion in feedback.
 2. **Cited plan.** Pin the revision and cite the code, assertions and README. Resolve disagreements with the owner before editing.
-3. **Test evidence.** Reproduce the gap, update the local code, tests and README as needed, and run the affected regression and relevant negative case. Keep the native verdict and Extent report.
+3. **Test evidence.** Reproduce the issue with a check at the appropriate [test level](#test-levels). Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
 4. **Decision.** Apply local governance and record the revision accepted in [human review](#philosophy) before closing feedback.
 
 Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
@@ -327,8 +325,7 @@ flowchart LR
 
 ### Decide from evidence and keep what you learn
 
-- **Decision.** The team ties acceptance to the [revision, criterion and original evidence](#evidence-contract).
-- **Change.** Revalidate the evidence when any input changes.
+- **Decision.** The team judges whether the evidence supports acceptance.
 - **Learning.** Keep confirmed defects as regressions or cited cases for future AI-assisted reviews. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
 
 ### What the evidence supports
