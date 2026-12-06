@@ -280,42 +280,47 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 ## Engineering Philosophy
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":78,"rankSpacing":14,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Evidence, acceptance, and AI review
-    accDescr: A native test records the result against an independent criterion. Control cases verify governance. The team decides from those checks, and validated findings inform the next AI review.
-    Test["Native test"] -->|result| Decision["Decision"]
-    Controls["Controls"] -->|rule check| Decision
+    accTitle: Evidence and human review
+    accDescr: Native tests record the observed behavior. Control cases verify the admission rule. AI offers advice from sources. In human-in-the-loop review, the team checks the evidence against the criterion and decides whether to accept the change.
+    Native["Native tests"] -->|record results| HITL["HITL"]
+    Controls["Control cases"] -->|test admission| HITL
+    AI["AI assistance"] -.->|advises| HITL
 ```
 
 <details>
-<summary>Legend — behavior and its verification</summary>
+<summary>Legend — evidence and decision</summary>
 
-- Native tests check the independent criterion.
-- Control cases verify the governance rule.
-- The team decides within the observed scope.
-- Validated findings inform the next AI review.
+- Native tests record observed behavior.
+- Control cases test the admission rule.
+- AI proposes explanations from cited sources.
+- HITL (human-in-the-loop) is the human acceptance review.
 
 </details>
 
-### Contract and verification
+<a id="contract-and-verification"></a>
 
-- **Quality spans the lifecycle.** Trace the acceptance criterion from the requirement through implementation, regression and release evidence. [J8 verification by change](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof).
-- **Code and tests preserve executable knowledge.** A confirmed reporting defect becomes a native regression that can reproduce it. [J0 regression practice](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
-- **Define the criterion before the run.** ATF AI keeps the test-authored expectation separate from the provider observation and runner verdict. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs).
+### Set the criterion before the check
 
-### Governance and reuse
+State what would satisfy the requirement and what observation would disprove it. Link that criterion to the test and keep confirmed defects as reproducible regressions. [ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J0 regression practice](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#permanent-regression-of-each-reporting-defect).
 
-- **Verify governance itself.** J0 qualifies its controls with admissible, rejected and corrected cases. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication).
-- **Reuse mechanisms and keep ownership local.** J8 verifies the shared library and runs its own policy through JUnit. [J8 consumer policy](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy).
-- **Preserve meaning across technologies.** Shop ports carry the scenario and expected outcome across languages, with a native verdict from each runner. [Shop contract across languages](#automatizare).
+<a id="governance-and-reuse"></a>
 
-### Learning and authority
+### Test the rules that qualify results
 
-- **AI advises and the project owns acceptance.** In ATF TS, LangGraph carries the native verifier’s result into the review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary).
-- **Quality checks and AI-assisted reviews evolve together.** Compare each explanation with live sources and evidence. Validated corrections inform the next review. [Calibrating explanations](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#artifact-calibration).
-- **Make knowledge accessible to the team.** Explicit links connect the requirement, source, check and evidence so collaborators can find and verify them. [Traceability contract](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+Qualify an admission rule with accepted, rejected and corrected cases. When reusing a shared mechanism, verify the artifact you load and apply your own policy. Preserve the meaning of the contract across runners. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication) · [J8 consumer policy](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) · [Shop contract](#automatizare).
+
+<a id="learning-and-authority"></a>
+
+### Decide from evidence and keep what you learn
+
+The team checks that the observation supports the conclusion before accepting a change. Record the revision, criterion and native evidence so someone else can audit the decision. Reuse validated corrections to improve the next AI-assisted review. [ATF TS review boundary](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) · [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
 
 ### What the evidence supports
 
-Determinism supports reproduction, including reproduction of an error. Consistency shows agreement across implementations. Validity depends on an independent criterion and representative checks. Interpret a passing verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
+- **Determinism** helps reproduce a result, including an error.
+- **Consistency** shows agreement across implementations.
+- **Validity** depends on an independent criterion and representative checks.
+
+Report the verdict within the scenarios, data and environments that ran. [Scope and evidence](docs/testing/README.md#evidence-and-owners).
