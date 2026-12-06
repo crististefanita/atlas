@@ -4,7 +4,7 @@
 
 Atlas turns business rules into checks that teams can reuse and audit.
 
-[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [AI and review](#lectii)
+[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii)
 
 <a id="model-executabil"></a>
 
@@ -250,24 +250,11 @@ All four editions exercise the UI with Playwright and Selenium. Java uses ATF Re
 
 The labs show where to reuse a module, where to keep rules local, and how to verify each boundary.
 
-| Lab | What it verifies | README | Play |
+| Lab | What it verifies | Play | Verification |
 | --- | --- | --- | --- |
-| Whist | Reusable card-table contract | [README](https://github.com/crististefanita/whist/blob/main/README.md) | [Web access](https://github.com/crististefanita/whist/blob/main/README.md#game) |
-| Rentz | Shared table with separate scoring | [README](https://github.com/crististefanita/rentz/blob/main/README.md) | [Web access](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) |
-| Chess | Engine parity on JVM, Android and Web | [README](https://github.com/crististefanita/chess/blob/main/README.md) | [Web access](https://github.com/crististefanita/chess/blob/main/README.md#play) |
-
-<details>
-<summary>Lab verification and delivery</summary>
-
-| Lab | Strategy | RAG | Evidence |
-| --- | --- | --- | --- |
-| Whist | [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [RAG](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) | [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
-| Rentz | [Strategy](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) | [RAG](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery) | [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| Chess | [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) | [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
-
-[Shared table provenance in Rentz](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsabilități).
-
-</details>
+| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Reusable card-table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Tests](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) · [RAG](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) · [Evidence](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsabilități) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Tests](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) · [RAG](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery) · [Evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
+| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | Engine parity on JVM, Android and Web | [Web](https://github.com/crististefanita/chess/blob/main/README.md#play) | [Tests](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) · [RAG](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) · [Evidence](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
 
 <a id="status"></a>
 <a id="indicators"></a>
@@ -277,34 +264,41 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 <a id="design-lessons"></a>
 
-## Infrastructure for AI-assisted verification
+<a id="infrastructure-for-ai-assisted-verification"></a>
 
-Versioned rules, code, tests and run evidence give AI context it can verify. It can clarify requirements, draft implementations and regression cases, and explain where behavior departed from the contract.
+## From idea to a verified ATF change
+
+AI starts from the project’s current revision. RAG retrieves relevant sources, and LangGraph can retain the selected revision, plan and evidence. Human review (HITL) settles any disagreement about the expected behavior before the implementation changes.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"sequence":{"actorMargin":14,"width":62,"height":46,"diagramMarginX":22,"diagramMarginY":46,"boxMargin":5,"messageMargin":23,"actorFontSize":14,"messageFontSize":14,"wrap":true,"mirrorActors":false}}}%%
-sequenceDiagram
-    accDescr: AI drafts a check from the rules. Human review approves it before native execution supplies evidence.
-    accTitle: Traceable context, human review and native regression
-    participant A as AI
-    participant H as Team
-    participant N as Native
-    A->>A: Read rules
-    A-->>H: Draft check
-    H->>N: Approve case
-    N-->>H: Audit evidence
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: ATF requirements, local calibration and verification
+    accDescr: The requirement is checked against live code, tests and documentation. Read-only references inform calibration. Human review approves a local change, then native tests and governance verify it.
+    Requirement["Requirement"]
+    Live["Code · tests · README"]
+    Reference["External references"]
+    Change["Local change"]
+    Proof["Tests + governance"]
+    Requirement -->|check against| Live
+    Reference -.->|calibrate| Live
+    Live -->|HITL approves| Change
+    Change -->|runs| Proof
 ```
 
 <details>
-<summary>Legend — authority and evidence</summary>
+<summary>Legend — what each step establishes</summary>
 
-- AI proposes changes and cases.
-- The reviewer approves expectations.
-- Native assertions issue the verdict.
-- Extent shows the observed result.
+- The requirement defines observable behavior.
+- Live sources show current behavior.
+- External references inform local decisions.
+- Native checks produce evidence.
 
 </details>
 
-RAG finds relevant sources. LangGraph records the state of the review. In human-in-the-loop (HITL) review, the team resolves ambiguities, approves the expected result and updates the rules and tests after reviewing the evidence.
+1. **Define the requirement.** Record the gap, the owner and an observable acceptance criterion in feedback.
+2. **Calibrate against live sources.** Compare the code, assertions and README on the same revision. Check the owner’s references when they disagree.
+3. **Prove the local change.** Reproduce the gap, agree on the expected outcome and update the code, tests and README as needed. Run the affected regression and its relevant negative case.
+4. **Review the evidence.** Run the project's governance policy. Check the native verdict and its Extent evidence, record the accepted revision and close the feedback item.
 
-**Player intent.** The game should reopen at the saved hand after restart. Check the restored state in a component and the real restart in an Android probe. [Choose the test level](docs/testing/README.md#shared-test-model).
+Consult adjacent projects in read-only mode. Record the version or revision used. Bring changes to shared mechanisms to the owner, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
