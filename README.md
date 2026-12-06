@@ -59,9 +59,8 @@ flowchart LR
     end
     subgraph Ports["Porturi Shop"]
         direction LR
-        CS["atf_CS"]
-        TS["atf_ts"]
-        Python["atf_py"]
+        CS["atf_CS"] ~~~ TS["atf_ts"]
+        TS ~~~ Python["atf_py"]
     end
     J0["atf_j0"]
     Java -->|folosesc| J0
