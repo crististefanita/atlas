@@ -4,7 +4,7 @@
 
 Atlas turns business rules into checks that teams can reuse and audit.
 
-[Model](#model-executabil) · [ATF frameworks](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
+[Model](#model-executabil) · [ATF project map](#architecture) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Language ports](#automatizare) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -51,7 +51,9 @@ flowchart LR
 <a id="architecture"></a>
 <a id="frameworks"></a>
 
-## Module map
+<a id="module-map"></a>
+
+## ATF project map
 
 Follow the dependency arrows to J0 and the dashed line to the Shop reference.
 
