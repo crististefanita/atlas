@@ -8,7 +8,7 @@ Atlas is the public map of the projects, their verification contracts, and their
 
 ## Atlas checks
 
-Atlas links to the owning project’s README sections for implementation and evidence. The strategy index links directly to `ATF_TestingStrategy.md` where published, or to the current guide for test scope and selection. In the same index, link to the public report folder, evidence index or runnable suite index. Verify public destinations and anchors in both editions.
+Atlas links to the owning project’s README sections for implementation and evidence. In the testing index, link directly to `ATF_TestingStrategy.md` for scope and acceptance and `ATF_TestingGuide.md` for the matrix, commands and evidence reading. Keep Artifacts last and link to a public report folder, evidence index or runnable suite index. Verify destinations and anchors in both editions.
 
 | When Atlas changes | Minimum verification | Acceptance |
 | --- | --- | --- |
