@@ -256,70 +256,59 @@ Consultăm proiectele adiacente în regim de citire și consemnăm versiunea sau
 
 ## Filozofie de inginerie
 
+<a id="engineering-context"></a>
+<a id="contextul"></a>
+
+O decizie se poate revizui când putem reconstitui criteriul, revizia sursei și dovada. Modelul reunește lecții din proiectele ATF.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: AI propune, ATF verifică, HITL decide
-    accDescr: AI formulează recomandări pe baza surselor citate. ATF consemnează verificările native față de criteriul convenit. În revizuirea umană, echipa confruntă propunerile cu dovezile și decide acceptarea.
-    AI["AI propune"] -.->|recomandare| HITL["HITL decide"]
-    ATF["ATF verifică"] -->|dovezi native| HITL
+    accTitle: Context, dovezi și decizie
+    accDescr: Contextul fixat oferă sursa revizuirii AI urmărite prin LangGraph și criteriul verificării native ATF. Propunerea și verdictul ajung la revizuirea umană pe trasee distincte.
+    Context["Context fixat"] -->|checkpoint| Review["AI · LangGraph"]
+    Context -->|criteriu| Test["ATF verifică"]
+    Review -.->|propunere| Human["HITL decide"]
+    Test -->|verdict nativ| Human
 ```
 
 <details>
-<summary>Legendă — propunere, dovezi și decizie</summary>
+<summary>Legendă — context, dovezi și decizie</summary>
 
-- **AI** formulează propuneri pe baza surselor citate.
-- **ATF** verifică comportamentul și regulile de admitere.
-- **HITL** (human-in-the-loop) examinează probele și decide acceptarea.
+- **Contextul** fixează cerința, revizia, versiunile și dovezile.
+- **AI** propune pe baza surselor citate.
+- **ATF** verifică criteriul și consemnează verdictul.
+- **HITL** examinează dovezile și decide acceptarea.
 
 </details>
 
 <details>
 <summary>Principii și exemple</summary>
 
-<a id="engineering-context"></a>
+### Reluarea unei revizuiri
 
-### Contextul
-
-Contextul oferă AI-ului, autorilor testelor și echipei aceleași repere.
-
-- **Perimetru.** Precizează cerința, revizia sursei și platforma.
-- **Constrângeri.** Citează contractele și versiunile comune aplicabile.
-- **Dovezi.** Separă observațiile, ipotezele și verificările rămase.
-
-Actualizează contextul când se schimbă o intrare. [Sursă și dovezi](#evidence-contract).
+Checkpointul păstrează starea revizuirii și sursele citate. ATF TS reverifică revizia și inventarul dovezilor înainte și după proba nativă. O schimbare blochează reutilizarea checkpointului. [Exemple de surse și dovezi](#evidence-contract)
 
 <a id="contract-și-verificare"></a>
 
 ### Stabilește criteriul înainte de probă
 
-- **Criteriu.** Definește rezultatul așteptat și ce l-ar infirma.
-- **Observație.** Scenariul fixează așteptarea. Adaptorul consemnează ce s-a întâmplat.
-- **Verdict.** Compară observația cu așteptarea. Runnerul consemnează rezultatul.
-
-[Ciclul unei verificări în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#how-a-check-runs) · [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict).
+Definește ce ar infirma comportamentul așteptat înainte de a observa rezultatul. J1 păstrează așteptarea în scenariu și consemnează observația și verdictul. [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict)
 
 <a id="guvernanță-și-reutilizare"></a>
 
 ### Testează regulile de acceptare
 
-- **Regulă.** Verifică un caz admis, unul respins și corecția. [Verificările J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#verificare-și-publicare).
-- **Reutilizare.** Proprietarul califică pachetul. Consumatorul verifică versiunea și aplică politica locală. [Verificarea locală](#platforma-atf).
-- **Portabilitate.** Shop păstrează criteriul în toate limbajele. Fiecare runner înregistrează propriul verdict. [Cele patru ediții Shop](#automatizare).
+Califică regula comună printr-un caz admis, un refuz și o corecție. Consumatorul verifică versiunea folosită și aplică politica proprie. [Controalele J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#test-change-controls)
 
 <a id="învățare-și-autoritate"></a>
 
 ### Decide pe dovezi și păstrează ce ai învățat
 
-- **Decizie.** Echipa judecă dacă dovezile susțin acceptarea.
-- **Învățare.** Păstrează defectele confirmate ca regresii sau cazuri citabile în revizuiri asistate de AI. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract).
+Consemnează motivul deciziei. Transformă defectele confirmate în regresii, ca următoarea revizuire să poată regăsi regula și reproduce corecția. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract)
 
 ### Ce susțin dovezile
 
-- **Determinismul** ajută la reproducerea unui rezultat, inclusiv a unei erori.
-- **Consistența** arată acordul între implementări.
-- **Validitatea** depinde de criteriul independent și de ce poate observa proba.
-
-J2 separă transportul simulat de observațiile pe Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Verificările din laboratoare](#games) · [Dovezile de release](#release-evidence).
+Repetabilitatea ajută la reproducerea erorilor. Validitatea depinde de criteriul independent și de traseul observat. J2 consemnează separat transportul simulat și probele pe Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare)
 
 </details>
