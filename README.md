@@ -256,70 +256,59 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 
 ## Engineering Philosophy
 
+<a id="engineering-context"></a>
+<a id="context"></a>
+
+A decision can be reviewed when its criterion, source revision and evidence are recoverable. This model combines lessons from the ATF projects.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: AI proposes, ATF verifies, HITL decides
-    accDescr: AI supplies recommendations based on cited sources. ATF records the native checks against the agreed criterion. The team reviews both inputs in human-in-the-loop review and decides acceptance.
-    AI["AI proposes"] -.->|recommendation| HITL["HITL decides"]
-    ATF["ATF verifies"] -->|native evidence| HITL
+    accTitle: Context, evidence and decision
+    accDescr: Pinned context provides the source for an AI review tracked by LangGraph and the criterion for native ATF checks. Their proposal and verdict reach human review through separate paths.
+    Context["Pinned context"] -->|checkpoint| Review["AI · LangGraph"]
+    Context -->|criterion| Test["ATF verifies"]
+    Review -.->|proposal| Human["HITL decides"]
+    Test -->|native verdict| Human
 ```
 
 <details>
-<summary>Legend — proposal, evidence and decision</summary>
+<summary>Legend — context, evidence and decision</summary>
 
-- **AI** proposes explanations from cited sources.
-- **ATF** verifies behavior and admission rules.
-- **HITL** (human-in-the-loop) reviews evidence and decides acceptance.
+- **Context** pins requirements, revisions, contract versions and evidence.
+- **AI** cites sources and proposes a direction.
+- **ATF** checks the criterion and records the verdict.
+- **HITL** reviews the evidence and decides acceptance.
 
 </details>
 
 <details>
 <summary>Principles and examples</summary>
 
-<a id="engineering-context"></a>
+### Resume a review
 
-### Context
-
-Context lets AI, test owners and reviewers work from the same facts.
-
-- **Scope.** Identify the requirement, source revision and platform.
-- **Constraints.** Cite the contracts and shared versions in force.
-- **Evidence.** Separate observations, assumptions and checks still due.
-
-Update the context when an input changes. [Source and evidence](#evidence-contract).
+The checkpoint carries the review state and citations. ATF TS rechecks the source revision and evidence inventory before and after the native check. A change blocks reuse of that checkpoint. [Source and evidence examples](#evidence-contract)
 
 <a id="contract-and-verification"></a>
 
 ### Set the criterion before the check
 
-- **Criterion.** Define the expected behavior and what would disprove it.
-- **Observation.** Keep the expectation in the scenario. The adapter records what happened.
-- **Verdict.** Compare observation with expectation. The runner records the result.
-
-[ATF AI check lifecycle](https://github.com/crististefanita/ATF_AI/blob/main/README.md#how-a-check-runs) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict).
+Decide what would disprove the expected behavior before observing the result. J1 keeps the expectation in the scenario and records the observation and verdict. [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict)
 
 <a id="governance-and-reuse"></a>
 
 ### Test the rules that qualify results
 
-- **Rule.** Test an accepted case, a rejected case and the correction. [J0 publication checks](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#verification-and-publication).
-- **Reuse.** The owner qualifies the package. The consumer verifies the version in use and applies local policy. [Local verification](#platforma-atf).
-- **Portability.** Shop shares a criterion across languages. Each runner records its own verdict. [The four Shop editions](#automatizare).
+Qualify a shared rule with an accepted case, a refusal and a repair. The consumer verifies the version in use and applies its own policy. [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
 
 <a id="learning-and-authority"></a>
 
 ### Decide from evidence and keep what you learn
 
-- **Decision.** The team judges whether the evidence supports acceptance.
-- **Learning.** Keep confirmed defects as regressions or cited cases for future AI-assisted reviews. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract).
+Record the reason for the decision. Turn confirmed defects into regressions so the next review can retrieve the rule and reproduce the correction. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract)
 
 ### What the evidence supports
 
-- **Determinism** helps reproduce a result, including an error.
-- **Consistency** shows agreement across implementations.
-- **Validity** depends on an independent criterion and on what the check can observe.
-
-J2 separates simulated transport from live Kafka observations. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare) · [Lab checks](#games) · [Release evidence](#release-evidence).
+Repeatability helps reproduce failures. Validity depends on an independent criterion and the path actually observed. J2 records simulated transport and live Kafka as distinct evidence. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare)
 
 </details>
