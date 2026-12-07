@@ -164,21 +164,21 @@ Leagă fiecare constatare de revizia sursei, de rezultatul așteptat și de dova
 <details>
 <summary>Strategii de testare pe proiect</summary>
 
-Fiecare `ATF_TestingStrategy.md` stabilește perimetrul, selecția testelor și dovezile. Linkurile de artefacte deschid dosare publice de rapoarte, indexuri de dovezi sau suite de rulat.
+Strategia stabilește ce demonstrăm. Ghidul leagă nivelurile de testare de selecțiile de rulat. Artefactele trimit la rapoarte, indexuri de dovezi sau suite executabile.
 
-| Proiect | Strategie | Artefacte |
-| --- | --- | --- |
-| ATF J8 | [Deschide](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_j8/tree/main_RO/artifacts/reports) |
-| ATF C# | [Deschide](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_CS/tree/main_RO/artifacts/reports) |
-| ATF TypeScript | [Deschide](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_ts/tree/main_RO/artifacts/reports) |
-| ATF Python | [Deschide](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
-| ATF J0 | [Deschide](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Teste de rulat](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
-| ATF AI | [Deschide](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
-| ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
-| ATF J2 | [Deschide](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_j2/tree/master/docs/testing/reports) |
-| Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de release](https://github.com/crististefanita/whist/tree/main_RO/release/0.26.0/reports) |
-| Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/tree/main_RO/release/0.34.0/reports) |
-| Chess | [Deschide](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de release](https://github.com/crististefanita/chess/tree/main_RO/release/0.18.1/reports) |
+| Proiect | Strategie | Ghid | Artefacte |
+| --- | --- | --- | --- |
+| ATF J8 | [Deschide](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_j8/tree/main_RO/artifacts/reports) |
+| ATF C# | [Deschide](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_CS/tree/main_RO/artifacts/reports) |
+| ATF TypeScript | [Deschide](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_ts/tree/main_RO/artifacts/reports) |
+| ATF Python | [Deschide](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
+| ATF J0 | [Deschide](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingGuide.md) | [Teste de rulat](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
+| ATF AI | [Deschide](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
+| ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
+| ATF J2 | [Deschide](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_j2/tree/master/docs/testing/reports) |
+| Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/whist/tree/main_RO/release/0.26.0/reports) |
+| Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingGuide.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/tree/main_RO/release/0.34.0/reports) |
+| Chess | [Deschide](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/chess/tree/main_RO/release/0.18.1/reports) |
 
 </details>
 

@@ -8,7 +8,7 @@ Atlas este harta publică a proiectelor, a contractelor de verificare și a dove
 
 ## Verificări Atlas
 
-Atlas trimite la secțiunile din README-urile proiectelor responsabile pentru implementare și dovezi. Indexul strategiilor trimite direct la `ATF_TestingStrategy.md` acolo unde este publicat sau la ghidul curent pentru perimetru și selecție. În același index, leagă dosarul public de rapoarte, indexul dovezilor sau indexul suitelor de rulat. Verifică destinațiile publice și ancorele în ambele ediții.
+Atlas trimite la secțiunile din README-urile proiectelor responsabile pentru implementare și dovezi. În indexul de testare, trimite direct la `ATF_TestingStrategy.md` pentru perimetru și acceptare și la `ATF_TestingGuide.md` pentru matrice, comenzi și citirea dovezilor. Păstrează Artefacte la final și leagă un dosar public de rapoarte, un index de dovezi sau de suite executabile. Verifică destinațiile și ancorele în ambele ediții.
 
 | Când se schimbă Atlas | Verificare minimă | Acceptare |
 | --- | --- | --- |
