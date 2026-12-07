@@ -68,7 +68,7 @@ Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă
 | --- | --- |
 | [atf_j8](#automatizare) | Referința de scenarii pentru cele patru ediții Shop. |
 | [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
-| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
+| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
 | [atf_j2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
 
 </details>
@@ -174,7 +174,7 @@ Fiecare `ATF_TestingStrategy.md` stabilește perimetrul, selecția testelor și 
 | ATF Python | [Deschide](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
 | ATF J0 | [Deschide](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Teste de rulat](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
 | ATF AI | [Deschide](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
-| ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte E2E](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
+| ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
 | ATF J2 | [Deschide](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [Rapoarte](https://github.com/crististefanita/atf_j2/tree/master/docs/testing/reports) |
 | Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de release](https://github.com/crististefanita/whist/tree/main_RO/release/0.26.0/reports) |
 | Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/tree/main_RO/release/0.34.0/reports) |
