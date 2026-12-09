@@ -228,32 +228,37 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 ## From idea to a verified ATF change
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: From acceptance criterion to an evidenced decision
-    accDescr: The team defines an observable criterion. A cited plan pins the sources. Native tests produce evidence. The team checks it against the criterion and decides whether to accept the change.
-    Criterion["Criterion"] -->|guides| Plan["Cited plan"]
-    Plan -->|calls for| Proof["Test evidence"]
-    Proof -->|supports| Decision["Decision"]
+    accTitle: The ATF workflow from a reported gap to a decision
+    accDescr: The owner turns a reported gap into an observable criterion. The smallest sufficient check produces a native result and evidence. The owner reconciles the evidence and decides. LangGraph can suggest a check.
+    Gap["Reported gap"] --> Criterion["Observable criterion"]
+    Criterion -->|bounds| Check["Smallest sufficient check"]
+    Graph["LangGraph review"] -.->|suggests a check| Check
+    Check -->|records| Evidence["Result and evidence"]
+    Evidence -->|reconciles| Decision["Owner decides"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Graph advisory
 ```
 
 <details>
-<summary>Legend — verification ownership</summary>
+<summary>Legend — what each stage retains</summary>
 
-- A new revision calls for [revalidated evidence](#evidence-contract).
-- Keep feedback open when required evidence is missing.
+| Stage | What it leaves behind |
+| --- | --- |
+| Criterion | The expected observation and an outcome that would disprove it. |
+| Check | The lowest test level that can reproduce the risk. Select the journey when the claim requires a full user path. [Project matrices and strategies](#test-levels) |
+| Evidence | The runner's verdict, the original report when available, and the conditions needed to interpret it. |
+| Decision | An owner accepts the evidence or records the missing proof and keeps feedback open. [Engineering philosophy](#philosophy) |
+
+LangGraph can retrieve the project rules and suggest a selection. The project keeps the check and its verdict in the native runner. [RAG and shared governance](#rag-langgraph)
 
 </details>
 
 <details>
-<summary>Steps and references</summary>
+<summary>Project references</summary>
 
-1. **Criterion.** Record the gap, owner and observable acceptance criterion in feedback.
-2. **Cited plan.** Record the [engineering context](#engineering-context) and cite the code, assertions and README. Resolve disagreements with the owner before editing.
-3. **Test evidence.** Use the [project matrix and strategy](#test-levels) to select a check that reproduces the issue. Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
-4. **Decision.** Apply local governance and record the revision accepted in [human review](#philosophy) before closing feedback.
-
-Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
+[J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback)
 
 </details>
 
@@ -264,56 +269,61 @@ Consult adjacent projects in read-only mode and record the revision. Ask the own
 <a id="engineering-context"></a>
 <a id="context"></a>
 
-A decision can be reviewed when its criterion, source revision and evidence are recoverable. This model combines lessons from the ATF projects.
-
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Context, evidence and decision
-    accDescr: Pinned context provides the source for an AI review tracked by LangGraph and the criterion for native ATF checks. Their proposal and verdict reach human review through separate paths.
-    Context["Pinned context"] -->|checkpoint| Review["AI · LangGraph"]
-    Context -->|criterion| Test["ATF verifies"]
-    Review -.->|proposal| Human["HITL decides"]
-    Test -->|native verdict| Human
+    accTitle: How a claim is checked against the evidence
+    accDescr: A claim and its original evidence are reconciled. LangGraph can flag gaps. The owner decides when the evidence fits and calls for another check when the evidence is missing or out of scope.
+    Claim["Claim and conditions"] --> Fit{"Evidence fits?"}
+    Evidence["Original run"] --> Fit
+    Review["LangGraph review"] -.->|flags gaps| Fit
+    Fit -->|supported| Owner["Owner decides"]
+    Fit -->|gap| Recheck["Reopen verification"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
 ```
 
 <details>
-<summary>Legend — context, evidence and decision</summary>
+<summary>Legend — what evidence can support</summary>
 
-- **Context** pins requirements, revisions, contract versions and evidence.
-- **AI** cites sources and proposes a direction.
-- **ATF** checks the criterion and records the verdict.
-- **HITL** reviews the evidence and decides acceptance.
+<a id="set-the-criterion-before-the-check"></a>
+
+- An independent expectation gives an observation meaning. Fix the expected product, price and payment before comparing the checkout. [Shop contract](docs/testing/j8-parity.md#observable-rules) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict)
+- An original result establishes the path that ran. A native verdict, its explanation and release measurements each answer a different question. [How Shop evidence is accepted](docs/testing/j8-runner-parity.md)
+
+<a id="resume-a-review"></a>
+
+- A resumable review keeps its cited context. Check that the retained evidence still applies when the source, fixture or selection changes. [Evidence examples](#evidence-contract)
 
 </details>
 
-<details>
-<summary>Principles and examples</summary>
-
-### Resume a review
-
-The checkpoint carries the review state and citations. ATF TS rechecks the source revision and evidence inventory before and after the native check. A change blocks reuse of that checkpoint. [Source and evidence examples](#evidence-contract)
-
 <a id="contract-and-verification"></a>
 
-### Set the criterion before the check
+<details>
+<summary>Principles in practice</summary>
 
-Decide what would disprove the expected behavior before observing the result. J1 keeps the expectation in the scenario and records the observation and verdict. [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict)
+### Keep the contract stable across runtimes
+
+J8 fixes the scenario, expected result and relevant API observations. NUnit, Node and pytest express those guarantees through their own execution and reporting mechanisms. [Shop parity](docs/testing/j8-parity.md)
+
+### Prove each rule where it can fail
+
+A component probe can isolate a reporting failure or slow browser cleanup. The browser journey confirms the steps that join the system together. Retain the native result at the level where the claim was checked. [Testing strategy](docs/testing/README.md)
 
 <a id="governance-and-reuse"></a>
 
 ### Test the rules that qualify results
 
-Qualify a shared rule with an accepted case, a refusal and a repair. The consumer verifies the version in use and applies its own policy. [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
+Verify how a shared rule admits a valid result, refuses a faulty one and accepts the repair. Consumers apply the rule to their own policy and runtime. [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
 
 <a id="learning-and-authority"></a>
 
 ### Decide from evidence and keep what you learn
 
-Record the reason for the decision. Turn confirmed defects into regressions so the next review can retrieve the rule and reproduce the correction. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract)
+Preserve the reason behind an accepted claim or an open gap. Feed confirmed defects and their smallest effective checks back to the project’s guides so the next review can retrieve them. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract)
 
 ### What the evidence supports
 
-Repeatability helps reproduce failures. Validity depends on an independent criterion and the path actually observed. J2 records simulated transport and live Kafka as distinct evidence. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/main/README.md#evidence-flow)
+Repeatability helps investigate a result. Validity depends on the independent expectation and the path actually observed. J2 publishes separate evidence for simulated transport and live Kafka. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/main/README.md#evidence-flow)
 
 </details>
