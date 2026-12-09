@@ -58,6 +58,24 @@ Calificarea Shop pe ambele motoare a verificat raportul comun NUnit, ieșirea or
 | Python · Selenium | Comanda W3C închide sesiunea. Adaptorul oprește direct driverul local și verifică ieșirea lui înainte de a curăța profilul. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 | C# · Selenium | ChromeDriver păstrează limita configurată pentru navigare. Cu transportul separat, NUnit primește timeout-ul nativ când o pagină rămâne blocată. [Adaptorul C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/README.md) |
 
+## De la idee la o schimbare ATF verificată
+
+<details>
+<summary>Legendă — schimbarea Selenium în practică</summary>
+
+| Revizuire | Ce a arătat verificarea |
+| --- | --- |
+| Observație | În C# Selenium, expirarea apelului HTTP putea ascunde timeout-ul de navigare dat de ChromeDriver. |
+| Criteriu | Dacă o pagină locală rămâne blocată, NUnit trebuie să primească eroarea de navigare de la ChromeDriver. |
+| Probă | O probă de componentă a blocat o pagină locală și a confirmat că eroarea nativă ajunge în NUnit după separarea celor două limite. |
+| Întinderea dovezii | Proba a stabilit ce eroare se întoarce. Cauza întârzierii paginii din rularea inițială a rămas neconfirmată. |
+
+În ATF AI, feedbackul consemnează observația, comportamentul așteptat și componenta responsabilă. Pentru controalele comune, J0 păstrează refuzul și rezultatul după corecție, ambele din runnerul proiectului. [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback) · [Controalele J0 pentru schimbări de teste](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#test-change-controls)
+
+</details>
+
+Filozofia urmărește ce rămâne dintr-o schimbare verificată și poate orienta următoarea revizuire. [Filozofie de inginerie](../../README.md#philosophy)
+
 <a id="dovada-sursei-care-a-produs-rularea"></a>
 
 ## Unde găsești detaliile
