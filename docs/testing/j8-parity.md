@@ -2,6 +2,8 @@
 
 Review dated December 9, 2026. Java J8 defines six Practice Shop scenarios, each run natively on Playwright and Selenium. This review compares the observable decisions in C#, TypeScript and Python. [Java manifest](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Atlas testing strategy](README.md) · [Atlas](../../README.md)
 
+[Runner, reporting and governance review](j8-runner-parity.md)
+
 <a id="latest-qualification"></a>
 
 ## Current qualification
