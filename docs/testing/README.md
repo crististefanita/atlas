@@ -17,6 +17,8 @@ Atlas links to the owning project’s README sections for implementation and evi
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
 | The Shop contract or a report scope changes | Compare identities and observable rules with the Java manifest, then verify the native selection for each engine. | Update source revisions, scores and evidence in the [J8 review](j8-parity.md#latest-qualification). |
 
+Keep the guidance reusable across runs. Cite evidence by its producing revision and selection. Preserve run times and identities in the qualification evidence.
+
 Start by running `git diff --check` in each checkout. Apply the J0 documentation rules for structure, prose, diagrams, and links, then verify the affected facts against the owning projects. Atlas has an editorial verification scope, with application runs performed in the linked projects. [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
 ## Shared test model

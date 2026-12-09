@@ -1,6 +1,6 @@
 # J8 runner, reporting and governance parity
 
-Review dated December 9, 2026. Java J8 is the functional reference. Scores compare the guarantees provided by NUnit, Node's test runner and pytest through their native entry points. [Six-case qualification and original evidence](j8-parity.md#latest-qualification)
+Java J8 defines the functional reference. Compare the guarantees that NUnit, Node's test runner and pytest provide through their native entry points. [Qualified selections and original evidence](j8-parity.md#latest-qualification)
 
 ## Assessment
 
@@ -34,4 +34,4 @@ The native flows verify the complete profile again before accepting the report. 
 
 [Java source rules](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java) · [C# owner profile](https://github.com/crististefanita/atf_CS/blob/main/config/execution-owners.json) · [TypeScript owner profile](https://github.com/crististefanita/atf_ts/blob/main/config/execution-owners.json) · [Python owner profile](https://github.com/crististefanita/atf_py/blob/main/config/execution-owners.json)
 
-The six existing scenarios and the original 48 passing results remain in the December 9 qualification. This review exercises the changes through unit and component checks and by replaying the published evidence offline. [Evidence index](j8-parity.md#latest-qualification)
+Use unit and component checks to verify runner behavior. Use the original evidence to verify the verdict, producing revision and scope of each Shop qualification. [Evidence index](j8-parity.md#latest-qualification)

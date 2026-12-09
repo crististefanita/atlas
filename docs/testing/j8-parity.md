@@ -1,6 +1,6 @@
 # ATF-J8 cluster parity
 
-Review dated December 9, 2026. Java J8 defines six Practice Shop scenarios, each run natively on Playwright and Selenium. This review compares the observable decisions in C#, TypeScript and Python. [Java manifest](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Atlas testing strategy](README.md) · [Atlas](../../README.md)
+Java J8 defines the six Practice Shop scenarios for Playwright and Selenium. C#, TypeScript and Python qualify the same observable decisions through their native runners. [Java manifest](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Atlas testing strategy](README.md) · [Atlas](../../README.md)
 
 [Runner, reporting and governance review](j8-runner-parity.md)
 
@@ -21,7 +21,11 @@ Semantics covers the ten rules assessed in the matrix below. All four editions e
 
 The original audits agree on the product, its quantity, Cash on Delivery and a total of 24.02. The three UI and API scenarios in each run link the invoice shown in the browser to the original order response. The C# Playwright run used Angular's development server. The remaining runs used the static development build from the same Toolshop revision.
 
-## Initial review
+<a id="initial-review"></a>
+
+## Parity at the baseline revisions
+
+The scores and differences below use the source revisions linked in this section. The qualification manifests above record the verdicts for their own producing revisions.
 
 ### Scores by axis
 
@@ -95,7 +99,9 @@ At the reviewed revisions, Python includes that workflow for main and main_RO. T
 | TypeScript | [`b73fd48`](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) | `f639c42` | [Catalog](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/artifacts/reports/README.md) |
 | Python | [`9ab10ad`](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py) | `f40447e` | [Catalog](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/artifacts/reports/README.md) |
 
-Execution evidence comes from the cohorts at the archived revisions above. For C#, TypeScript and Python, the review checked native outcomes and the hashes of public artifacts. Java native evidence resides in the external dossier. Qualifying a new revision requires its own runs.
+The baseline evidence comes from the cohorts and producing revisions in the table. The C#, TypeScript and Python catalogs link native outcomes and artifact digests. The Java baseline catalog points to the external native evidence. Qualifying a source change requires a run at its producing revision.
+
+The acceptance criteria below document the scope of the baseline findings. The qualification manifests record which selections have passed.
 
 - **J8.** Publish a cohort manifest with source, sanitized fixture configuration and case mapping, plus sanitized native verdicts and audits or a verifiable access route. The catalog points to an external dossier for XML, audit and captures. [Java catalog](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/artifacts/reports/README.md)
 - **C#.** Close F-034 with all six cases in one NUnit selection per engine. Retain the TRX, comparison audit and Extent report, with refusal cases for a partial selection and an unrelated TRX. [Accepted manifest](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/artifacts/reports/accepted/manifest.json) · [F-034](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/feedback/README.md)
