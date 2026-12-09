@@ -48,6 +48,23 @@ Cazul de catalog și cele două achiziții exclusiv UI au politică UI. Celelalt
 - **Cantitate.** Java cere un nod JSON întreg în cererea de coș și în linia returnată. TypeScript distinge șirul `"1"` de numărul `1`. După `JSON.parse`, `1.0` și `1e0` devin același `number` ca `1`. Python acceptă și `true` pentru cantitatea așteptată `1`, prin egalitatea nativă. C# cere valoare numerică citibilă ca `int`. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 - **Identificator de comandă.** Java eșuează pentru un ID alcătuit din spații, în timp ce condiția Python `bool(order_id)` îl admite. Criteriul de acceptare poate fi verificat cu o comandă altfel validă, păstrând același coș, aceeași factură și același total. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 
+## Arhitectură și guvernanță
+
+| Ediție și runner | Arhitectură | Guvernanță | Verificare |
+| --- | ---: | ---: | --- |
+| Java J8 · Maven + JUnit | 100 | 80 | [Ghid](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/docs/testing/ATF_TestingGuide.md) · [Guvernanță](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/docs/governance/ATF_Test_Changes_Baseline.md) |
+| C# · .NET + NUnit | 100 | 80 | [Ghid](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/testing/ATF_TestingGuide.md) · [Guvernanță](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/governance/ATF_Test_Changes_Baseline.md) |
+| TypeScript · Node.js + node:test | 100 | 80 | [Ghid](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/docs/testing/ATF_TestingGuide.md) · [Guvernanță](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Python · uv + pytest | 100 | 100 | [Ghid](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/docs/testing/ATF_TestingGuide.md) · [Guvernanță](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/.github/workflows/verify.yml) |
+
+**Arhitectură.** Câte 20 de puncte pentru contractul UI neutru, adaptoare Playwright și Selenium, runner nativ, probe de componentă cu ambii provideri și publicare Extent.
+
+Java declară module Maven și publică direct pe JVM. C# urmează structura pe proiecte .NET. TypeScript folosește workspaces, iar Python folosește pachete și selecții pytest. Cele trei porturi produc raportul prin puntea JVM.
+
+**Guvernanță.** Câte 20 de puncte pentru biblioteci cu proveniență fixată, strategie și ghid dedicate, verificări executabile ale documentației, registru protejat al schimbărilor și un workflow GitHub Windows/Linux pentru ambele ediții.
+
+În reviziile auditate, Python include workflow-ul pentru main și main_RO. Celelalte trei oferă selecții documentate de rulare locală. Axa măsoară controalele publicate în Git, inclusiv prezența automatizării.
+
 ## Dovezi păstrate și acceptare
 
 | Ediție | Sursă auditată | Sursa rulării arhivate | Rapoarte |
