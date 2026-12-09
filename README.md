@@ -170,8 +170,6 @@ Liniile întrerupte arată îndrumarea din revizuire. Liniile continue arată ce
 - [J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) califică și publică bibliotecile versionate.
 - [J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) verifică pachetul și aplică politica locală.
 
-[Regulile de coeziune pe proiect](docs/testing/folder-governance.md)
-
 </details>
 
 <a id="revizuire-reluabilă-cu-langgraph"></a>
