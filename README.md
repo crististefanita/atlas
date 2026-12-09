@@ -55,21 +55,19 @@ Java J8 supplies the functional reference. [Compare the Shop scenarios and resul
 ## Test matrices, strategies and evidence
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: From behavior at risk to the original result
-    accDescr: The strategy defines the proof, the matrix points to the applicable checks and the catalog leads to the result of the native run. LangGraph can suggest a selection.
-    Risk["Behavior at risk"] --> Strategy["Strategy"]
-    Strategy -->|defines the proof| Matrix["Test matrix"]
-    Matrix -->|selects| Run["Native check"]
-    Run -->|evidence indexed in| Evidence["Evidence catalog"]
-    Review["LangGraph"] -.->|suggests a selection| Matrix
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: How the matrix leads to the evidence
+    accDescr: The strategy is based on the behavior at risk. The matrix lists the native checks that produce evidence. The catalog points to the original run. LangGraph can suggest a selection.
+    Strategy["Strategy"] -->|scopes| Matrix["Test matrix"]
+    Matrix -->|via runs| Catalog["Evidence"]
+    Review["LangGraph"] -.->|suggests| Matrix
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
 
 <details>
-<summary>Project index — matrices, strategies and evidence</summary>
+<summary>Legend — matrices, strategies and evidence</summary>
 
 | Project | Test matrix | Testing strategy | Evidence |
 | --- | --- | --- | --- |
@@ -93,28 +91,30 @@ flowchart TB
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
 <a id="rag-and-release-qualification"></a>
-
-## RAG, LangGraph and shared governance
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: Cited context, executable checks and the acceptance decision
-    accDescr: LangGraph uses guidance retrieved by RAG to flag questions. The native result and shared controls feed the project checks. The project makes the acceptance decision.
-    RAG["RAG · cited sources"] --> Review["LangGraph"]
-    Review -.->|raises questions| Decision["Project decision"]
-    Native["Native evidence"] --> Checks["Project checks"]
-    Libraries["J0 controls"] --> Checks
-    Checks -->|local policy| Decision
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
-```
-
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
 <a id="shared-libraries-and-executable-governance"></a>
+
+## RAG, LangGraph and shared governance
+
+The project applies its own policy to the evidence. RAG retrieves cited guidance and LangGraph can flag gaps for review.
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: How evidence reaches a project decision
+    accDescr: Native evidence and J0 controls support local verification. RAG retrieves cited guidance and LangGraph flags questions. The project makes the acceptance decision.
+    Evidence["Run evidence"] -->|feeds| Checks["Verification"]
+    Library["J0 controls"] -->|supplies| Checks
+    Checks -->|supports| Decision["Decision"]
+    Review["RAG · LangGraph"] -.->|advises| Decision
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
+```
+
+
 
 <details>
 <summary>Legend — executable checks and local policy</summary>
@@ -175,17 +175,13 @@ See how a reported symptom becomes a component check and a decision. [From idea 
 <a id="context"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: How a verified change informs the next one
-    accDescr: Cited context helps place a change with its owner. A focused check supports the decision and the owner’s guide carries it into the next review. LangGraph can retrieve the context.
-    Context["Cited context"] -->|informs| Design["Design at the owning boundary"]
-    Design -->|checked by| Proof["Focused check"]
-    Proof -->|informs| Guide["Owner’s guide"]
-    Guide -->|supports the next review| Context
-    Review["RAG · LangGraph"] -.->|retrieves| Context
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: What a verified change leaves for the next review
+    accDescr: Cited context guides design. A focused check supports what is documented with the component. RAG and LangGraph can find that knowledge in a later review.
+    Context["Cited context"] -->|guides| Design["Design"]
+    Design -->|once tested| Guide["Owner’s guide"]
+    Guide -.->|via RAG| Context
 ```
 
 <details>

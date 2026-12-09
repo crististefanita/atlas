@@ -2,13 +2,13 @@
 
 ## At a glance
 
-Atlas is the public map of the projects, their verification contracts, and their evidence. Atlas checks its own documentation and navigation. Each project runs its tests and owns its acceptance decision.
+Use this guide to choose a test level, resume a qualification or audit evidence owned by a project.
 
 [Project test index](../../README.md#test-levels) · [ATF-J8 parity](j8-parity.md#latest-qualification) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners) · [ATF documentation feedback](#atf-documentation-feedback)
 
 ## Atlas checks
 
-Link the matrix to the owning project's table of current checks, preferably at its exact heading. Link the strategy to the document that owns proof scope and acceptance. Keep evidence last and prefer the catalog that explains the native result, report and source revision. When a project publishes a suite inventory or an execution guide instead of a dedicated matrix page, name that destination and record any missing traceability in the [documentation feedback](#atf-documentation-feedback).
+Link to the owning project’s matrix for selection, its strategy for scope and acceptance, and its catalog for the original result. When a project publishes an inventory or execution guide, name that destination and record missing traceability in the [documentation feedback](#atf-documentation-feedback).
 
 | When Atlas changes | Minimum verification | Acceptance |
 | --- | --- | --- |
@@ -17,22 +17,20 @@ Link the matrix to the owning project's table of current checks, preferably at i
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
 | The Shop scenarios or evidence change | Compare what each runner checks with the Java reference. | Update the results and links in the [J8 review](j8-parity.md#latest-qualification). |
 
-Keep the guidance reusable across runs. Describe what was checked and link to the original evidence in the owning project.
-
-Check that readers can follow the text, diagrams and links. Confirm each claim with the project that owns the evidence. [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
+[J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
 
 ## Shared test model
 
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Choosing a check from the behavior at risk
     accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
-    Risk["Behavior at risk"] -->|selects| Focus["Focused test"]
-    Risk -->|may require| Platform["Platform probe"]
-    Focus -->|records| Evidence["Native result"]
+    Risk["Risk"] -->|selects| Focus["Focused test"]
+    Risk -->|may need| Platform["Platform probe"]
+    Focus -->|records| Evidence["Result"]
     Platform -->|records| Evidence
 ```
 
@@ -53,12 +51,6 @@ flowchart LR
 | Platform sanity or E2E | Actual browser input, Android lifecycle, accessibility, rendering, or deployment | An Android probe reopens a saved game after a process restart. |
 | Governance | Source boundaries, documentation, test selection, or evidence admission | The gate rejects a receipt from a different run. |
 
-Keep the requirement, expected result and native case identity together.
-
-- Start with a unit check for a rule and a component case for a screen or saved state.
-- Add a platform probe when the claim depends on rendering, input or process lifecycle.
-- Audit expected and observed behavior, including the negative case. [Shop contract, test and evidence](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md#contract-test-and-evidence).
-
 ## Worked examples from Whist and Chess
 
 Whist starts with the module and test level. Chess also indexes the checks by player journey. Use both views to trace a report about a screen or action back to the smallest case that can reproduce it.
@@ -77,28 +69,25 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 
 ### Compare runners on the same contract
 
-ATF J8 runs the same Shop scenarios with Playwright and Selenium. Compare class, method, source revision, and declared evidence scope before comparing results. Read the native result for each engine and use Extent to locate the comparisons that support it. [J8 testing strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
+[Shop cases and expected behavior](j8-parity.md#observable-rules) · [Matching native results to reports](j8-runner-parity.md)
 
 ## RAG and LangGraph
 
-RAG retrieves cited project context. LangGraph can record the review state and coordinate resumption. Project checks supply the result used for acceptance.
-
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Advisory review and native qualification
     accDescr: RAG finds the relevant guidance. The project uses the test results to decide whether the evidence qualifies.
-    Source["Project guidance"] -->|via RAG| Checkpoint["LangGraph review"]
+    Source["Guidance"] -->|feeds| Checkpoint["Checkpoint"]
     Checkpoint -.->|informs| Decision["Project decision"]
-    Native["Native verification"] -->|supplies| Decision
+    Native["Native result"] -->|informs| Decision
 ```
 
 <details>
 <summary>Legend — who owns the decision</summary>
 
-- **Solid arrows** show where source, review state, and native results move. **The dashed arrow** marks advisory input into the project's acceptance decision.
-- **On resume**, compare the pinned source and bound evidence with the checkpoint. A changed input calls for a new review or a new run, according to the owner's contract.
-- **Acceptance** reads the native sources of truth. A successful checkpoint only attests the workflow checks it actually performed.
+- **Advisory path** keeps a record of what was reviewed.
+- **Native path** keeps the result used for the decision. For the shared controls that apply, see [Atlas governance](../../README.md#rag-langgraph).
 
 </details>
 
@@ -110,19 +99,14 @@ flowchart LR
 
 ### Resume a qualification run
 
-A checkpoint records what can be resumed. Each project revalidates the evidence needed by its own qualification process.
-
-- **Whist** ties recovery to the source manifest, the release inventory, and the release index. The LangGraph shadow compares routes. Opt-in recovery dispatches the existing admission and verdict stages.
-- **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot)
-
 ```mermaid
-%%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Checkpoint recovery
     accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
-    Checkpoint["Checkpoint"] -->|revalidates| Review["Inputs and receipts"]
-    Review -->|match| Resume["Resume remaining work"]
-    Review -->|differ| Policy["Apply project policy"]
+    Checkpoint["Checkpoint"] -->|revalidates| Review["Inputs and proof"]
+    Review -->|match| Resume["Resume work"]
+    Review -->|differ| Policy["Project policy"]
 ```
 
 <details>
@@ -136,14 +120,6 @@ flowchart LR
 
 ## Evidence and owners
 
-Start with what the runner reported. Open the project report to see which cases ran, under what conditions and with what result. For a release, follow the evidence for the published edition.
-
-| Evidence | What it establishes |
-| --- | --- |
-| Native result and execution receipt | Requested and executed cases, conditions, verdicts, and recorded omissions. |
-| Extent and captures | Expected and observed comparisons and any images captured during the run. The report should lead back to the original evidence. |
-| Published edition | The release catalog or manifest identifies the qualified artifact and its evidence. A later source run keeps its own identity. |
-
 ### Close the audit
 
 | Question | Check |
@@ -154,7 +130,7 @@ Start with what the runner reported. Open the project report to see which cases 
 
 A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
 
-Use the [project test index](../../README.md#test-levels) to reach the matrix, strategy and evidence for the same project. [Shop runner and reporting comparison](j8-runner-parity.md)
+[Project test index](../../README.md#test-levels) · [Shop runner and reporting comparison](j8-runner-parity.md)
 
 ## ATF documentation feedback
 

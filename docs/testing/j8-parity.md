@@ -1,24 +1,23 @@
 # Shop parity across ATF
 
-Java J8 defines the six Practice Shop scenarios. C#, TypeScript and Python run the same selection on Playwright and Selenium.
+The comparison uses Java J8 as the reference for the behavior each Shop scenario should observe.
 
 ```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: How one Shop selection is checked on two browsers
-    accDescr: Java J8 supplies the scenarios. Playwright and Selenium run the same selection and provide their own results.
-    J8["Java J8 reference"] --> Cases["Six Shop scenarios"]
-    Cases --> Playwright["Playwright"]
-    Cases --> Selenium["Selenium"]
-    Playwright --> Results["Project evidence"]
-    Selenium --> Results
+    accTitle: One Shop selection across two browser engines
+    accDescr: Java J8 supplies six scenarios. Each browser engine runs the selection independently and yields its own evidence.
+    Cases["J8 · six cases"] -->|runs on| Playwright["Playwright"]
+    Cases -->|runs on| Selenium["Selenium"]
+    Playwright -->|produces| Results["Evidence"]
+    Selenium -->|produces| Results
 ```
 
 <details>
 <summary>Legend — how to read the comparison</summary>
 
-- **Reference** gives each scenario its expected behaviour.
-- **Playwright and Selenium** exercise the same selection through separate runs.
-- **Project evidence** pairs each result with the report the project publishes.
+- **Reference** anchors the expected behavior before the run.
+- **Engine results** are read separately. The evidence link in each row leads to that project’s original reports.
 
 </details>
 
@@ -40,7 +39,7 @@ Each run used a fresh synthetic account. The purchase scenarios used two Pliers 
 | TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
 | Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
 
-Source verification passed for each pair. The catalogs retain the evidence from each runtime, including the shared NUnit report, the original Node output and the pytest release timings.
+Source verification matched each published run to the executable inputs used to produce it.
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>
@@ -58,11 +57,11 @@ Source verification passed for each pair. The catalogs retain the evidence from 
 
 ## Keep the contract stable across runtimes
 
-Java J8 establishes the scenario, expected result and relevant API observations. The C# port expresses the same guarantees in NUnit, TypeScript uses the Node runner and Python uses pytest. Each project keeps native execution and reporting for both browser engines. [Runner and reporting parity](j8-runner-parity.md#assessment)
+For each scenario, compare the preconditions, the independent expected result and the API observations that the scenario calls for. An engine or port can express the checks in its own idioms while preserving those observations.
 
 <a id="initial-review"></a>
 <a id="scores-by-axis"></a>
 <a id="architecture-and-governance"></a>
 <a id="retained-evidence-and-acceptance"></a>
 
-[Runner, reporting and governance scores](j8-runner-parity.md#assessment) · [Atlas testing strategy](README.md)
+[Runner, reporting and governance scores](j8-runner-parity.md#assessment) · [Shop in the project map](../../README.md#automatizare)

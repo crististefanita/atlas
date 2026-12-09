@@ -1,25 +1,22 @@
 # How ATF accepts Shop evidence
 
-Java J8 provides the functional reference. Each port uses its own test runner. [Shop results and original evidence](j8-parity.md#latest-qualification)
+Shop evidence qualifies when the native result belongs to the reviewed selection and the Extent report describes that same run.
 
 ```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: From test result to published evidence
-    accDescr: The runner gives each case a verdict. The project compares the verdict with the report and decides what it can publish. Optional LangGraph review helps locate missing evidence.
-    Runner["Test runner"] --> Verdict["Case results"]
-    Report["Extent report"] --> Review["Project verification"]
-    Verdict --> Review
-    Review --> Catalog["Published evidence"]
-    Graph["Optional LangGraph review"] -.->|raises questions| Review
+    accTitle: How Shop evidence is reconciled
+    accDescr: The project matches the selected native cases to the Extent report. Agreement on run, selection and outcomes supports publication.
+    Native["Native result"] -->|checked in| Match["Comparison"]
+    Extent["Extent"] -->|checked in| Match
+    Match -->|qualifies| Catalog["Catalog"]
 ```
 
 <details>
-<summary>Legend — who makes each decision</summary>
+<summary>Legend — what has to agree</summary>
 
-- **Runner** records what ran, how it ended and whether the browser closed.
-- **Extent** shows the comparisons and captures that explain the result.
-- **Project verification** checks that the original result and its report agree before accepting publication.
-- **LangGraph review** helps locate supporting evidence and flag gaps. The project decides what qualifies. [Atlas review model](README.md#rag-and-langgraph)
+- **Native result** establishes the run, executed case identities, outcomes and lifecycle status. Compare it with the requested selection and the source that produced it.
+- **Extent** adds the comparisons and captures. The project matches them to the native cases before admitting the report to the catalog.
 
 </details>
 
@@ -38,17 +35,17 @@ A score of 100 means the reviewed guarantee matches J8 for the stated scope. Arr
 
 <a id="changes-and-remaining-differences"></a>
 
-## What improved
+<a id="what-improved"></a>
 
-| Edition | What a new run retains | How it is checked |
+## Evidence by runtime
+
+| Edition | What the run retains | How it is checked |
 | --- | --- | --- |
 | C# | One Extent report and one lifecycle record across UI fixtures in a single NUnit selection for one engine. | Two fixtures with different native outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
 | TypeScript | Original Node TAP alongside the structured results and Extent. | Governance reconciles the test points, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
-| Python | Separate timings for WebDriver shutdown and Selenium profile cleanup, and for Playwright context, browser and runtime closure. | Component checks verify the order, duration and outcome of each phase, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| Python | Phase timings and release outcomes for both engines. The browser cases below explain how to interpret them. | Component checks verify the order, duration and outcome of each phase, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
 <a id="differences-still-worth-tracking"></a>
-
-Shop qualification on both engines checked the shared NUnit report, original Node output and pytest timings. The catalogs point to the evidence from each run.
 
 ## Browser shutdown and navigation
 
@@ -56,7 +53,7 @@ Shop qualification on both engines checked the shared NUnit report, original Nod
 | --- | --- |
 | Python · Playwright | Python and Java close the context, browser and runtime in that order. The browser trace identifies how much of the close waits for Chromium itself to exit. [Python measurements](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | Python · Selenium | W3C quit closes the session. The adapter stops the local driver directly and checks that it exited before cleaning the profile. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
-| C# · Selenium | ChromeDriver retains the configured navigation deadline. The separate transport deadline lets the native timeout reach NUnit when a local page stalls. [C# provider](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/README.md) |
+| C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [C# provider](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/README.md) |
 
 ## From idea to a verified ATF change
 
@@ -66,18 +63,15 @@ Shop qualification on both engines checked the shared NUnit report, original Nod
 | Review | What the check showed |
 | --- | --- |
 | Observation | In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. |
-| Criterion | When a local page stalls, NUnit should receive the navigation error from ChromeDriver. |
-| Check | A component check stalled a local page and confirmed that the native error reached NUnit once the deadlines were separated. |
-| Scope | The check established which error was returned. The cause of the original page delay remained unconfirmed. |
-
-ATF AI records the observation, the expected behavior and its owner in feedback. For shared controls, J0 retains the refusal and the result after the repair from the project runner. [ATF AI maintenance and feedback](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback) · [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
+| Check | A stalled local page let the component check confirm that NUnit received the native navigation error after the deadlines were separated. |
+| Scope | The cause of the delay on the original page remained unconfirmed. |
 
 </details>
 
-The engineering philosophy follows what survives a verified change and can inform the next one. [Engineering Philosophy](../../README.md#philosophy)
+[Keep the decision as context for the next review](../../README.md#learning-and-authority)
 
 <a id="evidence-of-the-producing-source"></a>
 
 ## Where to go deeper
 
-Use the project reports to examine the original comparison and its conditions. Use the runner and governance guides to see how each project accepts evidence. [Shop results](j8-parity.md#latest-qualification) · [Java reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) · [ATF-AI evidence guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Review_Evidence.md#read-native-test-results)
+[Shop scenarios and original results](j8-parity.md#latest-qualification) · [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) · [Reading native results in ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Review_Evidence.md#read-native-test-results)
