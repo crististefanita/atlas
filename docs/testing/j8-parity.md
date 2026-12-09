@@ -36,9 +36,11 @@ Each run used a fresh synthetic account. The purchase scenarios used two Pliers 
 | Edition | Playwright | Selenium | Evidence |
 | --- | ---: | ---: | --- |
 | Java J8 | 6/6 | 6/6 | [Reference results](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md#shop-pliers-20261209) |
-| C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
-| TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
-| Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
+| C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
+| TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
+| Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
+
+Source verification passed for each pair. The catalogs retain the evidence from each runtime, including the shared NUnit report, the original Node output and the pytest release timings.
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>

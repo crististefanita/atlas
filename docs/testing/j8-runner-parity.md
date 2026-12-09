@@ -48,7 +48,7 @@ A score of 100 means the reviewed guarantee matches J8 for the stated scope. Arr
 
 <a id="differences-still-worth-tracking"></a>
 
-The published E2E results retain the evidence from the original runs. The reporting changes apply to runs that use the updated adapters.
+Shop qualification on both engines checked the shared NUnit report, original Node output and pytest timings. The catalogs point to the evidence from each run.
 
 <a id="evidence-of-the-producing-source"></a>
 
