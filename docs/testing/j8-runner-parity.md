@@ -50,6 +50,14 @@ Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Săgețil
 
 Calificarea Shop pe ambele motoare a verificat raportul comun NUnit, ieșirea originală Node și timpii pytest. Cataloagele trimit la dovezile originale ale fiecărei rulări.
 
+## Închiderea browserului și navigarea
+
+| Mediu | Ce distinge verificarea |
+| --- | --- |
+| Python · Playwright | Python și Java închid contextul, browserul și runtime-ul în această ordine. Urma browserului arată cât din închidere se consumă până iese Chromium. [Măsurătorile Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| Python · Selenium | Comanda W3C închide sesiunea. Adaptorul oprește direct driverul local și verifică ieșirea lui înainte de a curăța profilul. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| C# · Selenium | ChromeDriver păstrează limita configurată pentru navigare. Cu transportul separat, NUnit primește timeout-ul nativ când o pagină rămâne blocată. [Adaptorul C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/README.md) |
+
 <a id="dovada-sursei-care-a-produs-rularea"></a>
 
 ## Unde găsești detaliile
