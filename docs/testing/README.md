@@ -23,16 +23,7 @@ Link to the owning project’s matrix for selection, its strategy for scope and 
 
 Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: Choosing a check from the behavior at risk
-    accDescr: A change selects a focused test or a platform probe. The runner records what each check proves.
-    Risk["Risk"] -->|selects| Focus["Focused test"]
-    Risk -->|may need| Platform["Platform probe"]
-    Focus -->|records| Evidence["Result"]
-    Platform -->|records| Evidence
-```
+![Choose a check for the behavior at risk](../diagrams/test-selection.svg)
 
 <details>
 <summary>Legend — what each route observes</summary>
@@ -73,21 +64,13 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 
 ## RAG and LangGraph
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: Advisory review and native qualification
-    accDescr: RAG finds the relevant guidance. The project uses the test results to decide whether the evidence qualifies.
-    Source["Guidance"] -->|feeds| Checkpoint["Checkpoint"]
-    Checkpoint -.->|informs| Decision["Project decision"]
-    Native["Native result"] -->|informs| Decision
-```
+![Advisory review and native qualification](../diagrams/langgraph-decision.svg)
 
 <details>
 <summary>Legend — who owns the decision</summary>
 
-- **Advisory path** keeps a record of what was reviewed.
-- **Native path** keeps the result used for the decision. For the shared controls that apply, see [Atlas governance](../../README.md#rag-langgraph).
+- **Dashed arrow** carries advisory input from the checkpoint. The checkpoint records the context reviewed.
+- **Solid arrow from the native result** carries the evidence used by the project to decide. [Atlas governance](../../README.md#rag-langgraph)
 
 </details>
 
@@ -99,15 +82,7 @@ flowchart LR
 
 ### Resume a qualification run
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: Checkpoint recovery
-    accDescr: Recovery checks the inputs and prior receipts. Matching evidence leaves only missing work. A discrepancy goes back to the project policy.
-    Checkpoint["Checkpoint"] -->|revalidates| Review["Inputs and proof"]
-    Review -->|match| Resume["Resume work"]
-    Review -->|differ| Policy["Project policy"]
-```
+![Resume a qualification from a checkpoint](../diagrams/checkpoint-recovery.svg)
 
 <details>
 <summary>Legend — when evidence can be reused</summary>
@@ -119,6 +94,17 @@ flowchart LR
 </details>
 
 ## Evidence and owners
+
+![Trace a published release to its native result](../diagrams/release-evidence-chain.svg)
+
+<details>
+<summary>Legend — from the released edition to the observed result</summary>
+
+- **Release index** identifies the qualified artifact and links to the run receipt.
+- **Native result** records the cases that ran and their verdicts.
+- **Extent** explains the observed comparisons and captures from that same run.
+
+</details>
 
 ### Close the audit
 

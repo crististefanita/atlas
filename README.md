@@ -16,14 +16,17 @@ Atlas maps the ATF projects, the checks they run and the evidence they publish.
 
 <a id="module-map"></a>
 
-Solid arrows show dependencies on [atf_j0](#platforma-atf). The dashed arrow points to the [Shop reference](#automatizare).
-
-![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
+The map connects the Shop ports and Java frameworks to the libraries they use.
 
 <a id="java-examples"></a>
 
+![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
+
 <details>
-<summary>Java frameworks</summary>
+<summary>Legend — dependencies and the Shop reference</summary>
+
+- **Solid arrows** show use of [atf_j0](#platforma-atf). Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
+- **Dashed arrow** links the ports to the [Shop scenario reference](#automatizare).
 
 | Project | Role in the ecosystem |
 | --- | --- |

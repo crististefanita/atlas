@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="130" viewBox="0 0 440 130" role="img" aria-labelledby="title description">
+  <title id="title">Trace a published release to its native result</title>
+  <desc id="description">The release index identifies the artifact and points to the run receipt. The receipt links the native result. Extent explains the comparisons from that run.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="arrow" d="M0 0L7 3.5L0 7Z"/>
+    </marker>
+  </defs>
+  <style>
+    .background { fill: #fafafa; }
+    .box { fill: #eeeeee; stroke: #858585; }
+    .arrow { fill: #555555; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
+    .advisory { stroke-dasharray: 4 3; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
+    .node { font-size: 13px; font-weight: 650; }
+    .edge { font-size: 11px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      .box { fill: #303030; stroke: #929292; }
+      .arrow { fill: #b6b6b6; }
+      .route { stroke: #b6b6b6; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
+  </style>
+  <rect class="background" width="440" height="130" rx="8"/>
+  <path class="route" d="M110 41 H152"/>
+  <text class="edge" x="131" y="34">points to</text>
+  <path class="route" d="M255 41 H323"/>
+  <text class="edge" x="289" y="34">links</text>
+  <path class="route" d="M255 99 C285 99 289 53 323 53"/>
+  <text class="edge" x="287" y="92">explains</text>
+  <rect class="box" x="8" y="24" width="102" height="34" rx="6"/>
+  <text class="node" x="59" y="46">Release index</text>
+  <rect class="box" x="153" y="24" width="102" height="34" rx="6"/>
+  <text class="node" x="204" y="46">Run receipt</text>
+  <rect class="box" x="324" y="24" width="108" height="34" rx="6"/>
+  <text class="node" x="378" y="46">Native result</text>
+  <rect class="box" x="153" y="82" width="102" height="34" rx="6"/>
+  <text class="node" x="204" y="104">Extent report</text>
+</svg>
