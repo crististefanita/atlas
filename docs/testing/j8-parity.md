@@ -48,6 +48,23 @@ Catalog and the two UI-only purchases use UI evidence. The other three checks re
 - **Quantity.** Java requires an integral JSON node for both the cart request and returned line. TypeScript distinguishes the string `"1"` from the number `1`. After `JSON.parse`, `1.0` and `1e0` have the same `number` value as `1`. Python also accepts `true` for expected quantity `1` through native equality. C# requires a JSON number that can be read as an `int`. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 - **Order ID.** Java rejects an ID consisting of spaces, which Python admits through `bool(order_id)`. Test this with an otherwise valid order using the same cart, invoice and total. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 
+## Architecture and governance
+
+| Edition and runner | Architecture | Governance | Verification |
+| --- | ---: | ---: | --- |
+| Java J8 · Maven + JUnit | 100 | 80 | [Guide](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/docs/testing/ATF_TestingGuide.md) · [Governance](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/docs/governance/ATF_Test_Changes_Baseline.md) |
+| C# · .NET + NUnit | 100 | 80 | [Guide](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/testing/ATF_TestingGuide.md) · [Governance](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/governance/ATF_Test_Changes_Baseline.md) |
+| TypeScript · Node.js + node:test | 100 | 80 | [Guide](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/docs/testing/ATF_TestingGuide.md) · [Governance](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Python · uv + pytest | 100 | 100 | [Guide](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/docs/testing/ATF_TestingGuide.md) · [Governance](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/.github/workflows/verify.yml) |
+
+**Architecture.** Twenty points each for a provider-neutral UI contract, Playwright and Selenium adapters, a native runner, component checks for both providers and Extent publication.
+
+Java declares Maven modules and publishes directly on the JVM. C# mirrors the boundaries in .NET projects. TypeScript uses workspaces, and Python uses packages and pytest selections. All three ports publish through a JVM bridge.
+
+**Governance.** Twenty points each for pinned library provenance, a dedicated strategy and guide, executable documentation checks, a protected test-change register and a Windows/Linux GitHub workflow for both editions.
+
+At the reviewed revisions, Python includes that workflow for main and main_RO. The other three document local selections. This axis measures the published controls, including whether the workflow is declared in Git.
+
 ## Retained evidence and acceptance
 
 | Edition | Reviewed source | Archived run source | Reports |
