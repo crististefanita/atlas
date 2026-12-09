@@ -4,7 +4,7 @@
 
 Atlas leagă regulile de domeniu de verificări reutilizabile și de dovezi auditabile.
 
-[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
+[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Paritate ATF-J8](docs/testing/j8-parity.md) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -69,7 +69,7 @@ Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă
 | [atf_j8](#automatizare) | Referința de scenarii pentru cele patru ediții Shop. |
 | [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
 | [atf_j1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
-| [atf_j2](https://github.com/crististefanita/atf_j2/blob/master/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
+| [atf_j2](https://github.com/crististefanita/atf_j2/blob/main_RO/README.md) | Eventuate pe transport simulat, cu observator separat pentru Kafka real. |
 
 </details>
 
@@ -77,19 +77,16 @@ Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă
 <a id="automatizare"></a>
 <a id="același-contract-shop-patru-limbaje"></a>
 
-<details>
-<summary>Același contract Shop, patru limbaje</summary>
+### Practice Shop în patru limbaje
 
-J8 definește scenariile Practice Shop. Fiecare ediție verifică același contract UI cu Playwright și Selenium și înregistrează verdictul runnerului. [Contractul scenariilor](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/README.md).
+Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le rulează cu runnerul nativ pe Playwright și Selenium. [Auditul de paritate](docs/testing/j8-parity.md) compară identitățile, regulile de acceptare și dovezile publicate.
 
 | Ediție | Tehnologii | Teste și raportare |
 | --- | --- | --- |
 | [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | JUnit · [Maven](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md)<br>ATF Reporting direct |
-| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit · [.NET](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#rulare-și-înțelegere) · [Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
+| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit · [.NET](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md) · [Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
 | [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | `node:test` · [Node.js](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
 | [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest · [uv](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#tehnologii) | [Strategie](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
-
-</details>
 
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
@@ -175,10 +172,10 @@ Strategia stabilește ce demonstrăm. Ghidul leagă nivelurile de testare de sel
 | ATF J0 | [Deschide](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingGuide.md) | [Teste de rulat](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
 | ATF AI | [Deschide](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
 | ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
-| ATF J2 | [Deschide](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j2/blob/master/docs/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_j2/tree/master/docs/testing/reports) |
-| Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/whist/tree/main_RO/release/0.26.0/reports) |
-| Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingGuide.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/tree/main_RO/release/0.34.0/reports) |
-| Chess | [Deschide](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/chess/tree/main_RO/release/0.18.1/reports) |
+| ATF J2 | [Deschide](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md) | [Rapoarte](https://github.com/crististefanita/atf_j2/tree/main_RO/docs/testing/reports) |
+| Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
+| Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingGuide.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) |
+| Chess | [Deschide](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#ediția-publicată) |
 
 </details>
 
@@ -188,13 +185,11 @@ Strategia stabilește ce demonstrăm. Ghidul leagă nivelurile de testare de sel
 <details>
 <summary>Dovezile de release</summary>
 
-Indexul public Rentz descrie recepțiile și rapoartele Extent originale păstrate în arhiva locală.
-
-| Laborator | Recepții | Extent | Manifest |
-| --- | --- | --- | --- |
-| Whist | [Verdicte Android](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/e2e/README.md#fluxuri) | [Rapoarte de componentă](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/README.md#rapoarte-de-componentă) | [Identitatea ediției](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
-| Rentz | [Index probe native](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) | [Index arhivă Extent](https://github.com/crististefanita/rentz/blob/main_RO/release/0.34.0/reports/README.md#dovezi-de-calificare-pentru-rentz-lab-0340) | [Sursă și APK semnat](https://github.com/crististefanita/rentz/blob/main_RO/release/0.34.0/README.md#rentz-lab-0340) |
-| Chess | [Identități de execuție](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#identitățile-execuțiilor-și-probele-înlocuitoare) | [Pași și capturi](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#acceptare) | [Calificare și build](https://github.com/crististefanita/chess/blob/main_RO/release/0.18.1/reports/README.md#proveniență-și-audit-offline) |
+| Laborator | Dovezi disponibile |
+| --- | --- |
+| [Whist](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) | APK Android, manifest, probe de componentă și fluxuri native. |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) | APK semnat, manifest și indexul dovezilor păstrate. |
+| [Chess](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#ediția-publicată) | Versiunea publicată, APK, Extent și recepțiile originale. |
 
 </details>
 
@@ -206,9 +201,9 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 | Laborator | Graniță | Joacă | Teste | RAG | Dovezi |
 | --- | --- | --- | --- | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract masă comună | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) | [Audit](https://github.com/crististefanita/whist/blob/main_RO/release/0.26.0/reports/README.md) |
+| [Whist](https://github.com/crististefanita/whist/blob/main_RO/README.md) | Contract masă comună | [Web](https://github.com/crististefanita/whist/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/whist/blob/main_RO/release-tools/scripts/README.md#ordinea-calificării) | [Audit](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
 | [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/README.md) | [Masă comună](https://github.com/crististefanita/rentz/blob/main_RO/rentz-lab-app/ui-library/README.md#responsabilități), punctaj separat | [Web](https://github.com/crististefanita/rentz/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/README.md#ghiduri) | [Ghid](https://github.com/crististefanita/rentz/blob/main_RO/README.md#verificare-și-livrare) | [Audit](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md) |
-| [Chess](https://github.com/crististefanita/chess/blob/main_RO/README.md) | Paritate JVM, Android și Web | [Web](https://github.com/crististefanita/chess/blob/main_RO/README.md#play) | [Strategie](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#context-consultativ) | [Audit](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#dovezi-și-arhivare) |
+| [Chess](https://github.com/crististefanita/chess/blob/main_RO/README.md) | Paritate JVM, Android și Web | [Web](https://github.com/crististefanita/chess/blob/main_RO/README.md#jocul) | [Strategie](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md) | [Ghid](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#context-consultativ) | [Audit](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#dovezi-și-arhivare) |
 
 <a id="status"></a>
 <a id="indicators"></a>
@@ -309,6 +304,6 @@ Consemnează motivul deciziei. Transformă defectele confirmate în regresii, ca
 
 ### Ce susțin dovezile
 
-Repetabilitatea ajută la reproducerea erorilor. Validitatea depinde de criteriul independent și de traseul observat. J2 consemnează separat transportul simulat și probele pe Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/master/README.md#model-de-evoluție-și-verificare)
+Repetabilitatea ajută la reproducerea erorilor. Validitatea depinde de criteriul independent și de traseul observat. J2 consemnează separat transportul simulat și probele pe Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/main_RO/README.md#fluxul-dovezilor)
 
 </details>

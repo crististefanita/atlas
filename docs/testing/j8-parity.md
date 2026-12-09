@@ -1,0 +1,65 @@
+# Paritatea clusterului ATF-J8
+
+Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fiecare rulat nativ pe Playwright și Selenium. Comparația urmărește aceleași decizii observabile în C#, TypeScript și Python. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
+
+## Note pe axe
+
+| Ediție | Identități | Semantică | Selecții publicate | Dovezi verificabile | Cazuri pe fiecare motor |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Java J8](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/artifacts/reports/README.md) | 100 | 100 | 100 | 50 | 6/6 × 2 |
+| [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/artifacts/reports/README.md) | 100 | 100 | 17 | 75 | 1/6 × 2 |
+| [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/artifacts/reports/README.md) | 100 | 70 | 83 | 100 | 5/6 × 2 |
+| [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/artifacts/reports/README.md) | 100 | 60 | 100 | 100 | 6/6 × 2 |
+
+- **Identități.** Procentul celor șase perechi scenariu–politică identificate în sursă. C# folosește un fixture NUnit comun și nume PascalCase. TypeScript și Python păstrează aliasurile Java în identitățile de raport.
+- **Semantică.** Zece puncte pentru fiecare regulă verificată în cod față de Java, conform matricei de mai jos. Nota măsoară acordul în acest eșantion. Diferențele rămân vizibile chiar dacă toate testele dintr-un raport au trecut.
+- **Selecții publicate.** Procentul celor 12 perechi scenariu–motor reprezentate în cohorta publică, rotunjit la întreg. Pentru Java am verificat numele și verdictele din ambele rapoarte Extent și lista metodelor din catalog.
+- **Dovezi verificabile.** Câte 25 de puncte pentru fiecare element accesibil pe ambele motoare, raport Extent public, revizie producătoare identificabilă, verdict nativ public și audit al comparațiilor cu hash care îl leagă de rulare.
+
+## Identitățile scenariilor
+
+Cazul de catalog și cele două achiziții exclusiv UI au politică UI. Celelalte trei probe reconciliază UI cu traficul API observat în browser. Varianta cu un singur flux grupează separat dovezile UI ale achiziției.
+
+| Scenariu | Metodă de referință | Dovezi |
+| --- | --- | --- |
+| Catalog | `CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage` | UI |
+| Cumpărător fără cont | `ShopPurchaseUiIT#configuredGuestCanCompletePurchase` | UI + API |
+| Cumpărător fără cont, cu dovezi UI | `ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly` | UI |
+| Cumpărător fără cont, într-un singur flux de audit | `ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow` | UI |
+| Cont nou | `ShopNewAccountUiIT#newAccountCanCompletePurchase` | UI + API |
+| Cont existent | `ShopAuthenticatedUiIT#existingAccountCanCompletePurchase` | UI + API |
+
+## Reguli observabile
+
+| Familie verificată în cod | Java J8 | C# | TypeScript | Python |
+| --- | :---: | :---: | :---: | :---: |
+| Nume și acțiune de cumpărare în catalog | ✓ | ✓ | — | — |
+| Produsul selectat în căutarea și detaliul API | ✓ | ✓ | ✓ | ✓ |
+| Produs și cantitate întreagă JSON în cererea de coș | ✓ | ✓ | — | — |
+| Produs și cantitate întreagă JSON în coșul salvat | ✓ | ✓ | — | — |
+| Dovezi de înregistrare și autentificare după scenariu | ✓ | ✓ | ✓ | ✓ |
+| Plata configurată și răspunsul de succes | ✓ | ✓ | ✓ | ✓ |
+| O singură mutație de comandă în scenariile API | ✓ | ✓ | ✓ | ✓ |
+| Total numeric verificat din prețul și cantitatea configurate | ✓ | ✓ | ✓ | ✓ |
+| Coșul activ și identificator de comandă cu conținut | ✓ | ✓ | ✓ | — |
+| O singură factură completă, corelată UI/API | ✓ | ✓ | ✓ | ✓ |
+
+- **Catalog.** Java și C# verifică numele, ruta de produs și textul `Add to cart`. TypeScript și Python adaugă egalitatea rutei cu linkul cardului. Un produs cu nume și rută corecte, dar fără acțiunea de cumpărare, poate trece aceste două implementări. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop/src/main/Pages/ProductPage.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop/src/catalog.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop.py)
+- **Cantitate.** Java cere un nod JSON întreg în cererea de coș și în linia returnată. TypeScript distinge șirul `"1"` de numărul `1`. După `JSON.parse`, `1.0` și `1e0` devin același `number` ca `1`. Python acceptă și `true` pentru cantitatea așteptată `1`, prin egalitatea nativă. C# cere valoare numerică citibilă ca `int`. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
+- **Identificator de comandă.** Java eșuează pentru un ID alcătuit din spații, în timp ce condiția Python `bool(order_id)` îl admite. Criteriul de acceptare poate fi verificat cu o comandă altfel validă, păstrând același coș, aceeași factură și același total. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
+
+## Dovezi păstrate și acceptare
+
+| Ediție | Sursă auditată | Sursa rulării arhivate | Rapoarte |
+| --- | --- | --- | --- |
+| Java J8 | [`21ad72a`](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) | `2395ba2` | [Catalog](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/artifacts/reports/README.md) |
+| C# | [`d78d951`](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) | `2c17624` | [Catalog](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/artifacts/reports/README.md) |
+| TypeScript | [`b73fd48`](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) | `f639c42` | [Catalog](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/artifacts/reports/README.md) |
+| Python | [`9ab10ad`](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py) | `f40447e` | [Catalog](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/artifacts/reports/README.md) |
+
+Datele de execuție provin din cohortele arhivate la reviziile de mai sus. Pentru C#, TypeScript și Python, verificarea a comparat verdictul nativ și hashurile artefactelor publice. Probele Java la nivel nativ sunt păstrate extern. Calificarea unei revizii noi cere propriile rulări.
+
+- **J8.** Publică un manifest pe cohortă cu sursa, configurația anonimă și maparea cazurilor, plus verdicte native și audituri redactate sau o rută de acces verificabilă. Catalogul indică dosarul extern pentru XML, audit și capturi. [Catalogul Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/artifacts/reports/README.md)
+- **C#.** Închide F-034 cu toate cele șase cazuri în aceeași selecție NUnit pe fiecare motor. Păstrează TRX, auditul comparațiilor și Extent, cu probe de respingere pentru o selecție parțială și un TRX străin. [Manifestul acceptat](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/artifacts/reports/accepted/manifest.json) · [F-034](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/feedback/README.md)
+- **TypeScript.** Păstrează cohorta istorică de achiziții și califică separat selecția completă, incluzând catalogul. Verifică mai întâi catalogul și cantitatea în teste fără browser. [Selectorul publicatorului](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/scripts/qualify-shop.mjs) · [Indexul acceptat](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/artifacts/reports/shop-qualification-20261205.json)
+- **Python.** Adaugă cazuri negative pentru cantitate și ID în pytest și o probă de componentă pentru acțiunea de cumpărare. Recapturează toate cele șase cazuri după corectare și compară aceleași identități și aceleași așteptări pe ambele motoare. [Probe pytest](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/tests/test_contracts.py) · [Reconcilierea rapoartelor](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/tests/governance/test_shop_report_parity.py)
