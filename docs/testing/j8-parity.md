@@ -6,7 +6,27 @@ Java J8 defines the six Practice Shop scenarios for Playwright and Selenium. C#,
 
 <a id="latest-qualification"></a>
 
-## Current qualification
+## Current-source qualification
+
+The 36 verified outcomes cover the existing Shop selection in C#, TypeScript and Python. Each run used two units of the in-stock Pliers and a fresh synthetic account.
+
+| Port | Playwright | Selenium | Producing commit | Manifest |
+|---|---:|---:|---|---|
+| C# · NUnit | 6/6 | 6/6 | [`733c343`](https://github.com/crististefanita/atf_CS/commit/733c3435a10de8b4a28f1587165e646134a7a53d) | [SHA-256](https://github.com/crististefanita/atf_CS/blob/b9b291d360dd2f3086e964f45ddeb5c4f1f3157a/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+| TypeScript · Node | 6/6 | 6/6 | [`f9c2524`](https://github.com/crististefanita/atf_ts/commit/f9c2524f1a787c0295369b8913061c47abdf37d4) | [SHA-256](https://github.com/crististefanita/atf_ts/blob/eea5a0ba1975e41c0b3921899746521f9e394367/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+| Python · pytest | 6/6 | 6/6 | [`2f2af3d`](https://github.com/crististefanita/atf_py/commit/2f2af3d951991489155f1ea99dd9fc6710f9de57) | [SHA-256](https://github.com/crististefanita/atf_py/blob/902ad42f33fc6397aa58cf3486b79dadb49b0993/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+
+The J8 comparison confirmed all six case identities, the ordered HTTP methods, routes and statuses, the unit price, quantity and Cash on Delivery payment. The catalog case keeps its original first-product check. [Java reference evidence](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209)
+
+Each pair passed `--current-source`. Verification reconciled native outcomes, rendered evidence and browser release. The manifests bind the original files to the source, selection and SHA-256 digests.
+
+The manifests record bcrypt cost 6 for the isolated Toolshop instance. The qualification covers functional login and purchase behavior.
+
+The ATF-AI evidence contract defines how to retain original bytes and document the scope of each verdict. Operational logs and earlier attempts stay in the local run directory. [ATF-AI evidence contract](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Review_Evidence.md#native-test-evidence)
+
+<a id="current-qualification"></a>
+
+## Pliers reference cohort
 
 All four editions passed the six existing Java scenarios on each engine. Runs used the same isolated Toolshop Sprint 5 deployment with MariaDB 10.6.11, Chrome for Testing 159.0.8154.59 and a 1440 × 900 viewport. Purchases used two units of the in-stock **Pliers** at 12.01 each. Each run started with a fresh synthetic account. The catalog scenario kept its first-listed product check. [Toolshop Sprint 5](https://github.com/testsmith-io/practice-software-testing/tree/d397d9c627691b186497e218436934c196288059/sprint5)
 
