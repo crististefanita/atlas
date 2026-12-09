@@ -15,11 +15,11 @@ Link the matrix to the owning project's table of current checks, preferably at i
 | A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected destinations without signing in. | The link lands on the named matrix, policy, evidence catalog or historical run. Use the owning branch for current guidance and the producer revision for historical evidence. |
 | A dependency or verification claim changes | Check the owning project's current guides, build configuration, and relevant tests. | The wording names the owner, the actual scope, and any prerequisite that affects the result. |
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
-| The Shop contract or a report scope changes | Compare identities and observable rules with the Java manifest, then verify the native selection for each engine. | Update source revisions, scores and evidence in the [J8 review](j8-parity.md#latest-qualification). |
+| The Shop scenarios or evidence change | Compare what each runner checks with the Java reference. | Update the results and links in the [J8 review](j8-parity.md#latest-qualification). |
 
-Keep the guidance reusable across runs. Cite evidence by its producing revision and selection. Preserve run times and identities in the qualification evidence.
+Keep the guidance reusable across runs. Describe what was checked and link to the original evidence in the owning project.
 
-Start by running `git diff --check` in each checkout. Apply the J0 documentation rules for structure, prose, diagrams, and links, then verify the affected facts against the owning projects. Atlas has an editorial verification scope, with application runs performed in the linked projects. [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
+Check that readers can follow the text, diagrams and links. Confirm each claim with the project that owns the evidence. [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
 ## Shared test model
 
@@ -87,8 +87,8 @@ RAG retrieves cited project context. LangGraph can record the review state and c
 %%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
 flowchart LR
     accTitle: Advisory review and native qualification
-    accDescr: The advisory route links Git to a checkpoint. Native results reach the acceptance owner directly.
-    Source["Pinned Git source"] -->|via RAG| Checkpoint["LangGraph checkpoint"]
+    accDescr: RAG finds the relevant guidance. The project uses the test results to decide whether the evidence qualifies.
+    Source["Project guidance"] -->|via RAG| Checkpoint["LangGraph review"]
     Checkpoint -.->|informs| Decision["Project decision"]
     Native["Native verification"] -->|supplies| Decision
 ```
@@ -104,7 +104,7 @@ flowchart LR
 
 | Project | Workflow output | Acceptance authority |
 | --- | --- | --- |
-| ATF TypeScript | The review checkpoint binds Git citations and evidence. Resume revalidates the inputs and returns the native verifier's result. | The native verifier supplies `PASS` or `BLOCKED`. [RAG and review contract](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
+| ATF TypeScript | The review remembers the sources and evidence it used. It checks them again when it resumes. | The project verifier determines whether the evidence qualifies. [RAG and review guide](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
 | Whist Lab | The optional shadow compares routes. Opt-in verdict recovery dispatches existing admission and evaluation stages after validating the run and its receipts. | The native runner owns execution and the existing evaluator owns the release verdict. [Whist orchestration](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
 | Chess Lab | The pilot reconciles the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. | `ReleaseGate` owns qualification and publication. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
@@ -136,7 +136,7 @@ flowchart LR
 
 ## Evidence and owners
 
-Read the native result before the visualization. Match the Git commit, selected cases, environment, and run identity. For a release, also match the tested artifact and its digest.
+Start with what the runner reported. Open the project report to see which cases ran, under what conditions and with what result. For a release, follow the evidence for the published edition.
 
 | Evidence | What it establishes |
 | --- | --- |
@@ -149,12 +149,12 @@ Read the native result before the visualization. Match the Git commit, selected 
 | Question | Check |
 | --- | --- |
 | Did the requested checks run? | Reconcile the requested and executed case IDs. Record blocked and omitted checks with the reason. |
-| Does the report represent that run? | Match the receipt, report hash, and case outcomes. Open the published HTML to check the comparisons, expandable details, and original captures it promises. [J8 audit of one engine](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
-| Does the published artifact match the qualified artifact? | Follow the release index to the exact artifact and receipt. Confirm its digest and match the platform and variant that supplied the result. |
+| Does the report explain that run? | Compare its case outcomes with the runner's results. Look at the comparisons, expandable details and original captures. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
+| What does the release evidence cover? | Follow the release index to the result for the edition, platform and variant you are reviewing. |
 
 A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
 
-Use the [project test index](../../README.md#test-levels) to reach the matrix, strategy and evidence for the same project. For a cross-language Shop comparison, use the [runner and source provenance review](j8-runner-parity.md).
+Use the [project test index](../../README.md#test-levels) to reach the matrix, strategy and evidence for the same project. [Shop runner and reporting comparison](j8-runner-parity.md)
 
 ## ATF documentation feedback
 
