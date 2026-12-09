@@ -2,6 +2,8 @@
 
 Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fiecare rulat nativ pe Playwright și Selenium. Comparația urmărește aceleași decizii observabile în C#, TypeScript și Python. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
 
+[Auditul runnerului, raportării și guvernanței](j8-runner-parity.md)
+
 <a id="latest-qualification"></a>
 
 ## Calificarea curentă
