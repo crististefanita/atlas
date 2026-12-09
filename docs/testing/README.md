@@ -4,15 +4,15 @@
 
 Atlas is the public map of the projects, their verification contracts, and their evidence. Atlas checks its own documentation and navigation. Each project runs its tests and owns its acceptance decision.
 
-[Atlas](../../README.md) · [ATF-J8 parity](j8-parity.md#latest-qualification) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners)
+[Project test index](../../README.md#test-levels) · [ATF-J8 parity](j8-parity.md#latest-qualification) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners) · [ATF documentation feedback](#atf-documentation-feedback)
 
 ## Atlas checks
 
-Atlas links to the owning project’s README sections for implementation and evidence. In the testing index, link directly to `ATF_TestingStrategy.md` for scope and acceptance and `ATF_TestingGuide.md` for the matrix, commands and evidence reading. Keep Artifacts last and link to a public report folder, evidence index or runnable suite index. Verify destinations and anchors in both editions.
+Link the matrix to the owning project's table of current checks, preferably at its exact heading. Link the strategy to the document that owns proof scope and acceptance. Keep evidence last and prefer the catalog that explains the native result, report and source revision. When a project publishes a suite inventory or an execution guide instead of a dedicated matrix page, name that destination and record any missing traceability in the [documentation feedback](#atf-documentation-feedback).
 
 | When Atlas changes | Minimum verification | Acceptance |
 | --- | --- | --- |
-| A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected public destinations. | The link reaches the intended guide, artifact, or run. A login page or repository landing page is insufficient when the link promises a specific file. |
+| A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected destinations without signing in. | The link lands on the named matrix, policy, evidence catalog or historical run. Use the owning branch for current guidance and the producer revision for historical evidence. |
 | A dependency or verification claim changes | Check the owning project's current guides, build configuration, and relevant tests. | The wording names the owner, the actual scope, and any prerequisite that affects the result. |
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
 | The Shop contract or a report scope changes | Compare identities and observable rules with the Java manifest, then verify the native selection for each engine. | Update source revisions, scores and evidence in the [J8 review](j8-parity.md#latest-qualification). |
@@ -152,10 +152,10 @@ Read the native result before the visualization. Match the Git commit, selected 
 
 A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
 
-| Project | Decide what to run | Audit a result |
+Use the [project test index](../../README.md#test-levels) to reach the matrix, strategy and evidence for the same project. For a cross-language Shop comparison, use the [runner and source provenance review](j8-runner-parity.md).
+
+## ATF documentation feedback
+
+| Owner | Finding | Acceptance for the documentation change |
 | --- | --- | --- |
-| Whist | [Strategy and selection map](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Release evidence](https://github.com/crististefanita/whist/blob/main/release/README.md) |
-| Rentz | [Strategy and verification levels](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) | [Release catalog](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| Chess | [Strategy by player journey](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [Release catalog](https://github.com/crististefanita/chess/blob/main/release/README.md) |
-| ATF Shop | [J8](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [C#](https://github.com/crististefanita/atf_CS/blob/main/README.md#run-and-understand) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) | [J8 report index](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) · [C# reporting contract](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/README.md) |
-| ATF-PY | [Testing strategy](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md) | [Extent reports and provenance](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
+| ATF J2 · Eventuate | The [level table](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#at-a-glance) distinguishes MOCK, embedded SQL and live execution. Its unit row names behavior, while exact unit selectors are listed under commands. The [Eventuate selections](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Eventuate_Testing.md) and [evidence catalog](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Evidence_Catalog.md) cover adjacent steps. | Give the existing level table a stable matrix heading and link its unit row to the existing unit selectors. Each row for MOCK, embedded SQL, governance and live execution should lead to its native selection and identify the applicable evidence and admission conditions. |

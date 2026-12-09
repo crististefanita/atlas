@@ -4,7 +4,7 @@
 
 Atlas connects business rules to reusable checks and auditable evidence.
 
-[Model](#model-executabil) · [ATF project map](#architecture) · [ATF-J8 parity](docs/testing/j8-parity.md#latest-qualification) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
+[Model](#model-executabil) · [ATF project map](#architecture) · [Test matrices and strategies](#test-levels) · [ATF-J8 parity](docs/testing/j8-parity.md#latest-qualification) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -81,12 +81,36 @@ Follow the dependency arrows to atf_j0 and the dashed line to the Shop reference
 
 Java J8 defines six Practice Shop scenarios. C#, TypeScript and Python run them with their native runner on Playwright and Selenium. The [parity review](docs/testing/j8-parity.md#latest-qualification) compares scenario identities, acceptance rules and published evidence.
 
-| Edition | Technologies | Tests and reporting |
+| Edition | Native runner | Reporting |
 | --- | --- | --- |
-| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit · [Maven](https://github.com/crististefanita/atf_j8/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md)<br>Direct ATF Reporting |
-| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit · [.NET](https://github.com/crististefanita/atf_CS/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingStrategy.md) · [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
-| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` · [Node.js](https://github.com/crististefanita/atf_ts/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
-| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest · [uv](https://github.com/crististefanita/atf_py/blob/main/README.md#technology-stack) | [Strategy](https://github.com/crististefanita/atf_py/blob/main/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md)<br>JVM reporting bridge |
+| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit · Maven | Direct ATF Reporting |
+| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit · .NET | JVM reporting bridge |
+| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main/README.md) | `node:test` · Node.js | JVM reporting bridge |
+| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest · uv | JVM reporting bridge |
+
+<a id="test-levels"></a>
+<a id="nivelurile-de-testare"></a>
+
+## Test matrices, strategies and evidence
+
+The matrix shows which checks exist and how to select them. The strategy explains which checks can establish the behavior at risk. Evidence links lead to the owning project's catalog or explain how to trace a result to its run.
+
+| Project | Test matrix | Testing strategy | Evidence |
+| --- | --- | --- | --- |
+| ATF J8 · Java Shop | [Module and level matrix](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) | [Proof levels and outcomes](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingStrategy.md) | [Extent report catalog](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md) |
+| ATF C# | [Module and level matrix](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) | [NUnit proof and evidence](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingStrategy.md) | [Extent report catalog](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) |
+| ATF TypeScript | [Boundary and opt-in matrix](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingGuide.md#pick-the-proof) | [Node proof and evidence](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingStrategy.md) | [Extent report catalog](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md) |
+| ATF Python | [Boundary and opt-in matrix](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingGuide.md#pick-the-proof) | [pytest proof and evidence](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingStrategy.md) | [Extent report catalog](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) |
+| ATF J0 · Shared libraries | [Levels and runnable suites](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingGuide.md#test-matrix) | [Library verification policy](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) | [Runnable evidence recipes](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/runnable-tests/README.md) |
+| ATF AI | [Modules and native selections](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingGuide.md#test-matrix) | [Proof boundaries and receipts](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingStrategy.md) | [Native receipts and reports](https://github.com/crististefanita/ATF_AI/blob/main/artifacts/reports/README.md) |
+| ATF J1 · Shop and AutoEx | [Module and level matrix](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) | [Consumer test policy](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md) | [Published reports and receipts](https://github.com/crististefanita/atf_j1/blob/main/release/test-evidence/README.md) |
+| ATF J2 · Eventuate | [Levels and native selections](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#at-a-glance) | [MOCK, embedded and live proof](https://github.com/crististefanita/atf_j2/blob/main/docs/ATF_TestingStrategy.md) | [Eventuate evidence catalog](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Evidence_Catalog.md) |
+| ATF J3 · Speech | [Module and level matrix](https://github.com/crististefanita/atf_j3/blob/main/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) | [Audio, inference and device proof](https://github.com/crististefanita/atf_j3/blob/main/docs/execution/ATF_Speech_Testing_Strategy.md) | [Native verdict and Extent](https://github.com/crististefanita/atf_j3/blob/main/docs/handbook/Testing.md#evidence) |
+| ATF J4 · Whist | [Maven, Gradle and browser matrix](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) | [Shared checks and platform proof](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingStrategy.md) | [Android release audit](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
+| ATF J5 · Rentz | [Executable Rentz matrix](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestMatrix.md) | [Game rules and Android proof](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) | [Qualified release and evidence](https://github.com/crististefanita/rentz/blob/main/release/README.md#latest-qualified-edition) |
+| ATF J7 · Chess | [Executable Chess matrix](https://github.com/crististefanita/chess/blob/main/atf-tests/test-matrix.md) | [Player journeys and test levels](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md) | [Published release and receipts](https://github.com/crististefanita/chess/blob/main/release/README.md#published-release) |
+
+[Atlas testing strategy](docs/testing/README.md) · [ATF documentation feedback](docs/testing/README.md#atf-documentation-feedback)
 
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
@@ -155,30 +179,6 @@ Tie each finding to a source revision, an expected outcome and the evidence avai
 | [Replay · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Pinned source and evidence inventory, revalidated around the native check. A LangGraph checkpoint retains the review context. |
 | Game releases | The candidate artifact and the original receipts admitted for it. [Lab release evidence](#release-evidence) · [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication). |
 
-<a id="test-levels"></a>
-<a id="nivelurile-de-testare"></a>
-
-<details>
-<summary>Project testing strategies</summary>
-
-The strategy defines what to prove. The guide maps test levels to runnable selections. Artifacts link to reports, evidence indexes or runnable suites.
-
-| Project | Strategy | Guide | Artifacts |
-| --- | --- | --- | --- |
-| ATF J8 | [Open](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingGuide.md) | [Reports](https://github.com/crististefanita/atf_j8/tree/main/artifacts/reports) |
-| ATF C# | [Open](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingGuide.md) | [Reports](https://github.com/crististefanita/atf_CS/tree/main/artifacts/reports) |
-| ATF TypeScript | [Open](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingGuide.md) | [Reports](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports) |
-| ATF Python | [Open](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingGuide.md) | [Reports](https://github.com/crististefanita/atf_py/tree/main/artifacts/reports) |
-| ATF J0 | [Open](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingGuide.md) | [Runnable tests](https://github.com/crististefanita/atf_j0/tree/main/docs/execution/runnable-tests) |
-| ATF AI | [Open](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingGuide.md) | [Reports](https://github.com/crististefanita/ATF_AI/tree/main/artifacts/reports) |
-| ATF J1 | [Open](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingGuide.md) | [Test reports](https://github.com/crististefanita/atf_j1/tree/main/release/test-evidence) |
-| ATF J2 | [Open](https://github.com/crististefanita/atf_j2/blob/main/docs/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md) | [Test reports](https://github.com/crististefanita/atf_j2/tree/main/docs/testing/reports) |
-| Whist | [Open](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingGuide.md) | [Release reports](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
-| Rentz | [Open](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingGuide.md) | [Evidence index](https://github.com/crististefanita/rentz/blob/main/release/README.md#latest-qualified-edition) |
-| Chess | [Open](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md) | [Run](https://github.com/crististefanita/chess/blob/main/atf-tests/ATF_TestingGuide.md) | [Release reports](https://github.com/crististefanita/chess/blob/main/release/README.md#published-release) |
-
-</details>
-
 <a id="release-evidence"></a>
 <a id="dovezile-de-release"></a>
 
@@ -197,13 +197,13 @@ The strategy defines what to prove. The guide maps test levels to runnable selec
 
 ## Architecture labs
 
-The labs show where to reuse a module, where to keep rules local, and how to verify each boundary.
+The labs show where to reuse a module, where to keep rules local, and how to verify each boundary. [Test matrices and release evidence by project](#test-levels)
 
-| Lab | Boundary | Play | Tests | RAG | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Web](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Strategy](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md) | [Guide](https://github.com/crististefanita/whist/blob/main/release-tools/scripts/README.md#qualification-sequence) | [Audit](https://github.com/crististefanita/whist/blob/main/release/README.md#reading-the-audit) |
-| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsibilities) with separate scoring | [Web](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Strategy](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/README.md#guides) | [Guide](https://github.com/crististefanita/rentz/blob/main/README.md#verification-and-delivery) | [Audit](https://github.com/crististefanita/rentz/blob/main/release/README.md) |
-| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | JVM, Android and Web parity | [Web](https://github.com/crististefanita/chess/blob/main/README.md#game) | [Strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md) | [Guide](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#advisory-context) | [Audit](https://github.com/crististefanita/chess/blob/main/release/README.md#evidence-and-archiving) |
+| Lab | Boundary | Play | Verification workflow |
+| --- | --- | --- | --- |
+| [Whist](https://github.com/crististefanita/whist/blob/main/README.md) | Shared table contract | [Play options](https://github.com/crististefanita/whist/blob/main/README.md#game) | [Qualification and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
+| [Rentz](https://github.com/crististefanita/rentz/blob/main/README.md) | [Shared table](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#responsibilities) with separate scoring | [Play options](https://github.com/crististefanita/rentz/blob/main/README.md#the-game) | [Android and Web evidence for RAG](https://github.com/crististefanita/rentz/blob/main/README.md#android-web-evidence) |
+| [Chess](https://github.com/crististefanita/chess/blob/main/README.md) | JVM, Android and Web parity | [Play options](https://github.com/crististefanita/chess/blob/main/README.md#game) | [LangGraph advisory pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
 <a id="status"></a>
 <a id="indicators"></a>
@@ -240,7 +240,7 @@ flowchart LR
 
 1. **Criterion.** Record the gap, owner and observable acceptance criterion in feedback.
 2. **Cited plan.** Record the [engineering context](#engineering-context) and cite the code, assertions and README. Resolve disagreements with the owner before editing.
-3. **Test evidence.** Reproduce the issue with a check at the level chosen using the [testing strategy](#test-levels). Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
+3. **Test evidence.** Use the [project matrix and strategy](#test-levels) to select a check that reproduces the issue. Update the local code, tests and README as needed, then run the affected regression and relevant negative case. Keep the native verdict and the Extent report when the suite produces one.
 4. **Decision.** Apply local governance and record the revision accepted in [human review](#philosophy) before closing feedback.
 
 Consult adjacent projects in read-only mode and record the revision. Ask the owner to change a shared mechanism, then adopt the qualified publication locally. [J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback).
