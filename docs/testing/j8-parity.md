@@ -1,8 +1,27 @@
 # Paritatea clusterului ATF-J8
 
-Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fiecare rulat nativ pe Playwright și Selenium. Comparația urmărește aceleași decizii observabile în C#, TypeScript și Python. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
+Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fiecare rulat nativ pe Playwright și Selenium. Comparația urmărește aceleași decizii observabile în C#, TypeScript și Python. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
 
-## Note pe axe
+<a id="latest-qualification"></a>
+
+## Calificarea curentă
+
+Cele patru ediții au trecut fiecare cele șase scenarii Java existente, pe fiecare motor. Rulările au folosit aceeași instanță izolată Toolshop Sprint 5 cu MariaDB 10.6.11, Chrome for Testing 159.0.8154.59 și viewport 1440 × 900. Cumpărăturile au folosit produsul **Pliers** din stoc, două bucăți la 12,01. Fiecare rulare a avut un cont sintetic proaspăt. Scenariul de catalog și-a păstrat verificarea primului produs afișat. [Toolshop Sprint 5](https://github.com/testsmith-io/practice-software-testing/tree/d397d9c627691b186497e218436934c196288059/sprint5)
+
+| Ediție și runner | Playwright | Selenium | Identități | Semantică | Selecții publicate | Dovezi | Arhitectură | Guvernanță | Revizie testată și dovezi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Java J8 · Maven + JUnit | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [a882c8b](https://github.com/crististefanita/atf_j8/commit/a882c8b259c78d0e6d89efcdff9ac72455c714e7) · [Dovezi](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209) |
+| C# · .NET + NUnit | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [c934bb4](https://github.com/crististefanita/atf_CS/commit/c934bb4aa03f083fab505b1b35d54e32af06ff70) · [Dovezi](https://github.com/crististefanita/atf_CS/tree/655f1fbdb2a5fd24bc01982f4551172d7ae4e7e8/artifacts/reports/shop-pliers-20261209) |
+| TypeScript · Node.js + node:test | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [2f416c1](https://github.com/crististefanita/atf_ts/commit/2f416c13dbc92c77e0cf877405c8eb99ad498f22) · [Dovezi](https://github.com/crististefanita/atf_ts/tree/3090bba1374017111c195b3eefb103510d1c8be1/artifacts/reports/shop-pliers-20261209) |
+| Python · uv + pytest | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 100 | [fc5cc38](https://github.com/crististefanita/atf_py/commit/fc5cc38ef4e29bbabb76bf80dc0366d5cf449a9a) · [Dovezi](https://github.com/crististefanita/atf_py/tree/ba81ff6e84e12b76fb680d990889045e4195f740/artifacts/reports/shop-pliers-20261209) |
+
+Semantica se referă la cele zece reguli din matricea de mai jos. Fixture-ul comun verifică în fiecare limbaj lexemul întreg, depășirea intervalului, identificatorii de comandă goi sau nuli și corelarea facturii. Verificarea de catalog acoperă acțiunea vizibilă de cumpărare. Java, TypeScript și Python așteaptă popularea adresei salvate înainte de editarea facturării.
+
+Auditurile originale confirmă același produs, aceeași cantitate, plata ramburs și totalul de 24,02. În cele trei scenarii UI și API din fiecare rulare, factura afișată în browser corespunde răspunsului original al comenzii. C# pe Playwright a folosit serverul Angular de dezvoltare. Celelalte rulări au folosit buildul static de dezvoltare din aceeași revizie Toolshop.
+
+## Auditul inițial
+
+### Note pe axe
 
 | Ediție | Identități | Semantică | Selecții publicate | Dovezi verificabile | Cazuri pe fiecare motor |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -16,7 +35,7 @@ Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fie
 - **Selecții publicate.** Procentul celor 12 perechi scenariu–motor reprezentate în cohorta publică, rotunjit la întreg. Pentru Java am verificat numele și verdictele din ambele rapoarte Extent și lista metodelor din catalog.
 - **Dovezi verificabile.** Câte 25 de puncte pentru fiecare element accesibil pe ambele motoare, raport Extent public, revizie producătoare identificabilă, verdict nativ public și audit al comparațiilor cu hash care îl leagă de rulare.
 
-## Identitățile scenariilor
+### Identitățile scenariilor
 
 Cazul de catalog și cele două achiziții exclusiv UI au politică UI. Celelalte trei probe reconciliază UI cu traficul API observat în browser. Varianta cu un singur flux grupează separat dovezile UI ale achiziției.
 
@@ -29,7 +48,7 @@ Cazul de catalog și cele două achiziții exclusiv UI au politică UI. Celelalt
 | Cont nou | `ShopNewAccountUiIT#newAccountCanCompletePurchase` | UI + API |
 | Cont existent | `ShopAuthenticatedUiIT#existingAccountCanCompletePurchase` | UI + API |
 
-## Reguli observabile
+### Reguli observabile
 
 | Familie verificată în cod | Java J8 | C# | TypeScript | Python |
 | --- | :---: | :---: | :---: | :---: |
@@ -48,7 +67,7 @@ Cazul de catalog și cele două achiziții exclusiv UI au politică UI. Celelalt
 - **Cantitate.** Java cere un nod JSON întreg în cererea de coș și în linia returnată. TypeScript distinge șirul `"1"` de numărul `1`. După `JSON.parse`, `1.0` și `1e0` devin același `number` ca `1`. Python acceptă și `true` pentru cantitatea așteptată `1`, prin egalitatea nativă. C# cere valoare numerică citibilă ca `int`. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 - **Identificator de comandă.** Java eșuează pentru un ID alcătuit din spații, în timp ce condiția Python `bool(order_id)` îl admite. Criteriul de acceptare poate fi verificat cu o comandă altfel validă, păstrând același coș, aceeași factură și același total. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 
-## Arhitectură și guvernanță
+### Arhitectură și guvernanță
 
 | Ediție și runner | Arhitectură | Guvernanță | Verificare |
 | --- | ---: | ---: | --- |
@@ -65,7 +84,7 @@ Java declară module Maven și publică direct pe JVM. C# urmează structura pe 
 
 În reviziile auditate, Python include workflow-ul pentru main și main_RO. Celelalte trei oferă selecții documentate de rulare locală. Axa măsoară controalele publicate în Git, inclusiv prezența automatizării.
 
-## Dovezi păstrate și acceptare
+### Dovezi păstrate și acceptare
 
 | Ediție | Sursă auditată | Sursa rulării arhivate | Rapoarte |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@
 
 Atlas leagă regulile de domeniu de verificări reutilizabile și de dovezi auditabile.
 
-[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Paritate ATF-J8](docs/testing/j8-parity.md) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
+[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Paritate ATF-J8](docs/testing/j8-parity.md#latest-qualification) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -79,7 +79,7 @@ Săgețile continue arată dependențele față de atf_j0. Săgeata întreruptă
 
 ### Practice Shop în patru limbaje
 
-Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le rulează cu runnerul nativ pe Playwright și Selenium. [Auditul de paritate](docs/testing/j8-parity.md) compară identitățile, regulile de acceptare și dovezile publicate.
+Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le rulează cu runnerul nativ pe Playwright și Selenium. [Auditul de paritate](docs/testing/j8-parity.md#latest-qualification) compară identitățile, regulile de acceptare și dovezile publicate.
 
 | Ediție | Tehnologii | Teste și raportare |
 | --- | --- | --- |
