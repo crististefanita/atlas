@@ -58,6 +58,24 @@ Shop qualification on both engines checked the shared NUnit report, original Nod
 | Python · Selenium | W3C quit closes the session. The adapter stops the local driver directly and checks that it exited before cleaning the profile. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | C# · Selenium | ChromeDriver retains the configured navigation deadline. The separate transport deadline lets the native timeout reach NUnit when a local page stalls. [C# provider](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/README.md) |
 
+## From idea to a verified ATF change
+
+<details>
+<summary>Legend — the Selenium change in practice</summary>
+
+| Review | What the check showed |
+| --- | --- |
+| Observation | In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. |
+| Criterion | When a local page stalls, NUnit should receive the navigation error from ChromeDriver. |
+| Check | A component check stalled a local page and confirmed that the native error reached NUnit once the deadlines were separated. |
+| Scope | The check established which error was returned. The cause of the original page delay remained unconfirmed. |
+
+ATF AI records the observation, the expected behavior and its owner in feedback. For shared controls, J0 retains the refusal and the result after the repair from the project runner. [ATF AI maintenance and feedback](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback) · [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
+
+</details>
+
+The engineering philosophy follows what survives a verified change and can inform the next one. [Engineering Philosophy](../../README.md#philosophy)
+
 <a id="evidence-of-the-producing-source"></a>
 
 ## Where to go deeper
