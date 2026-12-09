@@ -97,14 +97,14 @@ Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le ru
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Alegerea și urmărirea dovezilor de testare cu LangGraph
-    accDescr: Pornim de la comportamentul aflat în risc. Strategia stabilește ce fel de probă este necesară, iar matricea indică testele de rulat. Rularea nativă lasă dovezi în catalogul proiectului. Lipsurile pot reveni la revizuirea LangGraph.
-    Risk["Comportament în risc"] --> Strategy["Strategia de testare"]
-    Strategy -->|stabilește proba| Matrix["Matricea de teste"]
-    Matrix -->|selectează testele| Run["Rulare nativă"]
-    Run -->|înregistrează rezultatele| Evidence["Dovezile proiectului"]
+    accDescr: Strategia pleacă de la comportamentul aflat în risc și stabilește proba. Matricea indică testele native de rulat. Dovezile din catalog trimit la rularea care susține decizia. LangGraph sugerează selecția.
+    Risk["Comportament în risc"] --> Strategy["Strategie"]
+    Strategy -->|alege proba| Matrix["Matrice de teste"]
+    Matrix -->|rulare nativă| Evidence["Catalog de dovezi"]
     Evidence -->|trimite la rulare| Decision["Decizie"]
-    Decision -.->|dovezi lipsă| Graph["Revizuire LangGraph"]
-    Graph -.->|propune o selecție| Strategy
+    Graph["Revizuire LangGraph"] -.->|propune selecția| Strategy
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Graph advisory
 ```
 
 <details>
@@ -142,10 +142,12 @@ flowchart LR
     accDescr: RAG găsește și citează ghidurile proiectului. LangGraph organizează revizuirea și sugerează verificări. Bibliotecile comune oferă controale executabile. Proiectul aplică propria politică dovezilor native și consemnează verdictul.
     Sources["Ghidurile proiectului"] --> RAG["RAG · context citat"]
     RAG --> Review["Revizuire LangGraph"]
-    Review -.->|orientează selecția| Tests["Verificare nativă"]
-    Tests -->|furnizează dovezi| Gate["Guvernanța proiectului"]
-    Libraries["Bibliotecile J0"] -->|furnizează controale| Gate
-    Gate -->|consemnează verdictul| Decision["Calificare"]
+    Review -.->|orientează| Tests["Probe native"]
+    Tests -->|dovezi| Gate["Politica proiectului"]
+    Libraries["Bibliotecile J0"] -->|controale| Gate
+    Gate -->|verdict| Decision["Calificare"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
 ```
 
 <a id="publication-references"></a>
