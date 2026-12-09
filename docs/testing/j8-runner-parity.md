@@ -25,35 +25,33 @@ flowchart LR
 
 ## Evaluare
 
-Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Săgeata arată nota înainte și după corecții.
+Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Săgețile marchează schimbările de notă pentru raportare și măsurarea eliberării.
 
 | Axă | C# | TypeScript | Python |
 | --- | ---: | ---: | ---: |
 | Cele șase scenarii Shop | 100 | 100 | 100 |
-| Verdictul runnerului și închiderea browserului | 96 → 98 | 94 → 97 | 93 → 97 |
-| Concordanța dintre rezultat și raport | 98 → 99 | 98 → 99 | 98 → 99 |
-| Vizibilitatea pornirii și închiderii | 95 → 98 | 95 → 98 | 94 → 97 |
-| Admiterea dovezilor Shop publicate | 95 → 100 | 96 → 100 | 96 → 100 |
+| Verdictul runnerului și închiderea browserului | 98 | 97 | 97 |
+| Concordanța dintre rezultat și raport | 99 → 100 | 99 → 100 | 99 |
+| Vizibilitatea pornirii și închiderii | 98 | 98 | 97 → 100 |
+| Admiterea dovezilor Shop publicate | 100 | 100 | 100 |
 | Legătura cu rularea originală | 100 | 100 | 100 |
 
 <a id="remedieri-și-diferențe-rămase"></a>
 
 ## Ce s-a îmbunătățit
 
-- **C#** verifică dovezile Shop publicate în suita de guvernanță. O operație rămasă activă și care ține browserul deschis produce un verdict de eșec. [Ghidul de raportare C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md)
-- **TypeScript** verifică dovezile publicate prin comanda obișnuită de guvernanță. Runnerul Node marchează eliberarea amânată a browserului ca eșec. [Ghidul de raportare TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md)
-- **Python** confruntă selecția pytest cu testele care au intrat în runner. Verificarea de guvernanță compară și dovezile dintre cele două motoare. [Ghidul de raportare Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md)
+| Ediție | Ce păstrează o rulare nouă | Cum este verificată |
+| --- | --- | --- |
+| C# | Un raport Extent și un set de măsurători pentru toate clasele UI selectate în sesiunea NUnit a unui motor. | Două clase cu rezultate native diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
+| TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă cazurile, totalurile și identitatea raportului cu selecția. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md) |
+| Python | Timpi separați pentru oprirea WebDriver și curățarea profilului Selenium, precum și pentru închiderea contextului, a browserului și a runtime-ului Playwright. | Probele de componentă verifică ordinea, durata și rezultatul fiecărei faze, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 
-## Diferențe rămase
+<a id="diferențe-rămase"></a>
 
-| Ediție | Ce mai lipsește |
-| --- | --- |
-| C# | Fiecare fixture are propriul raport. Pentru o selecție care traversează mai multe fixture-uri lipsește o dovadă comună a sesiunii. |
-| TypeScript | Fluxul detaliat de evenimente Node rămâne cu rularea. Catalogul publică verdictele și rapoartele. |
-| Python | Măsurarea eliberării grupează închiderea browserului și curățarea profilului. Separarea lor ar face întârzierile mai ușor de diagnosticat. |
+Rezultatele E2E publicate păstrează dovezile rulărilor originale. Raportarea din tabel se aplică rulărilor care folosesc noile adaptoare.
 
 <a id="dovada-sursei-care-a-produs-rularea"></a>
 
 ## Unde găsești detaliile
 
-Rapoartele proiectelor arată comparațiile originale și condițiile în care au rulat. Ghidurile explică regulile de acceptare a dovezilor. [Rezultatele Shop](j8-parity.md#latest-qualification) · [Ghidul de raportare Java](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) · [Ghidul de dovezi ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Review_Evidence.md#native-test-evidence)
+Rapoartele proiectelor arată comparațiile originale și condițiile în care au rulat. Ghidurile explică regulile de acceptare a dovezilor. [Rezultatele Shop](j8-parity.md#latest-qualification) · [Ghidul de raportare Java](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) · [Ghidul de dovezi ATF-AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/quality/Review_Evidence.md#interpretarea-rezultatelor-native)

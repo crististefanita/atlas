@@ -35,7 +35,7 @@ Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit
 
 | Ediție | Playwright | Selenium | Dovezi |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Rezultatele de referință](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209) |
+| Java J8 | 6/6 | 6/6 | [Rezultatele de referință](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md#shop-pliers-20261209) |
 | C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
 | TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
 | Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |

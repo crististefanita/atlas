@@ -4,7 +4,7 @@
 
 Atlas leagă regulile de domeniu de verificări reutilizabile și de dovezi auditabile.
 
-[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Paritate ATF-J8](docs/testing/j8-parity.md#latest-qualification) · [Guvernanță](#platforma-atf) · [AI și RAG](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
+[Model](#model-executabil) · [Harta proiectelor ATF](#architecture) · [Matrice de testare](#test-levels) · [Paritate ATF-J8](docs/testing/j8-parity.md#latest-qualification) · [Guvernanță](#platforma-atf) · [RAG și LangGraph](#rag-langgraph) · [Laboratoare](#games) · [Strategie de testare](docs/testing/README.md) · [Schimbări ATF](#lectii) · [Filozofie](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -88,12 +88,75 @@ Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le ru
 | [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | `node:test` · [Node.js](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md#technology-stack) | [Strategie](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
 | [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest · [uv](https://github.com/crististefanita/atf_py/blob/main_RO/README.md#tehnologii) | [Strategie](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/README.md) · [Extent](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md)<br>Punte JVM |
 
+<a id="test-levels"></a>
+<a id="nivelurile-de-testare"></a>
+
+## Matrice, strategii și dovezi de testare
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Alegerea și urmărirea dovezilor de testare cu LangGraph
+    accDescr: Pornim de la comportamentul aflat în risc. Strategia stabilește ce fel de probă este necesară, iar matricea indică testele de rulat. Rularea nativă lasă dovezi în catalogul proiectului. Lipsurile pot reveni la revizuirea LangGraph.
+    Risk["Comportament în risc"] --> Strategy["Strategia de testare"]
+    Strategy -->|stabilește proba| Matrix["Matricea de teste"]
+    Matrix -->|selectează testele| Run["Rulare nativă"]
+    Run -->|înregistrează rezultatele| Evidence["Dovezile proiectului"]
+    Evidence -->|trimite la rulare| Decision["Decizie"]
+    Decision -.->|dovezi lipsă| Graph["Revizuire LangGraph"]
+    Graph -.->|propune o selecție| Strategy
+```
+
+<details>
+<summary>Legendă — matrice, strategie și dovezi pe proiect</summary>
+
+| Proiect | Matrice de teste | Strategie de testare | Dovezi |
+| --- | --- | --- | --- |
+| ATF J8 | [Matrice pe module și niveluri](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Dovezile scenariilor Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Catalogul rapoartelor](https://github.com/crististefanita/atf_j8/tree/main_RO/artifacts/reports) |
+| ATF C# | [Matrice pe module și niveluri](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Dovezi NUnit și Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Catalogul rapoartelor](https://github.com/crististefanita/atf_CS/tree/main_RO/artifacts/reports) |
+| ATF TypeScript | [Matrice pe limite și selecții](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Dovezi Node și Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Catalogul rapoartelor](https://github.com/crististefanita/atf_ts/tree/main_RO/artifacts/reports) |
+| ATF Python | [Matrice pe limite și selecții](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Dovezi pytest și Extent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Catalogul rapoartelor](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
+| ATF J0 | [Niveluri și suite executabile](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingGuide.md) | [Politica bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Verificări executabile](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
+| ATF AI | [Module și selecții native](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Niveluri și dovezi native](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Catalogul rapoartelor](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
+| ATF J1 | [Matrice pe module și niveluri](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Testarea la consumator](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
+| ATF J2 | [Matricea executabilă J2](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#pe-scurt) | [Probe simulate și live](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/ATF_TestingStrategy.md) | [Catalogul Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Evidence_Catalog.md) |
+| Whist | [Matrice Maven, Gradle și browser](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Probe comune și de platformă](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Auditul Android](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
+| Rentz | [Matricea executabilă Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingGuide.md) | [Regulile jocului și probele Android](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) |
+| Chess | [Matrice pe module și niveluri](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/ATF_TestingGuide.md) | [Fluxuri de joc și niveluri](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Dovezi de livrare](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#ediția-publicată) |
+
+[Strategia de testare Atlas](docs/testing/README.md) · [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili)
+
+</details>
+
+<a id="ai-si-verificare"></a>
+<a id="rag-langgraph"></a>
+<a id="rag-și-calificarea-livrării"></a>
+
+## RAG, LangGraph și guvernanța comună
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Cum contribuie RAG, bibliotecile comune și politica locală la calificare
+    accDescr: RAG găsește și citează ghidurile proiectului. LangGraph organizează revizuirea și sugerează verificări. Bibliotecile comune oferă controale executabile. Proiectul aplică propria politică dovezilor native și consemnează verdictul.
+    Sources["Ghidurile proiectului"] --> RAG["RAG · context citat"]
+    RAG --> Review["Revizuire LangGraph"]
+    Review -.->|orientează selecția| Tests["Verificare nativă"]
+    Tests -->|furnizează dovezi| Gate["Guvernanța proiectului"]
+    Libraries["Bibliotecile J0"] -->|furnizează controale| Gate
+    Gate -->|consemnează verdictul| Decision["Calificare"]
+```
+
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
+<a id="biblioteci-comune-și-guvernanță-executabilă"></a>
 
-## Biblioteci comune și guvernanță executabilă
+<details>
+<summary>Legendă — biblioteci comune și politică locală</summary>
+
+Liniile întrerupte arată îndrumarea din revizuire. Liniile continue arată ce intră în verificare și ce rezultat produce.
 
 | Bibliotecă | Mecanism comun | Politică locală |
 | --- | --- | --- |
@@ -101,89 +164,33 @@ Java J8 definește șase scenarii Practice Shop. C#, TypeScript și Python le ru
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Verificări | Reguli și praguri |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Dovezi în Extent | Aserțiuni și verdict |
 
-<details>
-<summary>Legendă — publicare și verificare locală</summary>
-
 - [J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md) califică și publică bibliotecile versionate.
 - [J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) verifică pachetul și aplică politica locală.
-- Diagnosticul indică regula, locul și cauza.
-
-</details>
-
-<a id="ai-si-verificare"></a>
-<a id="rag-langgraph"></a>
-
-## RAG și calificarea livrării
-
-### Schema comună de release
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Calificarea livrării pe baza dovezilor
-    Plan["Plan RAG"]
-    Tests["Probe native"]
-    Artifact["APK + manifest"]
-    Gate["Poarta de release"]
-    Plan -.->|orientează| Tests
-    Tests -->|emit dovezi| Gate
-    Artifact -->|se verifică| Gate
-```
-
-<details>
-<summary>Legendă — selecție și dovezi</summary>
-
-- RAG propune verificări pentru fiecare schimbare.
-- Rulările native emit [recepții](#release-evidence).
-- Manifestul identifică revizia sursei și APK-ul.
-- Poarta de release admite dovezile pentru candidat.
 
 </details>
 
 <a id="revizuire-reluabilă-cu-langgraph"></a>
-
 <a id="evidence-contract"></a>
+<a id="de-la-sursă-la-dovadă-verificabilă"></a>
 
-### De la sursă la dovadă verificabilă
-
-Leagă fiecare constatare de revizia sursei, de rezultatul așteptat și de dovada disponibilă. Precizează dacă observația vine din analiza sursei sau dintr-o rulare nativă.
+<details>
+<summary>Exemple — de la context la dovadă</summary>
 
 | Context | Dovezi de păstrat |
 | --- | --- |
 | [Analiza sursei · ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes) | Sursa citată pentru comportamentul descris și identitatea testului executat, dacă există. |
 | [Adoptarea bibliotecii · ATF J8](https://github.com/crististefanita/atf_j8/blob/main_RO/lib/README.md#guvernanță-comună) | Proveniența bibliotecii încărcate și rezultatele verificărilor native ale consumatorului. |
-| [Reluare · ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) | Sursa și inventarul dovezilor, reverificate înainte și după proba nativă. Un checkpoint LangGraph păstrează contextul revizuirii. |
-| Release-uri de jocuri | Artefactul candidat și recepțiile originale admise pentru el. [Dovezi din release-uri](#release-evidence) · [Calificare Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#calificare-și-publicare). |
-
-<a id="test-levels"></a>
-<a id="nivelurile-de-testare"></a>
-
-<details>
-<summary>Strategii de testare pe proiect</summary>
-
-Strategia stabilește ce demonstrăm. Ghidul leagă nivelurile de testare de selecțiile de rulat. Artefactele trimit la rapoarte, indexuri de dovezi sau suite executabile.
-
-| Proiect | Strategie | Ghid | Artefacte |
-| --- | --- | --- | --- |
-| ATF J8 | [Deschide](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_j8/tree/main_RO/artifacts/reports) |
-| ATF C# | [Deschide](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_CS/tree/main_RO/artifacts/reports) |
-| ATF TypeScript | [Deschide](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_ts/tree/main_RO/artifacts/reports) |
-| ATF Python | [Deschide](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/atf_py/tree/main_RO/artifacts/reports) |
-| ATF J0 | [Deschide](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingGuide.md) | [Teste de rulat](https://github.com/crististefanita/atf_j0/tree/main_RO/docs/execution/runnable-tests) |
-| ATF AI | [Deschide](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte](https://github.com/crististefanita/ATF_AI/tree/main_RO/artifacts/reports) |
-| ATF J1 | [Deschide](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de testare](https://github.com/crististefanita/atf_j1/tree/main_RO/release/test-evidence) |
-| ATF J2 | [Strategie de testare](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/ATF_TestingStrategy.md) | [Matrice de testare](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#pe-scurt) | [Catalog de dovezi](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Evidence_Catalog.md) |
-| Whist | [Deschide](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/whist/blob/main_RO/release/README.md#parcurgerea-auditului) |
-| Rentz | [Deschide](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingGuide.md) | [Indexul dovezilor](https://github.com/crististefanita/rentz/blob/main_RO/release/README.md#ultima-ediție-calificată) |
-| Chess | [Deschide](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md) | [Rulare](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/ATF_TestingGuide.md) | [Rapoarte de release](https://github.com/crististefanita/chess/blob/main_RO/release/README.md#ediția-publicată) |
+| [Reluare · ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) | Contextul păstrat de LangGraph și dovezile reverificate la reluare. |
+| Release-uri de jocuri | Pachetul verificat și rezultatele pe baza cărora a fost calificat. [Dovezi din release-uri](#release-evidence) · [Calificare Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#calificare-și-publicare). |
 
 </details>
 
 <a id="release-evidence"></a>
 <a id="dovezile-de-release"></a>
+<a id="schema-comună-de-release"></a>
 
 <details>
-<summary>Dovezile de release</summary>
+<summary>Dovezile de livrare ale laboratoarelor</summary>
 
 | Laborator | Dovezi disponibile |
 | --- | --- |

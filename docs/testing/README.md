@@ -57,8 +57,8 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 | Comportament afectat | Verificare minimă | Când adaugi o probă pe platformă |
 | --- | --- | --- |
 | Chenarele sau cărțile se deplasează când se schimbă tura în Whist | Trimite aceleași stări publice ale mesei către componenta de prezentare. Verifică poziția fixă a chenarelor și amplasarea cărților de-a lungul tranziției. Un control negativ deplasează sau elimină un loc pentru a verifica oracolul. [Continuitatea mesei](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) | Observă un profil de ecran afectat când se schimbă compoziția nativă, dimensiunea fontului sau interacțiunea în browser. |
-| Comenzile de reluare restrâng tabla Chess | Folosește un ecran compact și mărește textul explicației. Verifică dacă tabla rămâne pătrată și își păstrează dimensiunea alocată. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Deschide reluarea pe profilul afectat când se schimbă resursele native sau tratarea interacțiunii. |
-| Analiza finală din Chess reia o căutare salvată | Restaurează analiza salvată și verifică dacă solicită doar calculele rămase. O cerere repetată pentru un calcul deja terminat trebuie să pice testul. [Strategia Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Rulează proba semnată când verifici repornirea procesului sau furnizorul livrat în APK. |
+| Comenzile de reluare restrâng tabla Chess | Folosește un ecran compact și mărește textul explicației. Verifică dacă tabla rămâne pătrată și își păstrează dimensiunea alocată. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) | Deschide reluarea pe profilul afectat când se schimbă resursele native sau tratarea interacțiunii. |
+| Analiza finală din Chess reia o căutare salvată | Restaurează analiza salvată și verifică dacă solicită doar calculele rămase. O cerere repetată pentru un calcul deja terminat trebuie să pice testul. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) | Rulează proba semnată când verifici repornirea procesului sau furnizorul livrat în APK. |
 
 <details>
 <summary>Cazuri executabile — o secvență controlată și o tranziție pe platformă</summary>
@@ -106,7 +106,7 @@ RAG recuperează contextul proiectului cu citări. LangGraph poate consemna star
 Un checkpoint consemnează ce se poate relua. Fiecare proiect revalidează dovezile cerute de propriul proces de calificare.
 
 - **Whist** leagă recuperarea de manifestul sursei, inventarul release-ului și indexul edițiilor. Pilotul LangGraph compară traseele. Recuperarea opțională pornește etapele existente de admitere și verdict.
-- **Chess** compară planul JVM ordonat cu recepțiile și lasă calificarea în seama `ReleaseGate`. [Execuție și recuperare în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) · [Procesul de release Chess](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
+- **Chess** compară planul JVM ordonat cu recepțiile și lasă calificarea în seama `ReleaseGate`. [Execuție și recuperare în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) · [Procesul de release Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph)
 
 ![Recuperarea din checkpoint](../diagrams/checkpoint-recovery.svg)
 
