@@ -36,9 +36,11 @@ Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit
 | Ediție | Playwright | Selenium | Dovezi |
 | --- | ---: | ---: | --- |
 | Java J8 | 6/6 | 6/6 | [Rezultatele de referință](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md#shop-pliers-20261209) |
-| C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
-| TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
-| Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
+| C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
+| TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
+| Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
+
+Verificarea sursei a confirmat fiecare pereche de rulări. Rapoartele păstrează dovada proprie fiecărui ecosistem, de la raportul comun NUnit și ieșirea originală Node până la timpii de eliberare din pytest.
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>

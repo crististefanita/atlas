@@ -48,7 +48,7 @@ Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Săgețil
 
 <a id="diferențe-rămase"></a>
 
-Rezultatele E2E publicate păstrează dovezile rulărilor originale. Raportarea din tabel se aplică rulărilor care folosesc noile adaptoare.
+Calificarea Shop pe ambele motoare a verificat raportul comun NUnit, ieșirea originală Node și timpii pytest. Cataloagele trimit la dovezile originale ale fiecărei rulări.
 
 <a id="dovada-sursei-care-a-produs-rularea"></a>
 
