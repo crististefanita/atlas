@@ -25,35 +25,33 @@ flowchart LR
 
 ## Assessment
 
-A score of 100 means the reviewed guarantee matches J8 for the stated scope. Each arrow shows the assessment before and after the fixes.
+A score of 100 means the reviewed guarantee matches J8 for the stated scope. Arrows show the changes in reporting and cleanup visibility.
 
 | Axis | C# | TypeScript | Python |
 | --- | ---: | ---: | ---: |
 | Six Shop scenarios | 100 | 100 | 100 |
-| Runner verdict and cleanup | 96 → 98 | 94 → 97 | 93 → 97 |
-| Agreement between result and report | 98 → 99 | 98 → 99 | 98 → 99 |
-| Visibility into setup and release | 95 → 98 | 95 → 98 | 94 → 97 |
-| Acceptance of the published Shop evidence | 95 → 100 | 96 → 100 | 96 → 100 |
+| Runner verdict and cleanup | 98 | 97 | 97 |
+| Agreement between result and report | 99 → 100 | 99 → 100 | 99 |
+| Visibility into setup and release | 98 | 98 | 97 → 100 |
+| Acceptance of the published Shop evidence | 100 | 100 | 100 |
 | Traceability to the original run | 100 | 100 | 100 |
 
 <a id="changes-and-remaining-differences"></a>
 
 ## What improved
 
-- **C#** checks the published Shop evidence in its governance suite. An active browser operation causes a failing verdict when it delays release. [C# reporting guide](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md)
-- **TypeScript** checks the published evidence through its normal governance command. The Node runner reports pending browser release as a failure. [TypeScript reporting guide](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md)
-- **Python** reconciles what pytest selected with what entered the runner. Its governance checks also compare the evidence from both browser engines. [Python reporting guide](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md)
+| Edition | What a new run retains | How it is checked |
+| --- | --- | --- |
+| C# | One Extent report and one lifecycle record across UI fixtures in a single NUnit selection for one engine. | Two fixtures with different native outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
+| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance reconciles the test points, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
+| Python | Separate timings for WebDriver shutdown and Selenium profile cleanup, and for Playwright context, browser and runtime closure. | Component checks verify the order, duration and outcome of each phase, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
-## Differences still worth tracking
+<a id="differences-still-worth-tracking"></a>
 
-| Edition | Remaining difference |
-| --- | --- |
-| C# | Each fixture publishes a report. A selection that spans several fixtures still needs a single session record. |
-| TypeScript | The project keeps the detailed Node event stream with the run. The catalog publishes the verdicts and reports. |
-| Python | The release measurement combines browser shutdown and profile cleanup. Separate timings would help diagnose slow cleanup. |
+The published E2E results retain the evidence from the original runs. The reporting changes apply to runs that use the updated adapters.
 
 <a id="evidence-of-the-producing-source"></a>
 
 ## Where to go deeper
 
-Use the project reports to examine the original comparison and its conditions. Use the runner and governance guides to see how each project accepts evidence. [Shop results](j8-parity.md#latest-qualification) · [Java reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) · [ATF-AI evidence guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Review_Evidence.md#native-test-evidence)
+Use the project reports to examine the original comparison and its conditions. Use the runner and governance guides to see how each project accepts evidence. [Shop results](j8-parity.md#latest-qualification) · [Java reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) · [ATF-AI evidence guide](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Review_Evidence.md#read-native-test-results)

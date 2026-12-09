@@ -4,7 +4,7 @@
 
 Atlas connects business rules to reusable checks and auditable evidence.
 
-[Model](#model-executabil) · [ATF project map](#architecture) · [Test matrices and strategies](#test-levels) · [ATF-J8 parity](docs/testing/j8-parity.md#latest-qualification) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
+[Model](#model-executabil) · [ATF project map](#architecture) · [Test matrices and strategies](#test-levels) · [ATF-J8 parity](docs/testing/j8-parity.md#latest-qualification) · [Governance](#platforma-atf) · [RAG and LangGraph](#rag-langgraph) · [Labs](#games) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -93,7 +93,22 @@ Java J8 defines six Practice Shop scenarios. C#, TypeScript and Python run them 
 
 ## Test matrices, strategies and evidence
 
-The matrix shows which checks exist and how to select them. The strategy explains which checks can establish the behavior at risk. Evidence links lead to the owning project's catalog or explain how to trace a result to its run.
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: Choosing and tracing test evidence with LangGraph
+    accDescr: Start with the behavior at risk. The strategy identifies the kind of proof and the matrix identifies the checks to run. Native checks record evidence in the project catalog. Gaps can return to LangGraph for review.
+    Risk["Behavior at risk"] --> Strategy["Testing strategy"]
+    Strategy -->|defines the proof| Matrix["Test matrix"]
+    Matrix -->|selects checks| Run["Native run"]
+    Run -->|records results| Evidence["Project evidence"]
+    Evidence -->|traces the run| Decision["Decision"]
+    Decision -.->|evidence gap| Graph["LangGraph review"]
+    Graph -.->|suggests a selection| Strategy
+```
+
+<details>
+<summary>Legend — matrices, strategies and evidence by project</summary>
 
 | Project | Test matrix | Testing strategy | Evidence |
 | --- | --- | --- | --- |
@@ -112,12 +127,37 @@ The matrix shows which checks exist and how to select them. The strategy explain
 
 [Atlas testing strategy](docs/testing/README.md) · [ATF documentation feedback](docs/testing/README.md#atf-documentation-feedback)
 
+</details>
+
+<a id="ai-si-verificare"></a>
+<a id="rag-langgraph"></a>
+<a id="rag-and-release-qualification"></a>
+
+## RAG, LangGraph and shared governance
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
+flowchart LR
+    accTitle: How RAG, shared libraries and local policy support qualification
+    accDescr: RAG retrieves and cites the project's guidance. LangGraph organizes the review and suggests checks. Shared libraries supply executable controls. The project applies its own policy to native evidence and records the qualification decision.
+    Sources["Project guidance"] --> RAG["RAG · cited context"]
+    RAG --> Review["LangGraph review"]
+    Review -.->|guides selection| Tests["Native verification"]
+    Tests -->|provides evidence| Gate["Project governance"]
+    Libraries["J0 shared libraries"] -->|supply checks| Gate
+    Gate -->|records verdict| Decision["Qualification"]
+```
+
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
+<a id="shared-libraries-and-executable-governance"></a>
 
-## Shared libraries and executable governance
+<details>
+<summary>Legend — shared libraries and local policy</summary>
+
+Dashed arrows show review guidance. Solid arrows show what verification uses or produces.
 
 | Library | Shared mechanism | Local policy |
 | --- | --- | --- |
@@ -125,65 +165,33 @@ The matrix shows which checks exist and how to select them. The strategy explain
 | [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) | Checks | Rules and thresholds |
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Evidence in Extent | Assertions and verdict |
 
-<details>
-<summary>Legend — publication and local verification</summary>
-
 - [J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries.
 - [J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) verifies the package and runs its local policy.
-- Diagnostics identify the rule, location and reason.
-
-</details>
-
-<a id="ai-si-verificare"></a>
-<a id="rag-langgraph"></a>
-
-## RAG and release qualification
-
-### Shared game release flow
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: Shared game release qualification
-    Plan["RAG plan"]
-    Tests["Native tests"]
-    Artifact["APK + manifest"]
-    Gate["Release gate"]
-    Plan -.->|guides| Tests
-    Tests -->|emit proof| Gate
-    Artifact -->|is checked| Gate
-```
-
-<details>
-<summary>Legend — selection and release evidence</summary>
-
-- RAG suggests the checks for each change.
-- Native runs produce [receipts](#release-evidence).
-- The manifest identifies the source revision and APK.
-- The release gate admits evidence for the candidate.
 
 </details>
 
 <a id="resumable-langgraph-review"></a>
-
 <a id="evidence-contract"></a>
+<a id="from-source-to-verifiable-evidence"></a>
 
-### From source to verifiable evidence
-
-Tie each finding to a source revision, an expected outcome and the evidence available. State whether the finding comes from source review or a native run.
+<details>
+<summary>Examples — from context to evidence</summary>
 
 | Context | Evidence to keep |
 | --- | --- |
 | [Source review · ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) | Cited source for the claimed behavior and the identity of any test that ran. |
 | [Library adoption · ATF J8](https://github.com/crististefanita/atf_j8/blob/main/lib/README.md#shared-governance) | Provenance of the loaded library and the consumer's own native checks. |
-| [Replay · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Pinned source and evidence inventory, revalidated around the native check. A LangGraph checkpoint retains the review context. |
-| Game releases | The candidate artifact and the original receipts admitted for it. [Lab release evidence](#release-evidence) · [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication). |
+| [Replay · ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Review context retained by LangGraph and evidence checked on resumption. |
+| Game releases | The candidate package and the original results used to qualify it. [Lab release evidence](#release-evidence) · [Chess qualification](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#qualification-and-publication). |
+
+</details>
 
 <a id="release-evidence"></a>
 <a id="dovezile-de-release"></a>
+<a id="shared-game-release-flow"></a>
 
 <details>
-<summary>Release evidence</summary>
+<summary>Release evidence from the labs</summary>
 
 | Lab | Available evidence |
 | --- | --- |

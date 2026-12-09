@@ -35,7 +35,7 @@ Each run used a fresh synthetic account. The purchase scenarios used two Pliers 
 
 | Edition | Playwright | Selenium | Evidence |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Reference results](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209) |
+| Java J8 | 6/6 | 6/6 | [Reference results](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md#shop-pliers-20261209) |
 | C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
 | TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |
 | Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-current-source-20261209) |

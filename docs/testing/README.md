@@ -66,8 +66,8 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 | Behavior at risk | Smallest useful check | When to add a platform probe |
 | --- | --- | --- |
 | Whist seats or cards shift when the turn changes | Feed the same public table states to the presentation contract. Assert fixed seat bounds and the intended card positions through the transition. A negative control moves or removes a seat to verify the oracle. [Shared table continuity](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) | Observe one affected viewport when native composition, font sizing, or browser interaction changes. |
-| Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
-| Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
+| Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
+| Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
 
 ### Move a check to a lower level
 
@@ -113,7 +113,7 @@ flowchart LR
 A checkpoint records what can be resumed. Each project revalidates the evidence needed by its own qualification process.
 
 - **Whist** ties recovery to the source manifest, the release inventory, and the release index. The LangGraph shadow compares routes. Opt-in recovery dispatches the existing admission and verdict stages.
-- **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/3b95bace0946389f089e4db46007b01ca98d4bc4/docs/release/README.md#langgraph-pilot)
+- **Chess** compares the ordered JVM plan with its receipts and delegates qualification to `ReleaseGate`. [Whist execution and recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) · [Chess release process](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot)
 
 ```mermaid
 %%{init: {"flowchart":{"rankSpacing":20,"nodeSpacing":20,"padding":8,"diagramPadding":28}}}%%
