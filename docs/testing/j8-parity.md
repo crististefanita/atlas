@@ -6,7 +6,27 @@ Java J8 definește cele șase scenarii Practice Shop pentru Playwright și Selen
 
 <a id="latest-qualification"></a>
 
-## Calificarea curentă
+## Calificarea cu dovada sursei
+
+Cele 36 de rezultate verificate acoperă selecția Shop existentă în C#, TypeScript și Python. Fiecare rulare a folosit două bucăți din produsul Pliers aflat în stoc și un cont sintetic nou.
+
+| Port | Playwright | Selenium | Commit producător | Manifest |
+|---|---:|---:|---|---|
+| C# · NUnit | 6/6 | 6/6 | [`733c343`](https://github.com/crististefanita/atf_CS/commit/733c3435a10de8b4a28f1587165e646134a7a53d) | [SHA-256](https://github.com/crististefanita/atf_CS/blob/a12ddbe1bf2adeaacb852432ec91149a4c30bca9/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+| TypeScript · Node | 6/6 | 6/6 | [`f9c2524`](https://github.com/crististefanita/atf_ts/commit/f9c2524f1a787c0295369b8913061c47abdf37d4) | [SHA-256](https://github.com/crististefanita/atf_ts/blob/41aec4d6ada5685945be1381a59763f1b28aeea6/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+| Python · pytest | 6/6 | 6/6 | [`2f2af3d`](https://github.com/crististefanita/atf_py/commit/2f2af3d951991489155f1ea99dd9fc6710f9de57) | [SHA-256](https://github.com/crististefanita/atf_py/blob/6cf85b63efc154669e7cc42bf12852cbff4d4cae/artifacts/reports/shop-pliers-current-source-20261209/manifest.json) |
+
+Calibrarea cu J8 a confirmat identitatea celor șase cazuri, metodele, rutele și statusurile HTTP în ordinea capturată, prețul, cantitatea și plata ramburs. Scenariul de catalog păstrează verificarea primului produs. [Dovezile Java](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209)
+
+Fiecare pereche a trecut `--current-source`. Verificarea a confruntat rezultatele native, rapoartele și eliberarea browserelor. Manifestele leagă fișierele originale de commit, selecție și de amprentele SHA-256.
+
+Manifestele consemnează costul bcrypt 6 al instanței Toolshop izolate. Calificarea verifică funcționalitatea autentificării și a cumpărării.
+
+Contractul ATF-AI reglementează păstrarea originalelor și descrierea perimetrului fiecărui verdict. Tentativele și logurile operaționale rămân în directorul local al rulării. [Contractul ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Review_Evidence.md#native-test-evidence)
+
+<a id="calificarea-curentă"></a>
+
+## Cohorta de referință Pliers
 
 Cele patru ediții au trecut fiecare cele șase scenarii Java existente, pe fiecare motor. Rulările au folosit aceeași instanță izolată Toolshop Sprint 5 cu MariaDB 10.6.11, Chrome for Testing 159.0.8154.59 și viewport 1440 × 900. Cumpărăturile au folosit produsul **Pliers** din stoc, două bucăți la 12,01. Fiecare rulare a avut un cont sintetic proaspăt. Scenariul de catalog și-a păstrat verificarea primului produs afișat. [Toolshop Sprint 5](https://github.com/testsmith-io/practice-software-testing/tree/d397d9c627691b186497e218436934c196288059/sprint5)
 
