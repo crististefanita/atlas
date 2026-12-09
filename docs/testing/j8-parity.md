@@ -56,6 +56,10 @@ Source verification passed for each pair. The catalogs retain the evidence from 
 | New account | Registration and checkout lead to the same order in the browser and API. |
 | Existing account | Sign-in, billing and checkout lead to the same order in the browser and API. |
 
+## Keep the contract stable across runtimes
+
+Java J8 establishes the scenario, expected result and relevant API observations. The C# port expresses the same guarantees in NUnit, TypeScript uses the Node runner and Python uses pytest. Each project keeps native execution and reporting for both browser engines. [Runner and reporting parity](j8-runner-parity.md#assessment)
+
 <a id="initial-review"></a>
 <a id="scores-by-axis"></a>
 <a id="architecture-and-governance"></a>

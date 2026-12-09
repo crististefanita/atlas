@@ -272,58 +272,24 @@ LangGraph can retrieve the project rules and suggest a selection. The project ke
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: How a claim is checked against the evidence
-    accDescr: A claim and its original evidence are reconciled. LangGraph can flag gaps. The owner decides when the evidence fits and calls for another check when the evidence is missing or out of scope.
-    Claim["Claim and conditions"] --> Fit{"Evidence fits?"}
-    Evidence["Original run"] --> Fit
-    Review["LangGraph review"] -.->|flags gaps| Fit
-    Fit -->|supported| Owner["Owner decides"]
-    Fit -->|gap| Recheck["Reopen verification"]
+    accTitle: How a verified change informs the next one
+    accDescr: Cited context helps place a change with its owner. A focused check supports the decision and the owner’s guide carries it into the next review. LangGraph can retrieve the context.
+    Context["Cited context"] -->|informs| Design["Design at the owning boundary"]
+    Design -->|checked by| Proof["Focused check"]
+    Proof -->|informs| Guide["Owner’s guide"]
+    Guide -->|supports the next review| Context
+    Review["LangGraph"] -.->|retrieves| Context
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
 
 <details>
-<summary>Legend — what evidence can support</summary>
+<summary>Legend — three practices from the projects</summary>
 
-<a id="set-the-criterion-before-the-check"></a>
-
-- An independent expectation gives an observation meaning. Fix the expected product, price and payment before comparing the checkout. [Shop contract](docs/testing/j8-parity.md#observable-rules) · [J1 case and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict)
-- An original result establishes the path that ran. A native verdict, its explanation and release measurements each answer a different question. [How Shop evidence is accepted](docs/testing/j8-runner-parity.md)
-
-<a id="resume-a-review"></a>
-
-- A resumable review keeps its cited context. Check that the retained evidence still applies when the source, fixture or selection changes. [Evidence examples](#evidence-contract)
-
-</details>
-
-<a id="contract-and-verification"></a>
-
-<details>
-<summary>Principles in practice</summary>
-
-### Keep the contract stable across runtimes
-
-J8 fixes the scenario, expected result and relevant API observations. NUnit, Node and pytest express those guarantees through their own execution and reporting mechanisms. [Shop parity](docs/testing/j8-parity.md)
-
-### Prove each rule where it can fail
-
-A component probe can isolate a reporting failure or slow browser cleanup. The browser journey confirms the steps that join the system together. Retain the native result at the level where the claim was checked. [Testing strategy](docs/testing/README.md)
-
-<a id="governance-and-reuse"></a>
-
-### Test the rules that qualify results
-
-Verify how a shared rule admits a valid result, refuses a faulty one and accepts the repair. Consumers apply the rule to their own policy and runtime. [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
-
-<a id="learning-and-authority"></a>
-
-### Decide from evidence and keep what you learn
-
-Preserve the reason behind an accepted claim or an open gap. Feed confirmed defects and their smallest effective checks back to the project’s guides so the next review can retrieve them. [ATF AI traceability](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#traceability-contract)
-
-### What the evidence supports
-
-Repeatability helps investigate a result. Validity depends on the independent expectation and the path actually observed. J2 publishes separate evidence for simulated transport and live Kafka. [J2 verification model](https://github.com/crististefanita/atf_j2/blob/main/README.md#evidence-flow)
+| Practice | How it works |
+| --- | --- |
+| <a id="resume-a-review"></a>Reuse context with its source | Carry the cited rule and the conditions of the original evidence into the next review. When the source, test data or selection changes, check which conclusions still apply. [Resuming a review in ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
+| <a id="governance-and-reuse"></a>Design around ownership | Put reusable mechanics in the library and execution details in the adapter. Keep expected behavior with the project that owns it. In J1, shared browser actions return observations and the application determines the verdict. [J1 from observation to verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) · [J0 shared rules and local policy](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) |
+| <a id="learning-and-authority"></a>Put the lesson where it will be used | Record the verified criterion and the reason for the decision in the owner’s guide. Keep open questions in feedback, with the evidence needed to resolve them. [ATF AI maintenance and feedback](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback) |
 
 </details>
