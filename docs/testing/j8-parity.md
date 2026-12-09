@@ -56,6 +56,10 @@ Verificarea sursei a confirmat fiecare pereche de rulări. Rapoartele păstreaz�
 | Cont nou | Înregistrarea și cumpărarea duc la aceeași comandă în browser și în API. |
 | Cont existent | Autentificarea, facturarea și plata duc la aceeași comandă în browser și în API. |
 
+## Păstrăm contractul între limbaje
+
+Java J8 stabilește scenariul, rezultatul așteptat și observațiile API relevante. Portul C# exprimă aceleași garanții în NUnit, TypeScript folosește runnerul Node, iar Python folosește pytest. Fiecare proiect păstrează rularea și raportarea nativă pentru ambele motoare de browser. [Paritatea de rulare și raportare](j8-runner-parity.md#evaluare)
+
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>
 <a id="arhitectură-și-guvernanță"></a>

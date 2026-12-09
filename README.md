@@ -272,60 +272,24 @@ LangGraph poate regăsi regulile proiectului și propune o selecție. Proiectul 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
-    accTitle: Cum se confruntă afirmația cu dovada
-    accDescr: Afirmația și condițiile ei se confruntă cu dovada originală. LangGraph poate semnala lipsuri. Responsabilul decide dacă dovada se potrivește sau redeschide verificarea.
-    Claim["Afirmație și condiții"] --> Fit{"Dovada se potrivește?"}
-    Evidence["Rularea originală"] --> Fit
-    Review["Revizuire LangGraph"] -.->|semnalează lipsuri| Fit
-    Fit -->|dovedit| Owner["Responsabilul decide"]
-    Fit -->|dovadă insuficientă| Recheck["Se reia verificarea"]
+    accTitle: Cum pregătește o schimbare verificată următoarea revizuire
+    accDescr: Contextul citat ajută la plasarea schimbării în componenta care o deține. O probă țintită susține decizia, iar ghidul componentei o păstrează pentru următoarea revizuire. LangGraph poate regăsi contextul.
+    Context["Context citat"] -->|orientează| Design["Proiectare după responsabilități"]
+    Design -->|se verifică prin| Proof["Probă țintită"]
+    Proof -->|informează| Guide["Ghidul componentei"]
+    Guide -->|sprijină următoarea revizuire| Context
+    Review["LangGraph"] -.->|regăsește| Context
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
 
 <details>
-<summary>Legendă — ce poate susține o dovadă</summary>
+<summary>Legendă — trei practici observate în proiecte</summary>
 
-<a id="stabilește-criteriul-înainte-de-probă"></a>
-
-- O așteptare independentă dă sens observației. Stabilim produsul, prețul și plata așteptate înainte de a compara rezultatul cumpărării. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) · [Scenariu și verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict)
-- Rezultatul original arată traseul executat. Verdictul nativ, explicația din raport și măsurătorile de eliberare răspund unor întrebări diferite. [Acceptarea dovezilor Shop](docs/testing/j8-runner-parity.md)
-
-<a id="reluarea-unei-revizuiri"></a>
-
-- O revizuire reluabilă păstrează contextul citat. Când se schimbă sursa, datele de test sau selecția, verificăm dacă dovada păstrată încă se aplică. [Exemple de dovezi](#evidence-contract)
-
-</details>
-
-<a id="contract-și-verificare"></a>
-
-<details>
-<summary>Principii în practică</summary>
-
-### Păstrăm contractul între limbaje
-
-J8 stabilește scenariul, rezultatul așteptat și observațiile API relevante. NUnit, Node și pytest exprimă aceleași garanții prin mecanismele proprii de rulare și raportare. [Paritatea Shop](docs/testing/j8-parity.md)
-
-### Verificăm fiecare regulă unde poate eșua
-
-O probă de componentă poate izola o problemă de raportare sau o închidere lentă. Parcursul în browser confirmă pașii care leagă sistemul. Păstrăm rezultatul nativ de la nivelul la care am formulat afirmația. [Strategia de testare](docs/testing/README.md)
-
-<a id="guvernanță-și-reutilizare"></a>
-<a id="testează-regulile-de-acceptare"></a>
-
-### Testăm regulile de acceptare
-
-Verificăm cum admite regula comună un rezultat valid, cum respinge unul greșit și cum acceptă corecția. Fiecare proiect aplică regula în propria politică și în propriul mediu. [Controalele J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#test-change-controls)
-
-<a id="învățare-și-autoritate"></a>
-<a id="decide-pe-dovezi-și-păstrează-ce-ai-învățat"></a>
-
-### Decidem pe dovezi și păstrăm ce am învățat
-
-Păstrăm motivul unei acceptări sau al unei întrebări rămase deschise. Consemnăm în ghidurile proiectului defectele confirmate și probele care îi ajută pe următorii revizori să le reproducă. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#traceability-contract)
-
-### Ce susțin dovezile
-
-Repetabilitatea ajută la investigarea unui rezultat. Validitatea depinde de așteptarea independentă și de traseul observat. J2 publică separat dovezile pentru transportul simulat și cele pentru Kafka real. [Modelul de verificare J2](https://github.com/crististefanita/atf_j2/blob/main_RO/README.md#fluxul-dovezilor)
+| Practică | Cum se aplică |
+| --- | --- |
+| <a id="reluarea-unei-revizuiri"></a>Reutilizăm contextul împreună cu sursa lui | La reluarea unei revizuiri, păstrăm regula citată și condițiile în care am obținut dovada. Dacă sursa, datele sau selecția s-au schimbat, verificăm ce concluzii se mai aplică. [Reluarea în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
+| <a id="guvernanță-și-reutilizare"></a>Proiectăm după responsabilități | Biblioteca oferă mecanismul comun, adaptorul preia detaliile execuției, iar proiectul își păstrează regulile de comportament. În J1, acțiunile comune din browser întorc observații, iar aplicația stabilește verdictul. [De la observație la verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) · [Reguli comune și politică locală în J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#mecanisme-și-politică-locală) |
+| <a id="învățare-și-autoritate"></a>Păstrăm lecția unde va fi folosită | Consemnăm criteriul verificat și motivul deciziei în ghidul care descrie regula. Întrebările deschise rămân în feedback, împreună cu dovada necesară pentru a le închide. [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback) |
 
 </details>
