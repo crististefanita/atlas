@@ -16,14 +16,17 @@ Atlas arată cum se leagă proiectele ATF, ce verificări rulează și unde publ
 
 <a id="harta-modulelor"></a>
 
-Săgețile continue arată dependențele față de [atf_j0](#platforma-atf). Săgeata întreruptă indică [reperul Shop](#automatizare).
-
-![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
+Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc.
 
 <a id="java-examples"></a>
 
+![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
+
 <details>
-<summary>Cadre Java</summary>
+<summary>Legendă — dependențe și reperul Shop</summary>
+
+- **Săgețile continue** arată folosirea bibliotecilor [atf_j0](#platforma-atf). Proiectele Java le consumă direct. Porturile Shop folosesc puntea JVM.
+- **Săgeata întreruptă** leagă porturile de [reperul scenariilor Shop](#automatizare).
 
 | Proiect | Rol în ecosistem |
 | --- | --- |

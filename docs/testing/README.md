@@ -79,8 +79,8 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 <details>
 <summary>Legendă — cine deține decizia</summary>
 
-- **Traseul consultativ** păstrează ce a fost analizat.
-- **Traseul nativ** furnizează rezultatul deciziei. Controalele comune sunt în [guvernanța Atlas](../../README.md#rag-langgraph).
+- **Săgeata întreruptă** arată contribuția consultativă a checkpointului, care păstrează contextul revizuit.
+- **Săgeata continuă dinspre rezultatul nativ** arată dovada pe care se bazează decizia proiectului. [Guvernanța Atlas](../../README.md#rag-langgraph)
 
 </details>
 
@@ -92,7 +92,7 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 
 ### Reia o rulare de calificare
 
-![Recuperarea din checkpoint](../diagrams/checkpoint-recovery.svg)
+![Reluarea calificării din checkpoint](../diagrams/checkpoint-recovery.svg)
 
 <details>
 <summary>Legendă — când se pot reutiliza dovezile</summary>
@@ -113,14 +113,14 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 
 ## Dovezi și responsabili
 
-![Urmărește o afirmație de release până la dovada nativă](../diagrams/release-evidence-chain.svg)
+![De la ediția publicată la rezultatul nativ](../diagrams/release-evidence-chain.svg)
 
 <details>
 <summary>Legendă — de la ediția publicată la rezultatul observat</summary>
 
-- **Indexul ediției** arată ce versiune a fost verificată.
-- **Rezultatul rulării** arată ce cazuri au fost verificate și ce verdict au primit.
-- **Extent** prezintă comparațiile și capturile pe care cititorul le poate verifica față de rezultatul nativ.
+- **Indexul ediției** identifică artefactul calificat și trimite la recepția rulării.
+- **Rezultatul nativ** consemnează cazurile rulate și verdictele lor.
+- **Extent** explică observațiile, comparațiile și capturile din aceeași rulare.
 
 </details>
 

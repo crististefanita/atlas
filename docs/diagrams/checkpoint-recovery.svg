@@ -1,33 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="426" height="130" viewBox="0 0 426 130" role="img" aria-labelledby="title description">
-  <title id="title">Recuperarea din checkpoint</title>
-  <desc id="description">Recuperarea verifică intrările și recepțiile anterioare. Dovezile compatibile lasă de executat doar lucrul rămas. O diferență se tratează după politica proiectului.</desc>
+  <title id="title">Reluarea calificării din checkpoint</title>
+  <desc id="description">Reluarea verifică intrările și recepțiile deja acceptate. Dacă se potrivesc, rămâne doar lucrul neîncheiat. Diferențele se tratează după politica proiectului.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+      <path class="arrow" d="M0 0L7 3.5L0 7Z"/>
     </marker>
   </defs>
   <style>
-    .background { fill: #f7f9fc; }
-    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
-    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .background { fill: #fafafa; }
+    .box { fill: #eeeeee; stroke: #858585; }
+    .arrow { fill: #555555; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
     .node { font-size: 13px; font-weight: 650; }
-    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+    .edge { font-size: 11px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      .box { fill: #303030; stroke: #929292; }
+      .arrow { fill: #b6b6b6; }
+      .route { stroke: #b6b6b6; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
   </style>
   <rect class="background" width="426" height="130" rx="8"/>
   <path class="route" d="M101 65 H144"/>
-  <path class="route" d="M251 65 C277 65 285 30 314 30"/>
-  <path class="route" d="M251 65 C277 65 285 100 314 100"/>
   <text class="edge" x="123" y="58">verifică</text>
+  <path class="route" d="M251 65 C277 65 285 30 314 30"/>
   <text class="edge" x="282" y="38">coincid</text>
+  <path class="route" d="M251 65 C277 65 285 100 314 100"/>
   <text class="edge" x="282" y="96">diferă</text>
-  <rect x="9" y="48" width="92" height="34" rx="6"/>
+  <rect class="box" x="9" y="48" width="92" height="34" rx="6"/>
   <text class="node" x="55" y="70">Checkpoint</text>
-  <rect x="145" y="48" width="106" height="34" rx="6"/>
+  <rect class="box" x="145" y="48" width="106" height="34" rx="6"/>
   <text class="node" x="198" y="70">Validare dovezi</text>
-  <rect x="315" y="13" width="102" height="34" rx="6"/>
+  <rect class="box" x="315" y="13" width="102" height="34" rx="6"/>
   <text class="node" x="366" y="35">Reluare</text>
-  <rect x="315" y="83" width="102" height="34" rx="6"/>
+  <rect class="box" x="315" y="83" width="102" height="34" rx="6"/>
   <text class="node" x="366" y="105">Politică locală</text>
 </svg>

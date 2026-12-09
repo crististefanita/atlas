@@ -1,30 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="123" viewBox="0 0 330 123" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="118" viewBox="0 0 440 118" role="img" aria-labelledby="title description">
   <title id="title">Revizuire consultativă și calificare nativă</title>
-  <desc id="description">Traseul consultativ leagă sursa Git de un checkpoint. Rezultatele native ajung direct la responsabilul acceptanței.</desc>
+  <desc id="description">Ghidurile citate orientează checkpointul LangGraph. Checkpointul are rol consultativ, iar dovada nativă susține decizia proiectului.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L7 3.5L0 7Z" fill="#46617c"/>
+      <path class="arrow" d="M0 0L7 3.5L0 7Z"/>
     </marker>
   </defs>
   <style>
-    .background { fill: #f7f9fc; }
-    rect:not(.background) { fill: #e9f1fb; stroke: #7590a8; }
-    .route { fill: none; stroke: #46617c; stroke-width: 1.4; marker-end: url(#arrow); }
+    .background { fill: #fafafa; }
+    .box { fill: #eeeeee; stroke: #858585; }
+    .arrow { fill: #555555; }
+    .route { fill: none; stroke: #555555; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
-    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #182b3d; }
+    text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #222222; }
     .node { font-size: 13px; font-weight: 650; }
-    .edge { font-size: 12px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 4px; stroke-linejoin: round; }
+    .edge { font-size: 11px; paint-order: stroke; stroke: #fafafa; stroke-width: 4px; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #181818; }
+      .box { fill: #303030; stroke: #929292; }
+      .arrow { fill: #b6b6b6; }
+      .route { stroke: #b6b6b6; }
+      text { fill: #ededed; }
+      .edge { stroke: #181818; }
+    }
   </style>
-  <rect class="background" width="330" height="123" rx="8"/>
-  <path class="route advisory" d="M127 30 C165 30 180 53 230 53"/>
-  <text class="edge" x="178" y="30">informează</text>
-  <path class="route" d="M127 92 C165 92 180 68 230 68"/>
-  <text class="edge" x="178" y="99">furnizează</text>
-  <rect x="8" y="11" width="119" height="38" rx="6"/>
-  <text class="node" x="67.5" y="35">Checkpoint RAG</text>
-  <rect x="8" y="73" width="119" height="38" rx="6"/>
-  <text class="node" x="67.5" y="97">Rezultat nativ</text>
-  <rect x="231" y="41" width="91" height="38" rx="6"/>
-  <text class="node" x="276.5" y="57">Decizia</text>
-  <text class="node" x="276.5" y="71">proiectului</text>
+  <rect class="background" width="440" height="118" rx="8"/>
+  <path class="route" d="M98 26 H154"/>
+  <text class="edge" x="126" y="19">ghidează</text>
+  <path class="route advisory" d="M268 26 C300 26 305 53 336 53"/>
+  <text class="edge" x="303" y="31">orientează</text>
+  <path class="route" d="M268 92 C300 92 305 65 336 65"/>
+  <text class="edge" x="303" y="94">susține</text>
+  <rect class="box" x="10" y="9" width="88" height="34" rx="6"/>
+  <text class="node" x="54" y="31">Ghiduri</text>
+  <rect class="box" x="155" y="9" width="113" height="34" rx="6"/>
+  <text class="node" x="211.5" y="31">Checkpoint</text>
+  <rect class="box" x="155" y="75" width="113" height="34" rx="6"/>
+  <text class="node" x="211.5" y="97">Rezultat nativ</text>
+  <rect class="box" x="337" y="42" width="93" height="34" rx="6"/>
+  <text class="node" x="383.5" y="64">Decizie</text>
 </svg>
