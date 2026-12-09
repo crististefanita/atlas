@@ -170,8 +170,6 @@ Dashed arrows show review guidance. Solid arrows show what verification uses or 
 - [J0](https://github.com/crististefanita/atf_j0/blob/main/README.md) qualifies and publishes versioned libraries.
 - [J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) verifies the package and runs its local policy.
 
-[Cohesion rules by project](docs/testing/folder-governance.md)
-
 </details>
 
 <a id="resumable-langgraph-review"></a>

@@ -159,5 +159,3 @@ Use the [project test index](../../README.md#test-levels) to reach the matrix, s
 ## ATF documentation feedback
 
 **ATF J2 · Eventuate — resolved.** Each row links to the existing native selection, command and expected evidence. The matrix identifies the conditions for local, infrastructure and prepared LIVE selections. [J2 test matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)
-
-The [folder and package audit](folder-governance.md) tracks which native tests use the shared J0 rule and where project owners need to repair coverage or layout.
