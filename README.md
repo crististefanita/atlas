@@ -227,40 +227,12 @@ The labs show where to reuse a module, where to keep rules local, and how to ver
 
 ## From idea to a verified ATF change
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: The ATF workflow from a reported gap to a decision
-    accDescr: The owner turns a reported gap into an observable criterion. The smallest sufficient check produces a native result and evidence. The owner reconciles the evidence and decides. LangGraph can suggest a check.
-    Gap["Reported gap"] --> Criterion["Observable criterion"]
-    Criterion -->|bounds| Check["Smallest sufficient check"]
-    Graph["LangGraph review"] -.->|suggests a check| Check
-    Check -->|records| Evidence["Result and evidence"]
-    Evidence -->|reconciles| Decision["Owner decides"]
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Graph advisory
-```
+In ATF AI, feedback records what happened, what was expected and which component owns the behavior. That gives the review a concrete question and a place to investigate. [ATF AI maintenance and feedback](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback)
 
-<details>
-<summary>Legend — what each stage retains</summary>
+- **A navigation failure.** In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. A component check with a stalled local page showed that NUnit received the native error once the deadlines were separated. [Browser shutdown and navigation](docs/testing/j8-runner-parity.md#browser-shutdown-and-navigation)
+- **A shared rule.** J0 checks that a protected test change is refused when its control is missing and that the same check passes once the control is restored. The project keeps the results from its own runner. [J0 test-change controls](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#test-change-controls)
 
-| Stage | What it leaves behind |
-| --- | --- |
-| Criterion | The expected observation and an outcome that would disprove it. |
-| Check | The lowest test level that can reproduce the risk. Select the journey when the claim requires a full user path. [Project matrices and strategies](#test-levels) |
-| Evidence | The runner's verdict, the original report when available, and the conditions needed to interpret it. |
-| Decision | An owner accepts the evidence or records the missing proof and keeps feedback open. [Engineering philosophy](#philosophy) |
-
-LangGraph can retrieve the project rules and suggest a selection. The project keeps the check and its verdict in the native runner. [RAG and shared governance](#rag-langgraph)
-
-</details>
-
-<details>
-<summary>Project references</summary>
-
-[J0 shared rules](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md#mechanisms-and-local-policy) · [J8 change-to-proof mapping](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#match-the-change-to-its-proof) · [ATF AI maintenance loop](https://github.com/crististefanita/ATF_AI/blob/main/README.md#maintenance-and-feedback)
-
-</details>
+ATF AI closes feedback with the original observation, the corrected result and the limits of the check. The reason for the decision goes into the guide that owns the rule, where the next review can find it. [Engineering philosophy](#philosophy)
 
 <a id="philosophy"></a>
 
