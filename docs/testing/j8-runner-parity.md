@@ -50,6 +50,14 @@ A score of 100 means the reviewed guarantee matches J8 for the stated scope. Arr
 
 Shop qualification on both engines checked the shared NUnit report, original Node output and pytest timings. The catalogs point to the evidence from each run.
 
+## Browser shutdown and navigation
+
+| Runtime | What the check distinguishes |
+| --- | --- |
+| Python · Playwright | Python and Java close the context, browser and runtime in that order. The browser trace identifies how much of the close waits for Chromium itself to exit. [Python measurements](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| Python · Selenium | W3C quit closes the session. The adapter stops the local driver directly and checks that it exited before cleaning the profile. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| C# · Selenium | ChromeDriver retains the configured navigation deadline. The separate transport deadline lets the native timeout reach NUnit when a local page stalls. [C# provider](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/README.md) |
+
 <a id="evidence-of-the-producing-source"></a>
 
 ## Where to go deeper
