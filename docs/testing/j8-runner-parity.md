@@ -1,6 +1,6 @@
 # Paritatea runnerului, raportării și guvernanței cu J8
 
-Audit din 9 decembrie 2026. Java J8 este reperul funcțional. Notele compară garanțiile oferite de NUnit, runnerul nativ Node și pytest prin punctele lor obișnuite de intrare. [Calificarea celor șase cazuri și dovezile originale](j8-parity.md#latest-qualification)
+Java J8 definește reperul funcțional. Comparația urmărește garanțiile oferite de NUnit, runnerul nativ Node și pytest prin punctele lor native de intrare. [Selecțiile calificate și dovezile originale](j8-parity.md#latest-qualification)
 
 ## Evaluare
 
@@ -34,4 +34,4 @@ Runnerul reverifică întregul profil înainte să accepte raportul. `--current-
 
 [Regulile Java pentru sursă](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java) · [Profilul C#](https://github.com/crististefanita/atf_CS/blob/main_RO/config/execution-owners.json) · [Profilul TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/config/execution-owners.json) · [Profilul Python](https://github.com/crististefanita/atf_py/blob/main_RO/config/execution-owners.json)
 
-Cele șase scenarii existente și cele 48 de rezultate originale rămân în calificarea din 9 decembrie. Auditul remediilor folosește verificări unitare și de componentă și reanalizează offline dovezile publicate. [Indexul dovezilor](j8-parity.md#latest-qualification)
+Verificările unitare și de componentă acoperă comportamentul runnerului. Dovezile originale leagă verdictul și domeniul fiecărei calificări Shop de revizia care a produs rularea. [Indexul dovezilor](j8-parity.md#latest-qualification)

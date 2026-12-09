@@ -17,6 +17,8 @@ Atlas trimite la secțiunile din README-urile proiectelor responsabile pentru im
 | Se schimbă o diagramă sau o ediție lingvistică | Compară relațiile dintre noduri, destinațiile și legenda în cele două ediții. Verifică lectura pe ecran îngust. | Diagrama și legenda transmit aceleași relații. Cititorul poate urmări explicația cu diagrama pliată. |
 | Se schimbă contractul Shop sau perimetrul unui raport | Recompară identitățile și regulile observabile cu manifestul Java, apoi verifică selecția nativă pe fiecare motor. | Actualizează commiturile, notele și dovezile în [auditul J8](j8-parity.md#latest-qualification). |
 
+Scrie ghidurile astfel încât să fie valabile între rulări. Citează dovezile prin revizia producătoare și selecție. Păstrează datele și identificatorii rulărilor în dovezile de calificare.
+
 Rulează întâi `git diff --check` în fiecare checkout. Aplică regulile J0 de structură, proză, diagrame și legături, apoi verifică afirmațiile afectate în proiectele responsabile. Verificarea Atlas are perimetru editorial, iar execuția aplicațiilor are loc în proiectele indicate. [Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
 ## Model comun de testare

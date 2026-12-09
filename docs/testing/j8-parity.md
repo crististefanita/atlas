@@ -1,6 +1,6 @@
 # Paritatea clusterului ATF-J8
 
-Audit din 9 decembrie 2026. Java J8 definește șase scenarii Practice Shop, fiecare rulat nativ pe Playwright și Selenium. Comparația urmărește aceleași decizii observabile în C#, TypeScript și Python. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
+Java J8 definește cele șase scenarii Practice Shop pentru Playwright și Selenium. C#, TypeScript și Python califică aceleași decizii observabile prin runner-ele native. [Manifestul Java](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Strategia Atlas](README.md) · [Atlas](../../README.md)
 
 [Auditul runnerului, raportării și guvernanței](j8-runner-parity.md)
 
@@ -21,7 +21,11 @@ Semantica se referă la cele zece reguli din matricea de mai jos. Fixture-ul com
 
 Auditurile originale confirmă același produs, aceeași cantitate, plata ramburs și totalul de 24,02. În cele trei scenarii UI și API din fiecare rulare, factura afișată în browser corespunde răspunsului original al comenzii. C# pe Playwright a folosit serverul Angular de dezvoltare. Celelalte rulări au folosit buildul static de dezvoltare din aceeași revizie Toolshop.
 
-## Auditul inițial
+<a id="auditul-inițial"></a>
+
+## Paritatea la reviziile de referință
+
+Notele și diferențele de mai jos folosesc reviziile sursă legate în această secțiune. Manifestele de calificare de mai sus consemnează verdictele la reviziile care le-au produs.
 
 ### Note pe axe
 
@@ -95,7 +99,9 @@ Java declară module Maven și publică direct pe JVM. C# urmează structura pe 
 | TypeScript | [`b73fd48`](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) | `f639c42` | [Catalog](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/artifacts/reports/README.md) |
 | Python | [`9ab10ad`](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py) | `f40447e` | [Catalog](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/artifacts/reports/README.md) |
 
-Datele de execuție provin din cohortele arhivate la reviziile de mai sus. Pentru C#, TypeScript și Python, verificarea a comparat verdictul nativ și hashurile artefactelor publice. Probele Java la nivel nativ sunt păstrate extern. Calificarea unei revizii noi cere propriile rulări.
+Dovezile de referință provin din cohortele și commiturile din tabel. Cataloagele C#, TypeScript și Python leagă verdictele native și amprentele fișierelor. Catalogul Java de referință indică dosarul extern pentru probele native. Calificarea unei schimbări de sursă cere o rulare la revizia care o conține.
+
+Criteriile de acceptare de mai jos descriu perimetrul constatărilor de referință. Manifestele de calificare consemnează selecțiile care au trecut.
 
 - **J8.** Publică un manifest pe cohortă cu sursa, configurația anonimă și maparea cazurilor, plus verdicte native și audituri redactate sau o rută de acces verificabilă. Catalogul indică dosarul extern pentru XML, audit și capturi. [Catalogul Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/artifacts/reports/README.md)
 - **C#.** Închide F-034 cu toate cele șase cazuri în aceeași selecție NUnit pe fiecare motor. Păstrează TRX, auditul comparațiilor și Extent, cu probe de respingere pentru o selecție parțială și un TRX străin. [Manifestul acceptat](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/artifacts/reports/accepted/manifest.json) · [F-034](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/docs/feedback/README.md)
