@@ -156,6 +156,4 @@ Use the [project test index](../../README.md#test-levels) to reach the matrix, s
 
 ## ATF documentation feedback
 
-| Owner | Finding | Acceptance for the documentation change |
-| --- | --- | --- |
-| ATF J2 · Eventuate | The [level table](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#at-a-glance) distinguishes MOCK, embedded SQL and live execution. Its unit row names behavior, while exact unit selectors are listed under commands. The [Eventuate selections](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Eventuate_Testing.md) and [evidence catalog](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Evidence_Catalog.md) cover adjacent steps. | Give the existing level table a stable matrix heading and link its unit row to the existing unit selectors. Each row for MOCK, embedded SQL, governance and live execution should lead to its native selection and identify the applicable evidence and admission conditions. |
+**ATF J2 · Eventuate — resolved.** Each row links to the existing native selection, command and expected evidence. The matrix identifies the conditions for local, infrastructure and prepared LIVE selections. [J2 test matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)
