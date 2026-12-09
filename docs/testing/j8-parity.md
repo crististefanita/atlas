@@ -1,8 +1,27 @@
 # ATF-J8 cluster parity
 
-Review dated December 9, 2026. Java J8 defines six Practice Shop scenarios, each run natively on Playwright and Selenium. This review compares the observable decisions in C#, TypeScript and Python. [Java manifest](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-governance/contracts/shop/evidence-contract.json) · [Atlas testing strategy](README.md) · [Atlas](../../README.md)
+Review dated December 9, 2026. Java J8 defines six Practice Shop scenarios, each run natively on Playwright and Selenium. This review compares the observable decisions in C#, TypeScript and Python. [Java manifest](https://github.com/crististefanita/atf_j8/blob/a882c8b259c78d0e6d89efcdff9ac72455c714e7/atf-governance/contracts/shop/evidence-contract.json) · [Atlas testing strategy](README.md) · [Atlas](../../README.md)
 
-## Scores by axis
+<a id="latest-qualification"></a>
+
+## Current qualification
+
+All four editions passed the six existing Java scenarios on each engine. Runs used the same isolated Toolshop Sprint 5 deployment with MariaDB 10.6.11, Chrome for Testing 159.0.8154.59 and a 1440 × 900 viewport. Purchases used two units of the in-stock **Pliers** at 12.01 each. Each run started with a fresh synthetic account. The catalog scenario kept its first-listed product check. [Toolshop Sprint 5](https://github.com/testsmith-io/practice-software-testing/tree/d397d9c627691b186497e218436934c196288059/sprint5)
+
+| Edition and runner | Playwright | Selenium | Identities | Semantics | Published selection | Evidence | Architecture | Governance | Tested revision and evidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Java J8 · Maven + JUnit | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [a882c8b](https://github.com/crististefanita/atf_j8/commit/a882c8b259c78d0e6d89efcdff9ac72455c714e7) · [Evidence](https://github.com/crististefanita/atf_j8/tree/e209ab60dc68a02d06d27116bade6a2b88f5a036/artifacts/reports/shop-pliers-20261209) |
+| C# · .NET + NUnit | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [c934bb4](https://github.com/crististefanita/atf_CS/commit/c934bb4aa03f083fab505b1b35d54e32af06ff70) · [Evidence](https://github.com/crististefanita/atf_CS/tree/655f1fbdb2a5fd24bc01982f4551172d7ae4e7e8/artifacts/reports/shop-pliers-20261209) |
+| TypeScript · Node.js + node:test | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 80 | [2f416c1](https://github.com/crististefanita/atf_ts/commit/2f416c13dbc92c77e0cf877405c8eb99ad498f22) · [Evidence](https://github.com/crististefanita/atf_ts/tree/3090bba1374017111c195b3eefb103510d1c8be1/artifacts/reports/shop-pliers-20261209) |
+| Python · uv + pytest | 6/6 | 6/6 | 100 | 100 | 100 | 100 | 100 | 100 | [fc5cc38](https://github.com/crististefanita/atf_py/commit/fc5cc38ef4e29bbabb76bf80dc0366d5cf449a9a) · [Evidence](https://github.com/crististefanita/atf_py/tree/ba81ff6e84e12b76fb680d990889045e4195f740/artifacts/reports/shop-pliers-20261209) |
+
+Semantics covers the ten rules assessed in the matrix below. All four editions exercise the same integer lexemes, overflow values, blank or null order identities and invoice correlation with a common fixture. Catalog checks cover the visible purchase action. Java, TypeScript and Python wait for the saved address before editing authenticated billing.
+
+The original audits agree on the product, its quantity, Cash on Delivery and a total of 24.02. The three UI and API scenarios in each run link the invoice shown in the browser to the original order response. The C# Playwright run used Angular's development server. The remaining runs used the static development build from the same Toolshop revision.
+
+## Initial review
+
+### Scores by axis
 
 | Edition | Identities | Semantics | Published selection | Verifiable evidence | Cases per engine |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -16,7 +35,7 @@ Review dated December 9, 2026. Java J8 defines six Practice Shop scenarios, each
 - **Published selection.** Share of the 12 scenario and engine pairs represented in the public cohort, rounded to the nearest integer. For Java the review checked scenario names and verdicts in both Extent reports and mapped them through the catalog.
 - **Verifiable evidence.** Twenty-five points each for artifacts available on both engines: a public Extent report, identifiable producer revision, public native verdict and a comparison audit with a hash that binds it to the run.
 
-## Scenario identities
+### Scenario identities
 
 Catalog and the two UI-only purchases use UI evidence. The other three checks reconcile the UI with browser-observed API traffic. The single-flow variant groups the purchase UI evidence in one audit flow.
 
@@ -29,7 +48,7 @@ Catalog and the two UI-only purchases use UI evidence. The other three checks re
 | New account | `ShopNewAccountUiIT#newAccountCanCompletePurchase` | UI + API |
 | Existing account | `ShopAuthenticatedUiIT#existingAccountCanCompletePurchase` | UI + API |
 
-## Observable rules
+### Observable rules
 
 | Source rule sampled | Java J8 | C# | TypeScript | Python |
 | --- | :---: | :---: | :---: | :---: |
@@ -48,7 +67,7 @@ Catalog and the two UI-only purchases use UI evidence. The other three checks re
 - **Quantity.** Java requires an integral JSON node for both the cart request and returned line. TypeScript distinguishes the string `"1"` from the number `1`. After `JSON.parse`, `1.0` and `1e0` have the same `number` value as `1`. Python also accepts `true` for expected quantity `1` through native equality. C# requires a JSON number that can be read as an `int`. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [C#](https://github.com/crististefanita/atf_CS/blob/d78d9513325b12b8f835f6fca17a6f49fcc346e7/atf-shop-contracts/src/main/ShopApiRules.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/b73fd4897d04fb514d311250247185ff38526556/atf-shop-contracts/src/index.ts) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 - **Order ID.** Java rejects an ID consisting of spaces, which Python admits through `bool(order_id)`. Test this with an otherwise valid order using the same cart, invoice and total. [Java](https://github.com/crististefanita/atf_j8/blob/21ad72a93064a7e813f57f615fc816f230ed34b9/atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java) · [Python](https://github.com/crististefanita/atf_py/blob/9ab10ade5185503be2761e2ee2ecc38fd8c7e165/src/atf_py/shop_contracts.py)
 
-## Architecture and governance
+### Architecture and governance
 
 | Edition and runner | Architecture | Governance | Verification |
 | --- | ---: | ---: | --- |
@@ -65,7 +84,7 @@ Java declares Maven modules and publishes directly on the JVM. C# mirrors the bo
 
 At the reviewed revisions, Python includes that workflow for main and main_RO. The other three document local selections. This axis measures the published controls, including whether the workflow is declared in Git.
 
-## Retained evidence and acceptance
+### Retained evidence and acceptance
 
 | Edition | Reviewed source | Archived run source | Reports |
 | --- | --- | --- | --- |

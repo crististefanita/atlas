@@ -4,7 +4,7 @@
 
 Atlas connects business rules to reusable checks and auditable evidence.
 
-[Model](#model-executabil) · [ATF project map](#architecture) · [ATF-J8 parity](docs/testing/j8-parity.md) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
+[Model](#model-executabil) · [ATF project map](#architecture) · [ATF-J8 parity](docs/testing/j8-parity.md#latest-qualification) · [Governance](#platforma-atf) · [AI and RAG](#rag-langgraph) · [Labs](#games) · [Testing strategy](docs/testing/README.md) · [ATF change workflow](#lectii) · [Philosophy](#philosophy)
 
 <a id="model-executabil"></a>
 
@@ -79,7 +79,7 @@ Follow the dependency arrows to atf_j0 and the dashed line to the Shop reference
 
 ### Practice Shop in four languages
 
-Java J8 defines six Practice Shop scenarios. C#, TypeScript and Python run them with their native runner on Playwright and Selenium. The [parity review](docs/testing/j8-parity.md) compares scenario identities, acceptance rules and published evidence.
+Java J8 defines six Practice Shop scenarios. C#, TypeScript and Python run them with their native runner on Playwright and Selenium. The [parity review](docs/testing/j8-parity.md#latest-qualification) compares scenario identities, acceptance rules and published evidence.
 
 | Edition | Technologies | Tests and reporting |
 | --- | --- | --- |

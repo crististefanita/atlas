@@ -4,7 +4,7 @@
 
 Atlas is the public map of the projects, their verification contracts, and their evidence. Atlas checks its own documentation and navigation. Each project runs its tests and owns its acceptance decision.
 
-[Atlas](../../README.md) · [ATF-J8 parity](j8-parity.md) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners)
+[Atlas](../../README.md) · [ATF-J8 parity](j8-parity.md#latest-qualification) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners)
 
 ## Atlas checks
 
@@ -15,7 +15,7 @@ Atlas links to the owning project’s README sections for implementation and evi
 | A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected public destinations. | The link reaches the intended guide, artifact, or run. A login page or repository landing page is insufficient when the link promises a specific file. |
 | A dependency or verification claim changes | Check the owning project's current guides, build configuration, and relevant tests. | The wording names the owner, the actual scope, and any prerequisite that affects the result. |
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
-| The Shop contract or a report scope changes | Compare identities and observable rules with the Java manifest, then verify the native selection for each engine. | Update source revisions, scores and evidence in the [J8 review](j8-parity.md). |
+| The Shop contract or a report scope changes | Compare identities and observable rules with the Java manifest, then verify the native selection for each engine. | Update source revisions, scores and evidence in the [J8 review](j8-parity.md#latest-qualification). |
 
 Start by running `git diff --check` in each checkout. Apply the J0 documentation rules for structure, prose, diagrams, and links, then verify the affected facts against the owning projects. Atlas has an editorial verification scope, with application runs performed in the linked projects. [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
