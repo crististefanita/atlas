@@ -97,14 +97,14 @@ Java J8 defines six Practice Shop scenarios. C#, TypeScript and Python run them 
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
 flowchart LR
     accTitle: Choosing and tracing test evidence with LangGraph
-    accDescr: Start with the behavior at risk. The strategy identifies the kind of proof and the matrix identifies the checks to run. Native checks record evidence in the project catalog. Gaps can return to LangGraph for review.
-    Risk["Behavior at risk"] --> Strategy["Testing strategy"]
-    Strategy -->|defines the proof| Matrix["Test matrix"]
-    Matrix -->|selects checks| Run["Native run"]
-    Run -->|records results| Evidence["Project evidence"]
+    accDescr: The strategy starts with behavior at risk and defines the proof. The matrix lists native checks to run. Catalog evidence traces the run behind the decision. LangGraph suggests a selection.
+    Risk["Behavior at risk"] --> Strategy["Strategy"]
+    Strategy -->|defines proof| Matrix["Test matrix"]
+    Matrix -->|native run| Evidence["Evidence catalog"]
     Evidence -->|traces the run| Decision["Decision"]
-    Decision -.->|evidence gap| Graph["LangGraph review"]
-    Graph -.->|suggests a selection| Strategy
+    Graph["LangGraph review"] -.->|suggests checks| Strategy
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Graph advisory
 ```
 
 <details>
@@ -142,10 +142,12 @@ flowchart LR
     accDescr: RAG retrieves and cites the project's guidance. LangGraph organizes the review and suggests checks. Shared libraries supply executable controls. The project applies its own policy to native evidence and records the qualification decision.
     Sources["Project guidance"] --> RAG["RAG · cited context"]
     RAG --> Review["LangGraph review"]
-    Review -.->|guides selection| Tests["Native verification"]
-    Tests -->|provides evidence| Gate["Project governance"]
-    Libraries["J0 shared libraries"] -->|supply checks| Gate
-    Gate -->|records verdict| Decision["Qualification"]
+    Review -.->|guides checks| Tests["Native tests"]
+    Tests -->|evidence| Gate["Project policy"]
+    Libraries["J0 libraries"] -->|controls| Gate
+    Gate -->|verdict| Decision["Qualification"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
 ```
 
 <a id="publication-references"></a>
