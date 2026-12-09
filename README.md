@@ -227,40 +227,12 @@ Laboratoarele arată unde reutilizăm un modul, unde păstrăm reguli locale și
 
 ## De la idee la o schimbare ATF verificată
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart LR
-    accTitle: De la o problemă semnalată la o decizie ATF
-    accDescr: Responsabilul formulează un criteriu observabil. Verificarea la nivelul suficient produce un verdict nativ și dovezi. Responsabilul confruntă dovezile și decide. LangGraph poate propune o verificare.
-    Gap["Problemă semnalată"] --> Criterion["Criteriu observabil"]
-    Criterion -->|delimitează| Check["Verificarea suficientă"]
-    Graph["Revizuire LangGraph"] -.->|propune o probă| Check
-    Check -->|consemnează| Evidence["Verdict și dovadă"]
-    Evidence -->|se confruntă| Decision["Decizia responsabilului"]
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Graph advisory
-```
+În ATF AI, feedbackul consemnează ce s-a întâmplat, ce așteptam și ce componentă răspunde de acel comportament. De aici știm ce întrebare trebuie lămurită și unde să căutăm răspunsul. [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback)
 
-<details>
-<summary>Legendă — ce păstrăm la fiecare etapă</summary>
+- **O problemă de navigare.** În C# Selenium, expirarea apelului HTTP putea ascunde timeout-ul de navigare dat de ChromeDriver. După separarea celor două limite, o probă de componentă cu o pagină locală blocată a arătat că eroarea nativă ajunge în NUnit. [Închiderea browserului și navigarea](docs/testing/j8-runner-parity.md#închiderea-browserului-și-navigarea)
+- **O regulă comună.** J0 verifică dacă o modificare la un test protejat este respinsă când lipsește controlul și dacă aceeași verificare trece după restabilirea lui. Proiectul păstrează rezultatele din runnerul propriu. [Controalele J0 pentru schimbări de teste](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#test-change-controls)
 
-| Etapă | Ce rămâne după ea |
-| --- | --- |
-| Criteriu | Observația așteptată și rezultatul care ar infirma-o. |
-| Verificare | Cel mai jos nivel care poate reproduce riscul. Alegem parcursul complet când afirmația privește fluxul utilizatorului. [Matrice și strategii](#test-levels) |
-| Dovadă | Verdictul runnerului, raportul original când există și condițiile în care rezultatul poate fi interpretat. |
-| Decizie | Responsabilul acceptă dovada sau consemnează ce probă lipsește și lasă feedbackul deschis. [Filozofia de inginerie](#philosophy) |
-
-LangGraph poate regăsi regulile proiectului și propune o selecție. Proiectul confruntă rezultatul prin runnerul nativ. [RAG și guvernanță comună](#rag-langgraph)
-
-</details>
-
-<details>
-<summary>Repere în proiecte</summary>
-
-[Regulile comune J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md#mecanisme-și-politică-locală) · [Schimbarea și proba în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#potrivește-schimbarea-cu-dovada-sa) · [Mentenanță și feedback în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md#maintenance-and-feedback)
-
-</details>
+În ATF AI, feedbackul se închide cu observația inițială, rezultatul corectat și limitele probei. Motivul deciziei rămâne în ghidul care descrie regula, la îndemâna următoarei revizuiri. [Filozofia de inginerie](#philosophy)
 
 <a id="philosophy"></a>
 
