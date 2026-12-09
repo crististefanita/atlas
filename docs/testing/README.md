@@ -15,11 +15,11 @@ Atlas trimite la secțiunile din README-urile proiectelor responsabile pentru im
 | Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile publice afectate. | Secțiunea README explică afirmația și indică dovada în proiectul responsabil. |
 | Se schimbă o dependență sau o afirmație despre teste | Citește ghidurile curente, configurația de build și testele relevante din proiectul responsabil. | Textul identifică responsabilul, perimetrul verificat și precondițiile care influențează rezultatul. |
 | Se schimbă o diagramă sau o ediție lingvistică | Compară relațiile dintre noduri, destinațiile și legenda în cele două ediții. Verifică lectura pe ecran îngust. | Diagrama și legenda transmit aceleași relații. Cititorul poate urmări explicația cu diagrama pliată. |
-| Se schimbă contractul Shop sau perimetrul unui raport | Recompară identitățile și regulile observabile cu manifestul Java, apoi verifică selecția nativă pe fiecare motor. | Actualizează commiturile, notele și dovezile în [auditul J8](j8-parity.md#latest-qualification). |
+| Se schimbă scenariile Shop sau dovezile | Compară ce verifică fiecare runner cu reperul Java. | Actualizează rezultatele și legăturile din [comparația J8](j8-parity.md#latest-qualification). |
 
-Scrie ghidurile astfel încât să fie valabile între rulări. Citează dovezile prin revizia producătoare și selecție. Păstrează datele și identificatorii rulărilor în dovezile de calificare.
+Scrie ghidurile astfel încât să fie valabile între rulări. Arată ce s-a verificat și trimite la dovada originală din proiectul responsabil.
 
-Rulează întâi `git diff --check` în fiecare checkout. Aplică regulile J0 de structură, proză, diagrame și legături, apoi verifică afirmațiile afectate în proiectele responsabile. Verificarea Atlas are perimetru editorial, iar execuția aplicațiilor are loc în proiectele indicate. [Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
+Verifică dacă cititorul poate urmări ușor textul, diagramele și legăturile. Confirmă fiecare afirmație în proiectul care deține dovada. [Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md)
 
 ## Model comun de testare
 
@@ -97,7 +97,7 @@ RAG recuperează contextul proiectului cu citări. LangGraph poate consemna star
 
 | Proiect | Ce produce fluxul | Cine decide acceptanța |
 | --- | --- | --- |
-| ATF TypeScript | Checkpointul leagă citările Git și dovezile. Reluarea revalidează intrările și returnează rezultatul verificatorului nativ. | Verificatorul nativ furnizează `PASS` sau `BLOCKED`. [Contractul RAG și al revizuirii](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
+| ATF TypeScript | Revizuirea păstrează sursele și dovezile consultate. Le verifică din nou la reluare. | Verificatorul proiectului decide dacă dovada se califică. [Ghidul RAG și al revizuirii](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
 | Whist Lab | Pilotul opțional compară traseele. Recuperarea opțională a verdictului coordonează etapele existente de admitere și evaluare după validarea rulării și a recepțiilor. | Runnerul nativ execută testele, iar evaluatorul calculează dacă ediția este pregătită. Echipa decide promovarea. [Orchestrarea Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) |
 | Chess Lab | Pilotul reconciliază planul JVM ordonat și receipt-urile. `RECEIPTS_MATCHED` descrie reconcilierea consultativă. | `ReleaseGate` deține calificarea și publicarea. [Pilotul LangGraph Chess](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
 
@@ -124,12 +124,12 @@ Un checkpoint consemnează ce se poate relua. Fiecare proiect revalidează dovez
 | Observație la reluare | Decizie |
 | --- | --- |
 | Whist are intrări identice și o recepție de etapă admisă | Păstrează recepția. Recuperarea opțională rulează etapele existente care nu au dovezi acceptate. [Ghidul Whist de execuție](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/README.md#pe-scurt) |
-| O recepție planificată lipsește încă în Chess | Pilotul poate afișa `PENDING` cu valoarea de ieșire 0. Completează selecția lipsă și reia cu aceleași intrări fixate. |
+| O verificare planificată încă lipsește în Chess | Rezultatul rămâne în așteptare. Completează verificarea lipsă și reia analiza cu aceleași condiții. |
 | O recepție deja înregistrată în Chess a fost modificată sau ștearsă | Pilotul o marchează invalidă. Pentru înlocuire pornește un plan și o rulare noi. Un checkpoint reconciliat rămâne consultativ. [Instrumentele de release Chess](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
 
 ## Dovezi și responsabili
 
-Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selecția, mediul și identitatea rulării. Pentru un release, verifică și artefactul testat împreună cu hash-ul lui.
+Pornește de la rezultatul runnerului. Deschide raportul ca să vezi ce teste au rulat, în ce condiții și cu ce rezultat. Pentru o ediție publicată, urmează dovada asociată ei.
 
 | Dovadă | Ce stabilește |
 | --- | --- |
@@ -142,8 +142,8 @@ Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selec
 <details>
 <summary>Legendă — de la ediția publicată la rezultatul observat</summary>
 
-- **Indexul ediției** identifică artefactul calificat și hash-ul.
-- **Recepția rulării** leagă revizia sursei, selecția exactă și rezultatul original de calificare.
+- **Indexul ediției** arată ce versiune a fost verificată.
+- **Rezultatul rulării** arată ce cazuri au fost verificate și ce verdict au primit.
 - **Extent** prezintă comparațiile și capturile pe care cititorul le poate verifica față de rezultatul nativ.
 
 </details>
@@ -153,8 +153,8 @@ Citește rezultatul nativ înaintea prezentării. Confruntă commitul Git, selec
 | Întrebare | Verificare |
 | --- | --- |
 | Au rulat verificările cerute? | Compară identificatorii cazurilor cerute și executate. Consemnează blocajele și omisiunile împreună cu motivul. |
-| Raportul reprezintă acea rulare? | Confruntă recepția, hash-ul raportului și rezultatele cazurilor. Deschide HTML-ul publicat și verifică accesul la comparații, detalii și capturile originale promise. [Auditul unui motor J8](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
-| Artefactul publicat este cel calificat? | Urmează indexul de release până la artefactul și recepția exacte. Confirmă hash-ul, platforma și varianta pentru care s-a consemnat rezultatul. |
+| Raportul explică rularea? | Compară verdictele cu rezultatul runnerului. Urmărește comparațiile, detaliile pliabile și capturile originale. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
+| Ce acoperă dovada ediției publicate? | Urmează indexul până la rezultatul pentru ediția, platforma și varianta pe care le verifici. |
 
 Reconstruirea raportului păstrează identitatea execuției originale. Numără o singură dată cazul care apare în mai multe prezentări ale aceleiași rulări. Înregistrează explicit eșecurile, blocajele și verificările nerulate.
 
