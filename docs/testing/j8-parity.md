@@ -1,24 +1,23 @@
 # Paritatea Shop în ATF
 
-Java J8 definește cele șase scenarii Practice Shop. C#, TypeScript și Python rulează aceeași selecție pe Playwright și Selenium.
+Comparația folosește Java J8 ca reper pentru comportamentul urmărit în fiecare scenariu Shop.
 
 ```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Cum se verifică aceeași selecție Shop cu două motoare
-    accDescr: Java J8 furnizează scenariile. Playwright și Selenium rulează aceeași selecție și produc rezultate proprii.
-    J8["Reperul Java J8"] --> Cazuri["Șase scenarii Shop"]
-    Cazuri --> Playwright["Playwright"]
-    Cazuri --> Selenium["Selenium"]
-    Playwright --> Dovezi["Dovezile proiectelor"]
-    Selenium --> Dovezi
+    accTitle: Aceeași selecție Shop pe două motoare
+    accDescr: Java J8 furnizează șase scenarii. Fiecare motor rulează selecția separat și produce dovezi proprii.
+    Cases["J8 · 6 scenarii"] -->|rulează pe| Playwright["Playwright"]
+    Cases -->|rulează pe| Selenium["Selenium"]
+    Playwright -->|produce| Results["Dovezi"]
+    Selenium -->|produce| Results
 ```
 
 <details>
 <summary>Legendă — cum se citește comparația</summary>
 
-- **Reperul** stabilește ce comportament așteptăm în fiecare scenariu.
-- **Playwright și Selenium** acoperă aceeași selecție prin rulări separate.
-- **Dovezile** leagă fiecare rezultat de raportul publicat de proiect.
+- **Reperul** fixează comportamentul așteptat înainte de rulare.
+- **Rezultatele celor două motoare** se citesc separat. Linkul din fiecare rând duce la rapoartele originale ale proiectului.
 
 </details>
 
@@ -40,7 +39,7 @@ Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit
 | TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
 | Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
 
-Verificarea sursei a confirmat fiecare pereche de rulări. Rapoartele păstrează dovada proprie fiecărui ecosistem, de la raportul comun NUnit și ieșirea originală Node până la timpii de eliberare din pytest.
+Verificarea sursei a confirmat pentru fiecare rulare publicată intrările executabile care au produs-o.
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>
@@ -58,11 +57,11 @@ Verificarea sursei a confirmat fiecare pereche de rulări. Rapoartele păstreaz�
 
 ## Păstrăm contractul între limbaje
 
-Java J8 stabilește scenariul, rezultatul așteptat și observațiile API relevante. Portul C# exprimă aceleași garanții în NUnit, TypeScript folosește runnerul Node, iar Python folosește pytest. Fiecare proiect păstrează rularea și raportarea nativă pentru ambele motoare de browser. [Paritatea de rulare și raportare](j8-runner-parity.md#evaluare)
+Pentru fiecare scenariu, comparăm precondițiile, rezultatul așteptat stabilit independent și schimburile API pe care scenariul le urmărește. Fiecare port poate exprima verificările în felul firesc limbajului său, cu aceleași observații.
 
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>
 <a id="arhitectură-și-guvernanță"></a>
 <a id="dovezi-păstrate-și-acceptare"></a>
 
-[Note pentru runner, raportare și guvernanță](j8-runner-parity.md#evaluare) · [Strategia de testare Atlas](README.md)
+[Note pentru runner, raportare și guvernanță](j8-runner-parity.md#evaluare) · [Shop pe harta proiectelor](../../README.md#automatizare)

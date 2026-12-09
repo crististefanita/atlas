@@ -55,21 +55,19 @@ Java J8 este reperul funcțional. [Compară scenariile și rezultatele Shop](doc
 ## Matrice, strategii și dovezi de testare
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: De la comportamentul aflat în risc la rezultatul original
-    accDescr: Strategia stabilește proba, matricea indică verificările aplicabile, iar catalogul duce la rezultatul rulării native. LangGraph poate propune o selecție.
-    Risk["Comportament în risc"] --> Strategy["Strategie"]
-    Strategy -->|stabilește proba| Matrix["Matrice de teste"]
-    Matrix -->|indică| Run["Verificare nativă"]
-    Run -->|dovada apare în| Evidence["Catalog de dovezi"]
-    Review["LangGraph"] -.->|propune o selecție| Matrix
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Cum duce matricea la dovadă
+    accDescr: Strategia pornește de la comportamentul aflat în risc. Matricea indică probele native care produc dovezi, iar catalogul trimite la rularea originală. LangGraph poate propune o selecție.
+    Strategy["Strategie"] -->|orientează| Matrix["Matrice"]
+    Matrix -->|prin rulare| Catalog["Dovezi"]
+    Review["LangGraph"] -.->|propune| Matrix
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
 
 <details>
-<summary>Index pe proiecte — matrice, strategii și dovezi</summary>
+<summary>Legendă — matrice, strategii și dovezi pe proiect</summary>
 
 | Proiect | Matrice de teste | Strategie de testare | Dovezi |
 | --- | --- | --- | --- |
@@ -93,28 +91,30 @@ flowchart TB
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
 <a id="rag-și-calificarea-livrării"></a>
-
-## RAG, LangGraph și guvernanța comună
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: Contextul citat, verificările executabile și decizia de acceptare
-    accDescr: LangGraph folosește ghidurile regăsite prin RAG pentru a semnala întrebări deschise. Rezultatul nativ și controalele comune intră în verificările proiectului. Proiectul ia decizia de acceptare.
-    RAG["RAG · surse citate"] --> Review["LangGraph"]
-    Review -.->|semnalează lipsuri| Decision["Decizia proiectului"]
-    Native["Dovezi native"] --> Checks["Verificări locale"]
-    Libraries["Controale J0"] --> Checks
-    Checks -->|politică locală| Decision
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
-```
-
 <a id="publication-references"></a>
 <a id="platforma-atf"></a>
 <a id="reutilizare"></a>
 <a id="verificare"></a>
 <a id="biblioteci-comune-și-guvernanță-executabilă"></a>
+
+## RAG, LangGraph și guvernanța comună
+
+Proiectul aplică propria politică dovezilor. RAG regăsește ghidurile cu citări, iar LangGraph poate semnala lipsuri în revizuire.
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Cum ajunge dovada la decizia proiectului
+    accDescr: Dovezile native și controalele J0 susțin verificarea locală. RAG regăsește ghidurile cu citări, iar LangGraph semnalează lipsuri. Proiectul ia decizia de acceptare.
+    Evidence["Dovadă nativă"] -->|intră în| Checks["Verificare"]
+    Library["Controale J0"] -->|sprijină| Checks
+    Checks -->|susține| Decision["Decizie"]
+    Review["RAG · LangGraph"] -.->|orientează| Decision
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
+```
+
+
 
 <details>
 <summary>Legendă — verificări executabile și politică locală</summary>
@@ -175,17 +175,13 @@ Urmărește cum o observație devine o probă de componentă și susține o deci
 <a id="contextul"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":6,"diagramPadding":10}}}%%
-flowchart TB
-    accTitle: Cum pregătește o schimbare verificată următoarea revizuire
-    accDescr: Contextul citat ajută la plasarea schimbării în componenta care o deține. O probă țintită susține decizia, iar ghidul componentei o păstrează pentru următoarea revizuire. LangGraph poate regăsi contextul.
-    Context["Context citat"] -->|orientează| Design["Proiectare după responsabilități"]
-    Design -->|se verifică prin| Proof["Probă țintită"]
-    Proof -->|informează| Guide["Ghidul componentei"]
-    Guide -->|sprijină următoarea revizuire| Context
-    Review["RAG · LangGraph"] -.->|regăsește| Context
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Ce lasă o schimbare verificată următoarei revizuiri
+    accDescr: Contextul citat orientează proiectarea. O probă țintită susține ce consemnăm în ghidul componentei. RAG și LangGraph pot regăsi informația în altă revizuire.
+    Context["Context citat"] -->|orientează| Design["Proiectare"]
+    Design -->|după probă| Guide["Ghidul regulii"]
+    Guide -.->|prin RAG| Context
 ```
 
 <details>
