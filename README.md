@@ -166,6 +166,8 @@ J8 verifică biblioteca pe care o încarcă și aplică politica proprie. [Integ
 
 ## Laboratoare de arhitectură
 
+Whist, Rentz și Chess sunt jocuri dezvoltate cu sprijinul AI. Prin ele punem în practică [filozofia noastră de inginerie](#philosophy) și arătăm cum refolosim componente și verificăm aceleași reguli pe platforme diferite.
+
 [Strategii și dovezi de livrare](#test-levels)
 
 | Laborator | Limită de arhitectură | Joacă | Verificare |
