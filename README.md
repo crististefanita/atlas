@@ -165,6 +165,8 @@ J8 verifies the publication it loads and applies its own policy. [J8 library int
 
 ## Architecture labs
 
+Whist, Rentz and Chess are games developed with AI assistance. They put our [engineering philosophy](#philosophy) into practice by showing how we reuse components and verify the same rules across platforms.
+
 [Test strategies and release evidence](#test-levels)
 
 | Lab | Boundary | Play | Verification workflow |
