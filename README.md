@@ -162,6 +162,32 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
+În dezvoltarea asistată de AI, proiectăm cu aceeași grijă implementarea și verificarea ei. O decizie trebuie să poată fi urmărită până la regula aprobată, verdictul nativ și dovada din rularea respectivă.
+
+<a id="engineering-test-changes"></a>
+
+### Cum protejăm criteriul de acceptare
+
+Proiectul deține criteriul de acceptare. O propunere care schimbă un test protejat trece prin aprobarea și verificarea stabilite de proiect.
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Revizuirea unei schimbări de test protejate
+    accDescr: Schimbarea unui test protejat cere un control eligibil al proiectului. Domeniul aprobat stabilește proba nativă. O schimbare respinsă revine la revizuire.
+    Change["Schimbare de test"] -->|cere| Control{"Control eligibil?"}
+    Control -->|admis| Proof["Probă nativă"]
+    Control -->|respins| Review["Revizuire"]
+```
+
+<details>
+<summary>Legendă — aprobarea și dovada schimbării</summary>
+
+- **Controlul urmărește schimbarea concretă.** `TestChangeGate` cere un singur control în termen pentru baza revizuită și calea exactă. Ștergerea unui test protejat cere permisiune explicită. [Controlul J0](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java)
+- **Registrul leagă aprobarea de dovadă.** J8 păstrează refuzul așteptat cu aprobarea retrasă și rezultatul nativ după restabilirea ei. Responsabilul de guvernanță verifică ambele rezultate înainte de a închide revizuirea. [Registrul J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
+
+</details>
+
 <a id="engineering-context"></a>
 <a id="contextul"></a>
 <a id="guvernanță-și-reutilizare"></a>
@@ -169,30 +195,30 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ### Cum susținem o concluzie
 
-Regula stă lângă proiectul care o deține. Proba o confruntă cu ce observăm, iar ghidul păstrează concluzia și drumul înapoi la surse.
+Contractul spune ce comportament așteptăm. Runnerul nativ consemnează verdictul, iar politica proiectului stabilește dacă dovada susține calificarea.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Cum ajungem de la regulă la concluzie
-    accDescr: Contractul proiectului fixează rezultatul așteptat. Proba produce o observație. Ghidul păstrează concluzia în domeniul verificat, împreună cu trimiterile la regulă și probă.
+    accTitle: De la observație la decizia proiectului
+    accDescr: Contractul fixează rezultatul așteptat, iar proba produce o observație. Verdictul nativ rezultă din compararea lor. Decizia se sprijină pe dovada admisă conform politicii proiectului.
     Contract["Contract"] -->|fixează| Expected["Așteptat"]
     Test["Probă"] -->|produce| Observed["Observat"]
-    Expected -->|criteriu| Decision["Concluzie"]
-    Observed -->|fapt| Decision
-    Decision -->|susține| Guide["Ghid"]
+    Expected -->|criteriu| Verdict["Verdict nativ"]
+    Observed -->|fapt| Verdict
+    Verdict -->|dovadă admisă| Decision["Decizie"]
 ```
 
 <details>
-<summary>Legendă — unde păstrăm regula și ce verificăm</summary>
+<summary>Legendă — de la regula comună la dovada admisă</summary>
 
 | Zonă | Model | Ce păstrăm |
 | --- | --- | --- |
 | Cod | Porturi și adaptoare | În J1, acțiunile comune întorc observații. Shop și AutoEx păstrează regula care le dă sens. [J1, de la observație la verdict](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) |
-| Teste | Oracol independent | Porturile Shop păstrează aceeași așteptare. În Whist, un loc deplasat verifică dacă oracolul detectează regresia. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) · [Probele mesei Whist](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) |
+| Teste | Oracol independent | În Shop, așteptarea funcțională rămâne aceeași între limbaje și runnere native. În Whist, un loc deplasat verifică dacă oracolul detectează regresia. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) · [Probele mesei Whist](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) |
 | Documentație | Documentație ca cod | J3 verifică matricea față de declarațiile Maven și JDK. Controlul semnalează abaterile dintre ghid și configurația de build. [Verificările J3](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/README.md#shared-documentation-governance) |
 
-Alegem proba după ce trebuie observat. În C# Selenium, o pagină locală blocată face vizibilă excepția la expirarea limitei de timp pentru încărcare. [Proba C# Selenium](docs/testing/j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+Calificarea cere dovezi din rularea originală și din scenariul verificat. Testele de guvernanță C# resping un raport HTML modificat, un rezultat nativ din altă rulare sau o observație API împrumutată din alt scenariu. [Testele de admitere a dovezilor în C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-governance/src/test/NativeRunEvidenceTests.cs)
 
 </details>
 
@@ -223,8 +249,9 @@ flowchart LR
 **Săgeata întreruptă** indică aportul consultativ al RAG și LangGraph. Proiectul verifică valabilitatea dovezii.
 
 - **Citarea ancorează afirmația.** În ATF AI, comportamentul citit are o sursă. Comportamentul observat la execuție păstrează și identitatea testului executat, cu verdictul său. [Sursa și dovada în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes)
-- **Verdictul aparține rulării.** În Shop, rezultatul nativ consemnează verdictul. Extent explică observațiile aceleiași rulări. [Dovezile runnerului Shop](docs/testing/j8-runner-parity.md)
-- **La reluare, verificăm din nou.** TypeScript confruntă sursa și inventarul dovezilor înainte și după proba nativă. [Reluarea în TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională)
+- **Orchestrarea păstrează verdictul nativ.** TypeScript regăsește sursele prin potrivirea termenilor. Fluxul LangGraph aduce citările, apoi invocă proba nativă. Reluarea compară sursa și inventarul dovezilor înainte și după execuție. [Fluxul TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/src/index.ts)
 - **Reutilizarea depinde de intrări.** Pentru o schimbare limitată la Markdown din `docs/`, Rentz verifică recipisa originală și intrările Gradle. Dacă intrările coincid, păstrează XML-ul JVM. Dacă diferă, Gradle rulează din nou testele. [Reutilizarea în Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
 </details>
+
+**Ce merită măsurat.** Urmărim o schimbare asistată de AI de la propunere la calificare. Evaluăm relevanța surselor regăsite, măsurăm efortul revizuirii și verificăm dacă altcineva poate reproduce rezultatul.
