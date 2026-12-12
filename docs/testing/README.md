@@ -8,11 +8,13 @@ Ghidul arată cum alegem nivelul de testare, reluăm o calificare sau audităm d
 
 ## Verificări Atlas
 
-Leagă matricea proiectului responsabil pentru selecție, strategia lui pentru perimetru și acceptare, apoi catalogul pentru rezultatul original. Când destinația este un inventar sau un ghid de execuție, numește-o ca atare și consemnează golurile de trasabilitate în [feedbackul documentației](#feedback-pentru-documentația-atf).
+Leagă matricea proiectului responsabil pentru selecție, strategia pentru perimetru și acceptare, iar catalogul pentru rezultatul original. Pentru o schimbare protejată, leagă registrul care indică proba cerută.
+
+Numește inventarele și ghidurile de execuție după rolul lor. Consemnează golurile de trasabilitate în [feedbackul documentației](#feedback-pentru-documentația-atf).
 
 | Când se schimbă Atlas | Verificare minimă | Acceptare |
 | --- | --- | --- |
-| Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile afectate fără autentificare. | Linkul duce la matricea, politica, catalogul sau rularea numită. Folosește ramura proiectului pentru ghidurile curente și revizia care a produs dovezile istorice. |
+| Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile afectate fără autentificare. | Linkul duce la matricea, strategia, sursa dovezii sau registrul numit. Folosește ramura proiectului pentru ghidurile curente și revizia care a produs dovezile istorice. |
 | Se schimbă o dependență sau o afirmație despre teste | Citește ghidurile curente, configurația de build și testele relevante din proiectul responsabil. | Textul identifică responsabilul, perimetrul verificat și precondițiile care influențează rezultatul. |
 | Se schimbă o diagramă sau o ediție lingvistică | Compară relațiile dintre noduri, destinațiile și legenda în cele două ediții. Verifică lectura pe ecran îngust. | Diagrama și legenda transmit aceleași relații. Cititorul poate urmări explicația cu diagrama pliată. |
 | Se schimbă scenariile Shop sau dovezile | Compară ce verifică fiecare runner cu reperul Java. | Actualizează rezultatele și legăturile din [comparația J8](j8-parity.md#latest-qualification). |
