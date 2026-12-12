@@ -153,8 +153,6 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 **Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
 
-Atlas leagă toate trei de un rezultat de test auditabil. Oamenii și agenții AI pot urmări aceleași referințe de la comportamentul dorit până la sursa rulării, cazurile executate și verdictul nativ.
-
 <a id="engineering-context"></a>
 <a id="contextul"></a>
 <a id="ce-învățăm-din-proiecte"></a>
@@ -168,23 +166,24 @@ Atlas leagă toate trei de un rezultat de test auditabil. Oamenii și agenții A
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: De la feedback la dovadă auditabilă și context reutilizabil
-    accDescr: Feedbackul arată ce trebuie investigat. Codul, documentația și testele definesc cadrul probei. Rezultatul auditabil susține decizia, iar ghidul păstrează regula, dovada și domeniul ei pentru revizuirile viitoare.
-    Feedback["Feedback"] -->|cere| Check["Probă"]
-    Contract["Cod · Ghid · Teste"] -->|delimitează| Check
-    Check -->|dovadă| Decision["Decizie"]
-    Decision -->|intră în| Context["Context<br/>reutilizabil"]
-    classDef retained fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context retained
+    accTitle: Codul, documentația și testele duc la o dovadă comună
+    accDescr: Controalele executabile confruntă cerințele și selecțiile documentate cu sursa sau configurația de build. Proba nativă verifică comportamentul așteptat. Omul și agentul AI verifică aceeași dovadă urmărind sursa și rezultatul original.
+    Inputs["Cod<br/>Documentație<br/>Teste"] -->|declarații| Align["Control<br/>de aliniere"]
+    Inputs -->|așteptări| Run["Probă<br/>nativă"]
+    Align -->|constatări| Evidence["Dovadă auditabilă<br/>Sursă · cazuri<br/>Verdict"]
+    Run -->|verdict| Evidence
+    Evidence -->|verificată de| Person["Om"]
+    Evidence -->|verificată de| Agent["Agent AI"]
+    classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Evidence audit
 ```
 
 <details>
-<summary>Legendă — ce stabilește fiecare pas</summary>
+<summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Feedback.** Descriem observația și ce ar demonstra că problema a fost rezolvată.
-- **Probă.** Pornim de la așteptarea din contract și alegem cel mai restrâns test care poate observa comportamentul vizat. Rezultatul auditabil identifică sursa rulării, selecția executată, condițiile și verdictul nativ.
-- **Decizie.** Proiectul decide dacă dovada susține concluzia. Schimbarea unui test protejat cere aprobare explicită.
-- **Context.** Ghidul păstrează regula, motivul deciziei și ce a stabilit proba. Controalele executabile ale documentației confruntă cerințele și selecțiile descrise cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- **Aliniere.** Confruntăm cerințele și selecțiile din ghid cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- **Probă nativă.** Comparăm comportamentul observat cu așteptarea din contract.
+- **Dovadă auditabilă.** Păstrăm sursa, selecția executată, condițiile și rezultatul nativ, ca omul și agentul AI să poată verifica afirmația.
 
 </details>
 
