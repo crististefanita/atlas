@@ -59,7 +59,9 @@ Each result applies to the source recorded with that run. Use the evidence from 
 
 ## Keep the contract stable across runtimes
 
-For each scenario, compare the preconditions, the independent expected result and the API observations that the scenario calls for. An engine or port can express the checks in its own idioms while preserving those observations.
+When a scenario changes, compare its preconditions, independent expectation and required UI or API observations with the [Java Shop contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md). Then reconcile the selected cases with the native result for each engine.
+
+Preserve the observations with the native idioms of each runtime. Keep the verified rule with the project that owns it. [Verify a change across code, tests and guides](README.md#contract-continuity)
 
 <a id="initial-review"></a>
 <a id="scores-by-axis"></a>

@@ -106,27 +106,20 @@ flowchart LR
 
 </details>
 
-[Choose the test level](docs/testing/README.md#shared-test-model)
+<details>
+<summary>Shared libraries and local policy</summary>
+
+- [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) defines ports and contracts that the project connects to its own adapters and configuration.
+- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) evaluates protected changes from the project’s path profile and review controls.
+- [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes observations and verdicts supplied by the consumer in Extent.
+
+J8 verifies the publication it loads and applies its own policy. [J8 library integration](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy)
+
+</details>
 
 <a id="resumable-langgraph-review"></a>
 <a id="evidence-contract"></a>
 <a id="from-source-to-verifiable-evidence"></a>
-
-<details>
-<summary>Shared libraries and advisory review</summary>
-
-- [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) — Contracts and ports → Adapters and settings.
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) — Executable controls → Rules and thresholds.
-- [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) — Reports in Extent → Assertions and verdict.
-
-J0 qualifies and publishes the libraries. J8 checks the package it loads and runs the controls selected by its own policy. [Shared library and local policy in J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy)
-
-ATF AI keeps the cited source with a claim about behavior. A claim about execution also needs the identity of the case that ran. [How ATF AI traces behavior](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes)
-
-[Resuming a qualification run](docs/testing/README.md#resume-a-qualification-run)
-
-</details>
-
 <a id="status"></a>
 <a id="indicators"></a>
 <a id="lectii"></a>
@@ -135,7 +128,7 @@ ATF AI keeps the cited source with a claim about behavior. A claim about executi
 <a id="infrastructure-for-ai-assisted-verification"></a>
 <a id="from-idea-to-a-verified-atf-change"></a>
 
-See how a reported symptom becomes a component check and a decision. [From idea to a verified ATF change](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change)
+[Choose a check](docs/testing/README.md#shared-test-model) · [Verify a change](docs/testing/README.md#contract-continuity) · [Resume qualification](docs/testing/README.md#resume-a-qualification-run)
 
 <a id="release-evidence"></a>
 <a id="dovezile-de-release"></a>
@@ -162,20 +155,23 @@ See how a reported symptom becomes a component check and a decision. [From idea 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: What a verified change leaves for the next review
-    accDescr: Cited context guides design. A focused check supports what is documented with the component. RAG and LangGraph can find that knowledge in a later review.
-    Context["Cited context"] -->|guides| Design["Design"]
-    Design -->|once tested| Guide["Owner’s guide"]
-    Guide -.->|via RAG| Context
+    accTitle: How one change informs the next review
+    accDescr: A native check exercises the code contract. Its result supports the owner’s guide. A later review can reuse that guidance together with the source and evidence it cites.
+    Code["Contract"] -->|tested by| Tests["Native check"]
+    Tests -->|supports| Guide["Guide"]
+    Guide -.->|cited in| Context["Next review"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Context advisory
 ```
 
 <details>
-<summary>Legend — three practices from the projects</summary>
+<summary>Legend — patterns used in the projects</summary>
 
-| Practice | How it works |
-| --- | --- |
-| <a id="resume-a-review"></a>Reuse context with its source | Carry the cited rule and the conditions of the original evidence into the next review. When the source, test data or selection changes, check which conclusions still apply. [Resuming a review in ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
-| <a id="governance-and-reuse"></a>Design around ownership | In J1, two applications use the same browser actions. The actions return observations, and each application interprets them against its own rules. [J1 from observation to verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) |
-| <a id="learning-and-authority"></a>Put the lesson where it will be used | Keep the verified rule and the reason for the decision with the component’s guide. That gives the next reviewer a criterion to check against a new observation. |
+| Area | Pattern | Where it is used |
+| --- | --- | --- |
+| <a id="governance-and-reuse"></a>Code | Ports and adapters | In J1, shared actions return observations. Shop and AutoEx apply their own rules. [J1 from observation to verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) |
+| Tests | Contract tests | The Shop ports retain the preconditions, independent expectation and observations required by Java. [Shop contract](docs/testing/j8-parity.md#observable-rules) |
+| <a id="learning-and-authority"></a>Documentation | Docs as code | J3 checks its test matrix against Maven and JDK declarations. [J3 executable documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) |
+| <a id="resume-a-review"></a>Context | Cited RAG and checkpoints | ATF AI binds a claim to its source and to the executed case when it claims a run. TypeScript rechecks the source and evidence inventory on replay. [Source and evidence in ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) · [Replay in ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
 
 </details>

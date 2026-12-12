@@ -4,7 +4,7 @@
 
 Choose a check, resume a qualification, or trace a published edition to its evidence.
 
-[Project index](../../README.md#testing-and-governance) · [Test model](#shared-test-model) · [Examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence](#evidence-and-owners) · [Atlas checks](#atlas-checks)
+[Project index](../../README.md#testing-and-governance) · [Test model](#shared-test-model) · [Verify a change](#contract-continuity) · [Examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence](#evidence-and-owners)
 
 ## Atlas checks
 
@@ -18,6 +18,22 @@ Use the [project index](../../README.md#testing-and-governance) to find the matr
 | The Shop selection or evidence changes | Compare the expected behavior with the Java reference. | The [J8 review](j8-parity.md#latest-qualification) points to the matching results. |
 
 [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
+
+<a id="contract-continuity"></a>
+
+### Keep code, tests and guides in sync
+
+Follow the affected contract through the implementation, the selected check and the owner’s guide.
+
+| What changes | What to recheck | What to update |
+| --- | --- | --- |
+| Contract or build declaration | Run the focused check for the changed behavior. J3 also compares its matrix with Maven and JDK declarations. [J3 documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) | Keep the guide aligned with the actual behavior, build declaration and selection. |
+| Protected test or selector | Find the eligible control for the reviewed base and path. Run the native selection required by the owner. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Link the change to its original result and record the control in the project register. |
+| Evidence or context for reuse | Check the scope and producing source again. TypeScript replay verifies the source and evidence inventory before and after the native check. [TypeScript replay](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Retain the source citation, the result that supports the claim and the conditions for reuse. |
+
+After a Markdown-only change under `docs/`, Rentz verifies the original receipt and compares Gradle inputs before reusing the JVM XML. Gradle reruns the tests when its inputs differ. [Rentz editorial reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
+
+[Worked example — C# Selenium page-load timeout](j8-runner-parity.md#from-idea-to-a-verified-atf-change)
 
 ## Shared test model
 

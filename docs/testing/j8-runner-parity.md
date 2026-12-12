@@ -6,17 +6,19 @@ Shop evidence qualifies when the native result belongs to the reviewed selection
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: How Shop evidence is reconciled
-    accDescr: The project matches the selected native cases to the Extent report. Agreement on run, selection and outcomes supports publication.
+    accDescr: The project matches the selected native cases to the Extent report. The run receipt identifies the producing source and binds the retained files.
     Native["Native result"] -->|checked in| Match["Comparison"]
     Extent["Extent"] -->|checked in| Match
+    Receipt["Run receipt"] -->|binds the source| Match
     Match -->|qualifies| Catalog["Catalog"]
 ```
 
 <details>
 <summary>Legend — what has to agree</summary>
 
-- **Native result** establishes the run, executed case identities, outcomes and lifecycle status. Compare it with the requested selection and the source that produced it.
+- **Native result** identifies the executed cases and their verdicts. Compare it with the requested selection.
 - **Extent** adds the comparisons and captures. The project matches them to the native cases before admitting the report to the catalog.
+- **Run receipt** ties the producing source to the evidence inventory. The lifecycle record describes browser startup and release.
 
 </details>
 
