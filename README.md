@@ -28,40 +28,11 @@ The map connects the Shop ports and Java frameworks to the libraries they use.
 - **Solid arrows** show use of [atf_j0](#platforma-atf). Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
 - **Dashed arrow** links the ports to the [Shop scenario reference](#automatizare).
 
-<details>
-<summary>ATF J0 · Shared libraries</summary>
-
-Publishes reusable testing, reporting and governance libraries. [J0 README](https://github.com/crististefanita/atf_j0/blob/main/README.md)
-
-</details>
-
-<details>
-<summary>ATF AI · UI and API testing</summary>
-
-Composes browser and API checks with separate contracts, adapters and evidence. [ATF AI README](https://github.com/crististefanita/ATF_AI/blob/main/README.md)
-
-</details>
-
-<details>
-<summary>ATF J1 · Shop and AutoEx</summary>
-
-Verifies the two applications through their own browser and API suites. [J1 README](https://github.com/crististefanita/atf_j1/blob/main/README.md)
-
-</details>
-
-<details>
-<summary>ATF J2 · Eventuate</summary>
-
-Checks Eventuate contracts in MOCK, embedded H2 and opt-in LIVE. [J2 README](https://github.com/crististefanita/atf_j2/blob/main/README.md)
-
-</details>
-
-<details>
-<summary>ATF J3 · Speech</summary>
-
-Transcribes English audio locally. [Speech README](https://github.com/crististefanita/atf_j3/blob/main/README.md)
-
-</details>
+- **ATF J0 · Shared libraries** — Publishes reusable testing, reporting and governance libraries. [J0 README](https://github.com/crististefanita/atf_j0/blob/main/README.md)
+- **ATF AI · UI and API testing** — Composes browser and API checks with separate contracts, adapters and evidence. [ATF AI README](https://github.com/crististefanita/ATF_AI/blob/main/README.md)
+- **ATF J1 · Shop and AutoEx** — Verifies the two applications through their own browser and API suites. [J1 README](https://github.com/crististefanita/atf_j1/blob/main/README.md)
+- **ATF J2 · Eventuate** — Checks Eventuate contracts in MOCK, embedded H2 and opt-in LIVE. [J2 README](https://github.com/crististefanita/atf_j2/blob/main/README.md)
+- **ATF J3 · Speech** — Transcribes English audio locally. [Speech README](https://github.com/crististefanita/atf_j3/blob/main/README.md)
 
 </details>
 
