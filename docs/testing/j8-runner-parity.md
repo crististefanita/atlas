@@ -62,7 +62,7 @@ Notele sintetizează rezultatele [lotului calificat](j8-parity.md#lot-calificat)
 | Revizuire | Ce a arătat verificarea |
 | --- | --- |
 | Observație | În C# Selenium, expirarea apelului HTTP putea ascunde timeout-ul de navigare dat de ChromeDriver. |
-| Probă locală | Cu o pagină locală blocată, NUnit a primit eroarea nativă de navigare după separarea celor două limite. |
+| Probă de componentă | O pagină locală ține conexiunea deschisă fără să răspundă. NUnit confirmă că Selenium returnează timeout-ul nativ de navigare. [Dovada NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page) |
 | Limita dovezii | Cauza întârzierii paginii din rularea inițială a rămas neconfirmată. |
 
 </details>
