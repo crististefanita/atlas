@@ -27,13 +27,11 @@ Follow the affected contract through the implementation, the selected check and 
 
 | What changes | What to recheck | What to update |
 | --- | --- | --- |
-| Contract or build declaration | Run the focused check for the changed behavior. J3 also compares its matrix with Maven and JDK declarations. [J3 documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) | Keep the guide aligned with the actual behavior, build declaration and selection. |
+| Contract or build declaration | Run the focused check for the changed behavior. Compare the documented selections and requirements with the build configuration. | Keep the guide aligned with the actual behavior, configuration and selection. |
 | Protected test or selector | Find the eligible control for the reviewed base and path. Run the native selection required by the owner. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Link the change to its original result and record the control in the project register. |
-| Evidence or context for reuse | Check the scope and producing source again. TypeScript replay verifies the source and evidence inventory before and after the native check. [TypeScript replay](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) | Retain the source citation, the result that supports the claim and the conditions for reuse. |
+| Evidence or context for reuse | Identify the source, executed selection and result. Compare the prior inputs with those for the change under review. | Retain the source citation, native result and reuse conditions. |
 
-After a Markdown-only change under `docs/`, Rentz verifies the original receipt and compares Gradle inputs before reusing the JVM XML. Gradle reruns the tests when its inputs differ. [Rentz editorial reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
-
-[Worked example — C# Selenium page-load timeout](j8-runner-parity.md#from-idea-to-a-verified-atf-change)
+[When evidence can be reused](../../README.md#engineering-reuse) · [Worked example — C# Selenium page-load timeout](j8-runner-parity.md#from-idea-to-a-verified-atf-change)
 
 ## Shared test model
 

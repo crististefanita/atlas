@@ -181,27 +181,67 @@ J8 verifies the publication it loads and applies its own policy. [J8 library int
 
 <a id="engineering-context"></a>
 <a id="context"></a>
+<a id="governance-and-reuse"></a>
+<a id="engineering-observation"></a>
+
+### How we support a conclusion
+
+Keep the rule with the project that owns it. A check compares it with what we observe, and the guide records the conclusion and the way back to its sources.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: How one change informs the next review
-    accDescr: A native check exercises the code contract. Its result supports the owner’s guide. A later review can reuse that guidance together with the source and evidence it cites.
-    Code["Contract"] -->|tested by| Tests["Native check"]
-    Tests -->|supports| Guide["Guide"]
-    Guide -.->|cited in| Context["Next review"]
+    accTitle: From the contract to a supported conclusion
+    accDescr: The project contract defines the expected result. The check yields an observation. The guide records the conclusion within the tested scope and points to the rule and check.
+    Contract["Contract"] -->|defines| Expected["Expected"]
+    Test["Check"] -->|yields| Observed["Observed"]
+    Expected -->|criterion| Decision["Conclusion"]
+    Observed -->|finding| Decision
+    Decision -->|supports| Guide["Guide"]
+```
+
+<details>
+<summary>Legend — where the rule lives and what the check establishes</summary>
+
+| Area | Pattern | What we retain |
+| --- | --- | --- |
+| Code | Ports and adapters | In J1, shared actions return observations. Shop and AutoEx own the rules that give them meaning. [J1 observation and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) |
+| Tests | Independent oracle | The Shop ports keep the same expectation. In Whist, a displaced seat checks that the oracle catches the regression. [Shop contract](docs/testing/j8-parity.md#observable-rules) · [Whist table checks](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) |
+| Documentation | Docs as code | J3 checks the matrix against Maven and JDK declarations. The check flags drift between the guide and the build configuration. [J3 checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) |
+
+Choose the check for what needs to be observed. In C# Selenium, a stalled local page isolates the page-load deadline and exposes the exception under controlled conditions. [C# Selenium check](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change)
+
+</details>
+
+<a id="engineering-reuse"></a>
+<a id="learning-and-authority"></a>
+<a id="resume-a-review"></a>
+
+### What carries into the next review
+
+Evidence stays useful as long as we can trace it to its source and run and confirm that it still applies to the change under review.
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: When evidence remains applicable
+    accDescr: RAG and LangGraph bring the cited context. The review compares the source, selection and evidence. A match permits reuse, while a difference identifies the scope to recheck.
+    Evidence["Evidence"] -->|to review| Review{"Still applies?"}
+    Context["RAG · LangGraph"] -.->|informs| Review
+    Review -->|yes| Retain["Reuse"]
+    Review -->|otherwise| Recheck["Recheck"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Context advisory
 ```
 
 <details>
-<summary>Legend — patterns used in the projects</summary>
+<summary>Legend — citations, results and reuse conditions</summary>
 
-| Area | Pattern | Where it is used |
-| --- | --- | --- |
-| <a id="governance-and-reuse"></a>Code | Ports and adapters | In J1, shared actions return observations. Shop and AutoEx apply their own rules. [J1 from observation to verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) |
-| Tests | Contract tests | The Shop ports retain the preconditions, independent expectation and observations required by Java. [Shop contract](docs/testing/j8-parity.md#observable-rules) |
-| <a id="learning-and-authority"></a>Documentation | Docs as code | J3 checks its test matrix against Maven and JDK declarations. [J3 executable documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) |
-| <a id="resume-a-review"></a>Context | Cited RAG and checkpoints | ATF AI binds a claim to its source and to the executed case when it claims a run. TypeScript rechecks the source and evidence inventory on replay. [Source and evidence in ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) · [Replay in ATF TS](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
+**The dashed arrow** marks the advisory role of RAG and LangGraph. The owning project verifies whether the evidence applies.
+
+- **A citation grounds the claim.** In ATF AI, a source supports the behavior read in the code. A claim about execution also retains the executed case and its verdict. [Source and evidence in ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes)
+- **The verdict belongs to the run.** In Shop, the native result records the verdict. Extent explains observations from that same run. [Shop runner evidence](docs/testing/j8-runner-parity.md)
+- **Replay rechecks the context.** TypeScript compares the source and evidence inventory before and after the native check. [Replay in TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary)
+- **Reuse depends on the inputs.** For a Markdown-only change under `docs/`, Rentz verifies the original receipt and Gradle inputs. Matching inputs preserve the JVM XML. Gradle reruns the tests when inputs differ. [Rentz reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
 </details>
