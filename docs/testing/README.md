@@ -8,11 +8,13 @@ Use this guide to choose a test level, resume a qualification or audit evidence 
 
 ## Atlas checks
 
-Link to the owning project’s matrix for selection, its strategy for scope and acceptance, and its catalog for the original result. When a project publishes an inventory or execution guide, name that destination and record missing traceability in the [documentation feedback](#atf-documentation-feedback).
+Link to the owning project’s matrix for selection, its strategy for scope and acceptance, and its catalog for the original result. Link to the test-change register for the control and proof required by a protected change.
+
+Name inventories and execution guides by their purpose. Record missing traceability in the [documentation feedback](#atf-documentation-feedback).
 
 | When Atlas changes | Minimum verification | Acceptance |
 | --- | --- | --- |
-| A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected destinations without signing in. | The link lands on the named matrix, policy, evidence catalog or historical run. Use the owning branch for current guidance and the producer revision for historical evidence. |
+| A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected destinations without signing in. | The link lands on the named matrix, strategy, evidence source or register. Use the owning branch for current guidance and the producer revision for historical evidence. |
 | A dependency or verification claim changes | Check the owning project's current guides, build configuration, and relevant tests. | The wording names the owner, the actual scope, and any prerequisite that affects the result. |
 | A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
 | The Shop scenarios or evidence change | Compare what each runner checks with the Java reference. | Update the results and links in the [J8 review](j8-parity.md#latest-qualification). |
