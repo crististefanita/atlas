@@ -150,65 +150,46 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-In AI-assisted development, verification deserves the same care as implementation. A decision should be traceable to an approved rule, the native verdict and the evidence from that run.
-
-<a id="engineering-test-changes"></a>
-
-### How we protect the acceptance rule
-
-The project owns the acceptance rule. A proposal that changes a protected test follows the project’s approval and verification process.
+Atlas connects project decisions to the code, tests and evidence that support them. These examples show why a practice works and under what conditions we can apply it again.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Reviewing a protected test change
-    accDescr: A protected test change requires an eligible project control. The approved scope determines the native check. A rejected change returns for review.
-    Change["Test change"] -->|requires| Control{"Eligible control?"}
-    Control -->|accepted| Proof["Native check"]
-    Control -->|rejected| Review["Review"]
+    accTitle: How one project example informs the next change
+    accDescr: An example makes a practice concrete. The practice guides what we check on another change. The new result confirms or refines the lesson.
+    Example["Example"] -->|shows| Practice["Practice"]
+    Practice -.->|guides| Check["New check"]
+    Check -->|refines| Practice
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Practice advisory
 ```
 
 <details>
-<summary>Legend — approval and evidence for the change</summary>
+<summary>Legend — when a practice carries over</summary>
 
-- **The control follows the change.** `TestChangeGate` requires a single unexpired control for the reviewed base and exact path. Deleting a protected test requires explicit permission. [J0 control](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java)
-- **The register ties approval to evidence.** J8 retains the expected rejection with approval withdrawn and the native result after approval is restored. Governance checks both results before closing the review. [J8 register](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
+- **The dashed arrow** marks the point where a practice has to fit a new context. Check the rule owner, the inputs and the platform before applying it.
+- **The return arrow** shows how evidence improves a practice. Record what the check observed and the limits of the conclusion so the next review can use both.
 
 </details>
 
 <a id="engineering-context"></a>
 <a id="context"></a>
+
+### What we learn from the projects
+
+- **Reuse starts with clear ownership.** Rentz adopts the table geometry and presentation from Whist and owns its legal moves and scoring. It verifies adoption of the library, game-specific integration and rendering on each platform. [Rentz table adoption](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#consumer-regression-and-adoption)
+- **A contract can outlast its implementation.** Shop carries the same preconditions, expected result and required observations across languages. Each port expresses the check in its native runner. [Shop contract](docs/testing/j8-parity.md#observable-rules)
+
+<a id="engineering-test-changes"></a>
+<a id="how-we-protect-the-acceptance-rule"></a>
 <a id="governance-and-reuse"></a>
 <a id="engineering-observation"></a>
+<a id="how-we-support-a-conclusion"></a>
 
-### How we support a conclusion
+### How we verify a change
 
-The contract defines the expected behavior. The native runner records the verdict, and project policy determines whether the evidence supports qualification.
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: From observation to a project decision
-    accDescr: The contract defines the expected result and the check yields an observation. The native verdict comes from comparing them. The decision relies on evidence admitted under project policy.
-    Contract["Contract"] -->|defines| Expected["Expected"]
-    Test["Check"] -->|yields| Observed["Observed"]
-    Expected -->|criterion| Verdict["Native verdict"]
-    Observed -->|finding| Verdict
-    Verdict -->|admitted evidence| Decision["Decision"]
-```
-
-<details>
-<summary>Legend — from a shared rule to admissible evidence</summary>
-
-| Area | Pattern | What we retain |
-| --- | --- | --- |
-| Code | Ports and adapters | In J1, shared actions return observations. Shop and AutoEx own the rules that give them meaning. [J1 observation and verdict](https://github.com/crististefanita/atf_j1/blob/main/README.md#from-observation-to-verdict) |
-| Tests | Independent oracle | Shop keeps the same functional expectation across languages and native runners. In Whist, a displaced seat verifies that the oracle catches the regression. [Shop contract](docs/testing/j8-parity.md#observable-rules) · [Whist table checks](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) |
-| Documentation | Docs as code | J3 checks the matrix against Maven and JDK declarations. The check flags drift between the guide and the build configuration. [J3 checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance) |
-
-Qualification requires evidence from the original run and the correct scenario. C# governance tests reject a modified HTML report, a native result from another run and an API observation borrowed from another scenario. [C# evidence admission tests](https://github.com/crististefanita/atf_CS/blob/main/atf-governance/src/test/NativeRunEvidenceTests.cs)
-
-</details>
+- **Feedback defines what would resolve the issue.** J8 gives each open item an owner and an observable criterion. When it affects a protected test, the control requires approval for the reviewed scope and the register ties that approval to the native evidence. [J8 feedback](https://github.com/crististefanita/atf_j8/blob/main/docs/feedback/README.md) · [Test-change register](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
+- **The check matches the question.** A stalled local page makes the C# Selenium navigation timeout observable in a component test. For Shop qualification, the native runner records the verdict and the admission check verifies that the evidence belongs to that run and scenario. [Selenium component check](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change) · [C# evidence admission](https://github.com/crististefanita/atf_CS/blob/main/atf-governance/src/test/NativeRunEvidenceTests.cs)
 
 <a id="engineering-reuse"></a>
 <a id="learning-and-authority"></a>
@@ -216,30 +197,8 @@ Qualification requires evidence from the original run and the correct scenario. 
 
 ### What carries into the next review
 
-Evidence stays useful as long as we can trace it to its source and run and confirm that it still applies to the change under review.
+- **The confirmed rule stays with its owner.** In J0’s model, a stable rule goes into the owning guide when the feedback is resolved. J3 checks that its test matrix still matches the Maven and JDK declarations. [J0 feedback practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise) · [J3 documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance)
+- **Context carries the source and the limits.** ATF AI traces each execution claim to the executed case and its verdict. In TypeScript, RAG retrieves excerpts with citations and LangGraph invokes the native check. Replay revalidates the source and evidence. [ATF AI review](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) · [TypeScript replay](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary)
+- **Evidence travels with its inputs.** Rentz can carry forward the JVM result after an eligible Markdown edit by confirming the original evidence and matching the Gradle inputs. [Rentz evidence reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: When evidence remains applicable
-    accDescr: RAG and LangGraph bring the cited context. The review compares the source, selection and evidence. A match permits reuse, while a difference identifies the scope to recheck.
-    Evidence["Evidence"] -->|to review| Review{"Still applies?"}
-    Context["RAG · LangGraph"] -.->|informs| Review
-    Review -->|yes| Retain["Reuse"]
-    Review -->|otherwise| Recheck["Recheck"]
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context advisory
-```
-
-<details>
-<summary>Legend — citations, results and reuse conditions</summary>
-
-**The dashed arrow** marks the advisory role of RAG and LangGraph. The owning project verifies whether the evidence applies.
-
-- **A citation grounds the claim.** In ATF AI, a source supports the behavior read in the code. A claim about execution also retains the executed case and its verdict. [Source and evidence in ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes)
-- **Orchestration preserves the verdict.** TypeScript retrieves sources by matching terms. Its LangGraph workflow retrieves citations, then invokes the native check. Replay compares the source and evidence inventory before and after execution. [TypeScript workflow](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/src/index.ts)
-- **Reuse depends on the inputs.** For a Markdown-only change under `docs/`, Rentz verifies the original receipt and Gradle inputs. Matching inputs preserve the JVM XML. Gradle reruns the tests when inputs differ. [Rentz reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
-
-</details>
-
-**What to measure.** Follow one AI-assisted change from proposal to qualification. Check the relevance of the retrieved sources, measure review effort and see whether someone else can reproduce the result.
+The value of AI assistance can be measured on the same path from proposal to decision. Look at the relevance of the retrieved sources, the effort required for review and whether someone else can reproduce the result.
