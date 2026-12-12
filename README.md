@@ -150,62 +150,45 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-Atlas connects project decisions to the code, tests and evidence that support them. This example follows the C# Selenium navigation timeout.
-
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
-flowchart LR
-    accTitle: From feedback to reusable context in C# Selenium
-    accDescr: The HTTP deadline could hide ChromeDriver's navigation timeout. A blocked local page makes the native timeout observable. The adapter uses separate limits, and the guide records the rule, the evidence and its scope for future reviews.
-    Feedback["Feedback"] -->|prompts| Check["Check"]
-    Check -->|supports| Decision["Decision"]
-    Decision -->|recorded in| Context["Reusable<br/>context"]
-    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context advisory
-```
-
-<details>
-<summary>Legend — C# Selenium from feedback to context</summary>
-
-- **Feedback.** The HTTP deadline could hide the navigation timeout.
-- **Check.** A stalled local page lets NUnit verify the native timeout.
-- **Decision.** Give navigation and transport separate limits so ChromeDriver has time to report its timeout.
-- **Reusable context.** The guide records the rule, the evidence and what the local check establishes. [Selenium case and evidence](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change)
-
-</details>
-
-<details>
-<summary>More examples of reuse, verification and governance</summary>
+Atlas connects a decision to the rule it applied, what the check observed and the conditions under which the conclusion holds.
 
 <a id="engineering-context"></a>
 <a id="context"></a>
-
-### What we learn from the projects
-
-- **Reuse starts with clear ownership.** Rentz adopts the table geometry and presentation from Whist and owns its legal moves and scoring. It verifies adoption of the library, game-specific integration and rendering on each platform. [Rentz table adoption](https://github.com/crististefanita/rentz/blob/main/rentz-lab-app/ui-library/README.md#consumer-regression-and-adoption)
-- **A contract can outlast its implementation.** Shop carries the same preconditions, expected result and required observations across languages. Each port expresses the check in its native runner. [Shop contract](docs/testing/j8-parity.md#observable-rules)
-
+<a id="what-we-learn-from-the-projects"></a>
 <a id="engineering-test-changes"></a>
 <a id="how-we-protect-the-acceptance-rule"></a>
 <a id="governance-and-reuse"></a>
 <a id="engineering-observation"></a>
 <a id="how-we-support-a-conclusion"></a>
+<a id="how-we-verify-a-change"></a>
 
-### How we verify a change
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: From feedback to reusable context
+    accDescr: Feedback identifies a question for the check. The evidence supports a decision. The guide records the rule, the result and the scope for future reviews.
+    Feedback["Feedback"] -->|prompts| Check["Check"]
+    Check -->|supports| Decision["Decision"]
+    Decision -->|recorded in| Context["Reusable<br/>context"]
+    classDef retained fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Context retained
+```
 
-- **Feedback defines what would resolve the issue.** J8 gives each open item an owner and an observable criterion. When it affects a protected test, the control requires approval for the reviewed scope and the register ties that approval to the native evidence. [J8 feedback](https://github.com/crististefanita/atf_j8/blob/main/docs/feedback/README.md) · [Test-change register](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
-- **The check matches the question.** A stalled local page makes the C# Selenium navigation timeout observable in a component test. For Shop qualification, the native runner records the verdict and the admission check verifies that the evidence belongs to that run and scenario. [Selenium component check](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change) · [C# evidence admission](https://github.com/crististefanita/atf_CS/blob/main/atf-governance/src/test/NativeRunEvidenceTests.cs)
+<details>
+<summary>Legend — what each step establishes</summary>
+
+- **Feedback.** Describe the observation and what would establish that the issue is resolved.
+- **Check.** Derive the expectation from the contract and choose the smallest test that can observe the behavior at risk.
+- **Decision.** The runner records the verdict. The project decides whether the evidence supports the conclusion. Changes to protected tests require explicit approval.
+- **Context.** Record the rule, the rationale, the producing run and the scope of what was verified. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+
+</details>
 
 <a id="engineering-reuse"></a>
 <a id="learning-and-authority"></a>
 <a id="resume-a-review"></a>
+<a id="what-carries-into-the-next-review"></a>
 
-### What carries into the next review
+### What we can reuse
 
-- **The confirmed rule stays with its owner.** In J0’s model, a stable rule goes into the owning guide when the feedback is resolved. J3 checks that its test matrix still matches the Maven and JDK declarations. [J0 feedback practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise) · [J3 documentation checks](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/README.md#shared-documentation-governance)
-- **Context carries the source and the limits.** ATF AI traces each execution claim to the executed case and its verdict. In TypeScript, RAG retrieves excerpts with citations and LangGraph invokes the native check. Replay revalidates the source and evidence. [ATF AI review](https://github.com/crististefanita/ATF_AI/blob/main/atf-atlas/README.md#review-breadth-and-quality-axes) · [TypeScript replay](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary)
-- **Evidence travels with its inputs.** Rentz can carry forward the JVM result after an eligible Markdown edit by confirming the original evidence and matching the Gradle inputs. [Rentz evidence reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
-
-The value of AI assistance can be measured on the same path from proposal to decision. Look at the relevance of the retrieved sources, the effort required for review and whether someone else can reproduce the result.
-
-</details>
+We reuse a practice after checking its assumptions in the new context. We reuse evidence when we can trace it to its original run and confirm that it covers the same claim under equivalent relevant inputs.
