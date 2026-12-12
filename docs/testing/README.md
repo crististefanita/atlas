@@ -2,122 +2,147 @@
 
 ## At a glance
 
-Use this guide to choose a test level, resume a qualification or audit evidence owned by a project.
+Choose a check, resume a qualification, or trace a published edition to its evidence.
 
-[Project test index](../../README.md#test-levels) · [ATF-J8 parity](j8-parity.md#latest-qualification) · [Atlas checks](#atlas-checks) · [Shared test model](#shared-test-model) · [Whist and Chess examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence and owners](#evidence-and-owners) · [ATF documentation feedback](#atf-documentation-feedback)
+[Project index](../../README.md#testing-and-governance) · [Test model](#shared-test-model) · [Examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence](#evidence-and-owners) · [Atlas checks](#atlas-checks)
 
 ## Atlas checks
 
-Link to the owning project’s matrix for selection, its strategy for scope and acceptance, and its catalog for the original result. Link to the test-change register for the control and proof required by a protected change.
+Use the [project index](../../README.md#testing-and-governance) to find the matrix, strategy, evidence and register owned by each project.
 
-Name inventories and execution guides by their purpose. Record missing traceability in the [documentation feedback](#atf-documentation-feedback).
-
-| When Atlas changes | Minimum verification | Acceptance |
+| When Atlas changes | Check | Acceptance |
 | --- | --- | --- |
-| A project link, section, or evidence route moves | Check file paths and fragments in both editions. Open affected destinations without signing in. | The link lands on the named matrix, strategy, evidence source or register. Use the owning branch for current guidance and the producer revision for historical evidence. |
-| A dependency or verification claim changes | Check the owning project's current guides, build configuration, and relevant tests. | The wording names the owner, the actual scope, and any prerequisite that affects the result. |
-| A diagram or language edition changes | Compare the node relationships, destinations, and legend in both editions. Check the narrow reading path. | The diagram and legend tell the same story. A reader can follow the text when the diagram is collapsed. |
-| The Shop scenarios or evidence change | Compare what each runner checks with the Java reference. | Update the results and links in the [J8 review](j8-parity.md#latest-qualification). |
+| A link or section moves | Open the destination and its anchor without signing in. Check both editions. | Current guidance points to the owner’s branch. Historical evidence points to the source that produced it. |
+| A claim changes | Read the owning guide, relevant source and original result. | The text identifies the observed behavior, selection and conditions. |
+| A diagram or translation changes | Compare the nodes, links and legend. Check the narrow layout. | Both editions show the same relationships and references. |
+| The Shop selection or evidence changes | Compare the expected behavior with the Java reference. | The [J8 review](j8-parity.md#latest-qualification) points to the matching results. |
 
 [J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
 
 ## Shared test model
 
-Start with the behavior that could break. Choose the smallest test that observes it and derive the expected result from a rule, an invariant, or an independent reference.
-
-![Choose a check for the behavior at risk](../diagrams/test-selection.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Choose a check for the behavior at risk
+    accDescr: Choose a focused test for an isolated contract or a platform check for behavior that requires a real platform. The completed run has its own native result.
+    Risk["Behavior at risk"] -->|sets| Boundary{"What must be observed?"}
+    Boundary -->|isolated contract| Focus["Focused test"]
+    Boundary -->|real platform| Platform["Platform check"]
+    Focus -->|records| Result["Native result"]
+    Platform -->|records| Result
+```
 
 <details>
-<summary>Legend — what each route observes</summary>
+<summary>Legend — choose the smallest check that can observe the behavior</summary>
 
-- **Focused test** uses a controlled rule, position, state transition, or adapter input. Pair a passing case with a counterexample that distinguishes the failure.
-- **Platform probe** observes real behavior such as input, rendering, process restart, or a signed upgrade. Keep the scenario small and declare the browser, device, or build that ran.
-- **Native result** records expected and observed behavior, the verdict, and its scope. The report presents that evidence.
+- Derive the expectation from a rule, an invariant or an independent reference. Use a counterexample that fails for the intended reason.
+- Keep a real browser, device or signed build in the selection when the behavior depends on it. Record the platform and the conditions observed.
+- The runner identifies the cases and outcomes. Comparisons and captures in the report explain what the run observed.
 
 </details>
 
 | Level | Use it for | Example |
 | --- | --- | --- |
-| Unit | A deterministic rule or calculation | A Chess position rejects a move that leaves its own king in check. |
-| Component | State, persistence, view model, adapter, or report contract | The Rentz journal restores a completed tactic and keeps a single credit when the command is repeated. |
-| Integration | A boundary between actual modules, a bridge, or an external capability | A Shop run reconciles the native case identities with the comparisons received by the reporting bridge. |
-| Platform sanity or E2E | Actual browser input, Android lifecycle, accessibility, rendering, or deployment | An Android probe reopens a saved game after a process restart. |
-| Governance | Source boundaries, documentation, test selection, or evidence admission | The gate rejects a receipt from a different run. |
+| Unit | A deterministic calculation or rule | Whist checks the viewport bounds of the table. [Card Table Core](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) |
+| Component | State, persistence, view model or adapter behavior | Rentz restores a saved tactic and credits it once when the command is repeated. [Executable checks](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_ExecutableTests.md) |
+| Integration | A boundary between real modules or services | J2 follows a synthetic event through real Kafka and MySQL. The matrix lists the separate MOCK and embedded H2 component selections. [Eventuate matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) |
+| Platform sanity | A focused observation on a real platform | Chess restores a game review after restarting the installed app’s process. [Android Game Review](https://github.com/crististefanita/chess/blob/main/docs/testing/android/apk-review.md#android-game-review-qualification) |
+| E2E | A user journey across the application | Shop follows the browser purchase journey through order confirmation. [Shop scenarios](j8-parity.md#observable-rules) |
+
+Evidence admission is a governance check. The C# guard rejects native evidence from a different run. [NUnit evidence controls](https://github.com/crististefanita/atf_CS/blob/main/atf-governance/src/test/NativeRunEvidenceTests.cs)
 
 ## Worked examples from Whist and Chess
 
-Whist starts with the module and test level. Chess also indexes the checks by player journey. Use both views to trace a report about a screen or action back to the smallest case that can reproduce it.
-
-| Behavior at risk | Smallest useful check | When to add a platform probe |
+| Behavior at risk | Focused check | When the platform matters |
 | --- | --- | --- |
-| Whist seats or cards shift when the turn changes | Feed the same public table states to the presentation contract. Assert fixed seat bounds and the intended card positions through the transition. A negative control moves or removes a seat to verify the oracle. [Shared table continuity](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) | Observe one affected viewport when native composition, font sizing, or browser interaction changes. |
-| Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
-| Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
-
-<details>
-<summary>Executable cases — a controlled sequence and a platform check</summary>
-
-- **Whist.** `WebTableContinuityComponentTest` feeds controlled table states to the production Web oracle and uses a displaced seat as a negative control. The imported Node TAP covers that sequence. [Card Table Core checks](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification)
-- **Chess.** `ReplayCheckpointTest` checks restoration of the branch and its independent cursors and rejection of changed source, line order or replay mode. The signed Android probe checks activity recreation, board layout and the saved game. [Chess replay probe](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#native-source-sized-replay-sanity)
-
-</details>
+| Whist seats or cards shift on a turn change | Verify fixed seat bounds and expected card positions across controlled states. A displaced seat verifies that the check detects the regression. [Table continuity](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) | Use the affected viewport when native composition, font sizing or browser input changes. |
+| Chess replay controls squeeze the board | Check that a long explanation leaves the allotted square unchanged. [Replay layout test](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/board/ReplayBoardLayoutTest.java) | Use the affected rendering profile when the layout or input adapter changes. [Android replay](https://github.com/crististefanita/chess/blob/main/docs/testing/android/android-replay.md#compact-release-probe) |
+| Chess final review repeats a saved search | Restore the saved collector and verify that it requests only missing work. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md#choosing-the-test-level) | Use the signed probe when the claim concerns the distributed APK and its provider. [Android Game Review](https://github.com/crististefanita/chess/blob/main/docs/testing/android/apk-review.md#android-game-review-qualification) |
 
 ### Move a check to a lower level
 
-1. Keep the fixture, independent expected result, and a negative control that fails for the intended reason. Capture the old and new selection identifiers so the change can be reviewed.
-2. Run the new check against production code. If two adapters implement the same contract, give each the same input and compare its output with the expected result.
-3. Keep the shortest remaining platform transition. For scoring or restart, start from a legal checkpoint when that exercises the same behavior. Use a full game when the claim depends on the intact match or on playing strength. [Whist test architecture](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#transfer-of-checks)
+1. Preserve the fixture, independent expectation and useful counterexample. Record the previous selection and the one that now protects the behavior.
+2. Run the focused check against the production contract. Give equivalent adapters the same input and compare each result with the same expectation.
+3. Keep the shortest remaining platform transition. Use a legal checkpoint when it covers the change, and a complete game when the claim depends on it. [Whist test architecture](https://github.com/crististefanita/whist/blob/main/docs/testing/README.md#transfer-of-checks)
 
 ### Compare runners on the same contract
 
-[Shop cases and expected behavior](j8-parity.md#observable-rules) · [Matching native results to reports](j8-runner-parity.md)
+[Shop scenarios and expectations](j8-parity.md#observable-rules) · [Native results and reports](j8-runner-parity.md)
 
 ## RAG and LangGraph
 
-![From a protected test change to the project decision](../diagrams/langgraph-decision.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: From a protected change to the project decision
+    accDescr: The reviewed base and path identify the control. The control specifies a native check whose result supports the project decision. LangGraph can flag gaps using the reviewed context.
+    Scope["Base and path"] -->|selects| Control["Local control"]
+    Control -->|requires| Native["Native check"]
+    Native -->|supports| Decision["Project decision"]
+    Scope -.->|provides context| Review["LangGraph"]
+    Review -.->|flags gaps| Decision
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
+```
 
 <details>
-<summary>Legend — who owns the decision</summary>
+<summary>Legend — what informs the project decision</summary>
 
-- **Base and path.** For a protected test, the project finds the eligible control at the reviewed base and path. [Project registers](../../README.md#test-change-registers)
-- **Native proof.** The project checks that the original result matches the selection required by the control.
-- **LangGraph checkpoint.** It retains the context reviewed and can flag gaps in the selection or evidence.
+- The eligible control ties a protected path to a selection and its required proof. [Project registers](../../README.md#test-change-registers)
+- The project checks the original result against that selection. A dashed route carries advisory observations from the reviewed context.
 
 </details>
 
-| Project | Workflow output | Acceptance authority |
+| Project | Review or recovery | Acceptance |
 | --- | --- | --- |
-| ATF TypeScript | The review remembers the sources and evidence it used. It checks them again when it resumes. | The project verifier determines whether the evidence qualifies. [RAG and review guide](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
-| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery resumes the existing admission and evaluation stages. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) | The native runner executes the tests. The evaluator supplies the verdict and the release owner decides promotion. |
-| Chess Lab | The pilot verifies the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) | `ReleaseGate` qualifies the candidate and validates the publication evidence. [Release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#responsibilities) |
+| ATF TypeScript | Replay checks the source and evidence inventory before and after the native check. | The project verifier determines whether the evidence qualifies. [Replay guide](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
+| Whist | The shadow compares recorded routes. The opt-in verdict pilot resumes pending stages. | The evaluator supplies the verdict and the release owner decides promotion. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| Chess | The pilot compares the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes advisory reconciliation. | `ReleaseGate` qualifies the candidate and validates its publication evidence. [Chess pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) · [Release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#responsibilities) |
 
 ### Resume a qualification run
 
-![Resume a qualification from a checkpoint](../diagrams/checkpoint-recovery.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Decide what can be reused after a pause
+    accDescr: Compare the source, selection and receipts with the checkpoint. Reuse an accepted result, complete a pending check or have the project review a discrepancy.
+    Saved["Checkpoint"] -->|compares| Inputs{"Source and receipts"}
+    Inputs -->|accepted| Resume["Resume remaining work"]
+    Inputs -->|pending| Complete["Complete the check"]
+    Inputs -->|changed| Review["Review the discrepancy"]
+```
 
 <details>
-<summary>Legend — when evidence can be reused</summary>
+<summary>Legend — what each resume outcome means</summary>
 
-On resume, compare the source, selection and original receipts with the saved context. For a protected test path, check the control’s eligibility against the reviewed scope.
-
-| Observation on resume | Decision |
+| Observation | Action |
 | --- | --- |
-| Whist inputs match and the stage receipt is accepted | Keep its original run identity and resume the remaining stages. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| A planned JVM result is missing in Chess | `PENDING`. Complete the planned check and resume the review. |
-| A recorded Chess receipt changed or disappeared | The pilot marks the receipt invalid. Replacing it requires a new plan and run. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+| Whist inputs and stage receipts match | Keep the original run. Resume at the first stage without a receipt, or return the admitted verdict when the chain is complete. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| A planned JVM receipt in Chess is still missing | `PENDING`. Complete the planned check. |
+| A previously admitted Chess receipt changed or disappeared | `RECEIPTS_INVALID`. Reconcile the original receipt before relying on it. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+
+For a protected change, confirm that the control is still eligible for the reviewed scope.
 
 </details>
 
 ## Evidence and owners
 
-![Trace a published release to its native result](../diagrams/release-evidence-chain.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Trace the qualified edition to its original run
+    accDescr: The release index identifies the edition and links to the receipt. The receipt binds the run to the native result and the report when one is available.
+    Edition["Release index"] -->|links to| Receipt["Run receipt"]
+    Receipt -->|identifies| Native["Native result"]
+    Receipt -->|binds| Report["Report"]
+```
 
 <details>
-<summary>Legend — from the released edition to the observed result</summary>
+<summary>Legend — what the evidence can establish</summary>
 
-- **Release index** identifies the qualified artifact and links to the run receipt.
-- **Native result** records the cases that ran and their verdicts.
-- **Extent** explains the observed comparisons and captures from that same run.
+- Match the edition, platform and variant to the original run before comparing results.
+- The native result records the executed cases and verdicts. The report explains the comparisons and captures from that run where available.
 
 </details>
 
@@ -125,14 +150,9 @@ On resume, compare the source, selection and original receipts with the saved co
 
 | Question | Check |
 | --- | --- |
-| Did the requested checks run? | Reconcile the requested and executed case IDs. Record blocked and omitted checks with the reason. |
-| Does the report explain that run? | Compare its case outcomes with the runner's results. Look at the comparisons, expandable details and original captures. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
-| What does the release evidence cover? | Follow the release index to the result for the edition, platform and variant you are reviewing. |
-
-A report replay preserves the original run identity. Count a case once when it appears in multiple views of that run. Record failures, blocked checks, and unexecuted scope explicitly.
-
-[Project test index](../../README.md#test-levels) · [Shop runner and reporting comparison](j8-runner-parity.md)
+| Did the selected cases run? | Compare the requested and executed case identities. Record failures, blocked checks and cases that did not run, with their reasons. |
+| Do the report and the native result agree? | Match outcomes, comparisons and original captures to that run. Count each case once across its views. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
 
 ## ATF documentation feedback
 
-**ATF J2 · Eventuate.** The matrix links native selections, commands and expected evidence for local, infrastructure and prepared LIVE runs. [J2 test matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)
+Record an evidence gap in the owning project’s feedback. Include the claim, its source, the missing observation and the check that could settle it.
