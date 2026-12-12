@@ -27,13 +27,11 @@ Urmărește același contract în implementare, în proba selectată și în ghi
 
 | Ce se schimbă | Ce reverifici | Ce actualizezi |
 | --- | --- | --- |
-| Contractul sau declarația de build | Rulează proba focalizată pe comportamentul schimbat. J3 confruntă și matricea cu declarațiile Maven și JDK. [Verificările de documentație J3](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/README.md#shared-documentation-governance) | Aliniază ghidul la comportamentul, configurația și selecția reale. |
+| Contractul sau declarația de build | Rulează proba focalizată pe comportamentul schimbat. Compară selecțiile și cerințele documentate cu configurația de build. | Aliniază ghidul la comportamentul, configurația și selecția reale. |
 | Un test protejat sau un selector | Găsește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută de proiect. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Leagă schimbarea de rezultatul original și consemnează controlul în registrul proiectului. |
-| Dovada sau contextul pe care îl reutilizezi | Verifică din nou domeniul și sursa rulării. La reluare, TypeScript confruntă sursa și inventarul dovezilor înainte și după proba nativă. [Reluarea în TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) | Păstrează citarea sursei, rezultatul care susține afirmația și condițiile de reutilizare. |
+| Dovada sau contextul pe care îl reutilizezi | Identifică sursa, selecția executată și rezultatul. Compară intrările inițiale cu cele ale schimbării în curs de revizuire. | Păstrează citarea sursei, rezultatul nativ și condițiile de reutilizare. |
 
-După o schimbare limitată la fișiere Markdown din `docs/`, Rentz verifică recipisa originală și compară intrările Gradle înainte să reutilizeze XML-ul JVM. Gradle rulează din nou testele dacă intrările diferă. [Reutilizarea dovezilor în Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
-
-[Exemplu — timeout-ul de navigare în C# Selenium](j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
 
 ## Model comun de testare
 

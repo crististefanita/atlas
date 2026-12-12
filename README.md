@@ -182,27 +182,67 @@ J8 verifică biblioteca pe care o încarcă și aplică politica proprie. [Integ
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
+<a id="guvernanță-și-reutilizare"></a>
+<a id="engineering-observation"></a>
+
+### Cum susținem o concluzie
+
+Regula stă lângă proiectul care o deține. Proba o confruntă cu ce observăm, iar ghidul păstrează concluzia și drumul înapoi la surse.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Ce lasă o schimbare pentru următoarea revizuire
-    accDescr: Proba nativă exercită contractul din cod. Rezultatul susține ghidul proiectului. O revizuire ulterioară poate reutiliza explicația împreună cu sursa și dovada citate.
-    Code["Contract"] -->|verificat prin| Tests["Probă nativă"]
-    Tests -->|susține| Guide["Ghid"]
-    Guide -.->|citat în| Context["Revizuire nouă"]
+    accTitle: Cum ajungem de la regulă la concluzie
+    accDescr: Contractul proiectului fixează rezultatul așteptat. Proba produce o observație. Ghidul păstrează concluzia în domeniul verificat, împreună cu trimiterile la regulă și probă.
+    Contract["Contract"] -->|fixează| Expected["Așteptat"]
+    Test["Probă"] -->|produce| Observed["Observat"]
+    Expected -->|criteriu| Decision["Concluzie"]
+    Observed -->|fapt| Decision
+    Decision -->|susține| Guide["Ghid"]
+```
+
+<details>
+<summary>Legendă — unde păstrăm regula și ce verificăm</summary>
+
+| Zonă | Model | Ce păstrăm |
+| --- | --- | --- |
+| Cod | Porturi și adaptoare | În J1, acțiunile comune întorc observații. Shop și AutoEx păstrează regula care le dă sens. [J1, de la observație la verdict](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) |
+| Teste | Oracol independent | Porturile Shop păstrează aceeași așteptare. În Whist, un loc deplasat verifică dacă oracolul detectează regresia. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) · [Probele mesei Whist](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) |
+| Documentație | Documentație ca cod | J3 verifică matricea față de declarațiile Maven și JDK. Controlul semnalează abaterile dintre ghid și configurația de build. [Verificările J3](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/README.md#shared-documentation-governance) |
+
+Alegem proba după ce trebuie observat. În C# Selenium, o pagină locală blocată face vizibilă excepția la expirarea limitei de timp pentru încărcare. [Proba C# Selenium](docs/testing/j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+
+</details>
+
+<a id="engineering-reuse"></a>
+<a id="învățare-și-autoritate"></a>
+<a id="reluarea-unei-revizuiri"></a>
+
+### Ce rămâne util la următoarea revizuire
+
+O dovadă rămâne utilă cât timp îi putem regăsi sursa și rularea și îi putem confirma valabilitatea pentru schimbarea curentă.
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Când rămâne valabilă o dovadă
+    accDescr: RAG și LangGraph aduc contextul citat. Revizuirea compară sursa, selecția și dovada. Concordanța permite reutilizarea, iar o diferență trimite la domeniul de reverificat.
+    Evidence["Dovadă"] -->|de evaluat| Review{"Se aplică?"}
+    Context["RAG · LangGraph"] -.->|orientează| Review
+    Review -->|da| Retain["Reutilizează"]
+    Review -->|altfel| Recheck["Reverifică"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Context advisory
 ```
 
 <details>
-<summary>Legendă — modele aplicate în proiecte</summary>
+<summary>Legendă — citare, rezultat și condiții de reutilizare</summary>
 
-| Zonă | Model | Unde se vede |
-| --- | --- | --- |
-| <a id="guvernanță-și-reutilizare"></a>Cod | Porturi și adaptoare | În J1, acțiunile comune întorc observații. Shop și AutoEx aplică propriile reguli. [De la observație la verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) |
-| Teste | Teste de contract | Porturile Shop păstrează precondițiile, rezultatul așteptat independent și observațiile cerute de reperul Java. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) |
-| <a id="învățare-și-autoritate"></a>Documentație | Documentație ca cod | J3 verifică matricea de teste față de declarațiile Maven și JDK. [Verificarea executabilă a documentației J3](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/README.md#shared-documentation-governance) |
-| <a id="reluarea-unei-revizuiri"></a>Context | RAG cu citări și checkpoint | ATF AI leagă afirmația de sursă și de testul executat când invocă o rulare. TypeScript verifică din nou sursa și inventarul dovezilor la reluare. [Sursă și dovadă în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes) · [Reluarea în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
+**Săgeata întreruptă** indică aportul consultativ al RAG și LangGraph. Proiectul verifică valabilitatea dovezii.
+
+- **Citarea ancorează afirmația.** În ATF AI, comportamentul citit are o sursă. Comportamentul observat la execuție păstrează și identitatea testului executat, cu verdictul său. [Sursa și dovada în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes)
+- **Verdictul aparține rulării.** În Shop, rezultatul nativ consemnează verdictul. Extent explică observațiile aceleiași rulări. [Dovezile runnerului Shop](docs/testing/j8-runner-parity.md)
+- **La reluare, verificăm din nou.** TypeScript confruntă sursa și inventarul dovezilor înainte și după proba nativă. [Reluarea în TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională)
+- **Reutilizarea depinde de intrări.** Pentru o schimbare limitată la Markdown din `docs/`, Rentz verifică recipisa originală și intrările Gradle. Dacă intrările coincid, păstrează XML-ul JVM. Dacă diferă, Gradle rulează din nou testele. [Reutilizarea în Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
 </details>
