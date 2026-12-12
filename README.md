@@ -63,8 +63,6 @@ Transcrie local fișiere audio în limba engleză. [README Speech](https://githu
 
 </details>
 
-[Laboratoarele de arhitectură](#games) prezintă Whist, Rentz și Chess.
-
 </details>
 
 <a id="runtime-references"></a>
