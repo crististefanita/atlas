@@ -2,124 +2,149 @@
 
 ## Pe scurt
 
-Ghidul arată cum alegem nivelul de testare, reluăm o calificare sau audităm dovezile unui proiect.
+Alege o probă, reia o calificare sau urmărește dovezile unei ediții publicate.
 
-[Indexul proiectelor](../../README.md#test-levels) · [Paritate ATF-J8](j8-parity.md#latest-qualification) · [Verificări Atlas](#verificări-atlas) · [Model comun de testare](#model-comun-de-testare) · [Exemple Whist și Chess](#exemple-din-whist-și-chess) · [RAG și LangGraph](#rag-și-langgraph) · [Dovezi și responsabili](#dovezi-și-responsabili) · [Feedback pentru documentația ATF](#feedback-pentru-documentația-atf)
+[Indexul proiectelor](../../README.md#testing-and-governance) · [Model de testare](#model-comun-de-testare) · [Exemple](#exemple-din-whist-și-chess) · [RAG și LangGraph](#rag-și-langgraph) · [Dovezi](#dovezi-și-responsabili) · [Verificări Atlas](#verificări-atlas)
 
 ## Verificări Atlas
 
-Leagă matricea proiectului responsabil pentru selecție, strategia pentru perimetru și acceptare, iar catalogul pentru rezultatul original. Pentru o schimbare protejată, leagă registrul care indică proba cerută.
+Folosește [indexul proiectelor](../../README.md#testing-and-governance) pentru a găsi matricea, strategia, dovezile și registrul fiecărui proiect.
 
-Numește inventarele și ghidurile de execuție după rolul lor. Consemnează golurile de trasabilitate în [feedbackul documentației](#feedback-pentru-documentația-atf).
-
-| Când se schimbă Atlas | Verificare minimă | Acceptare |
+| Când se schimbă Atlas | Verificare | Acceptare |
 | --- | --- | --- |
-| Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile afectate fără autentificare. | Linkul duce la matricea, strategia, sursa dovezii sau registrul numit. Folosește ramura proiectului pentru ghidurile curente și revizia care a produs dovezile istorice. |
-| Se schimbă o dependență sau o afirmație despre teste | Citește ghidurile curente, configurația de build și testele relevante din proiectul responsabil. | Textul identifică responsabilul, perimetrul verificat și precondițiile care influențează rezultatul. |
-| Se schimbă o diagramă sau o ediție lingvistică | Compară relațiile dintre noduri, destinațiile și legenda în cele două ediții. Verifică lectura pe ecran îngust. | Diagrama și legenda transmit aceleași relații. Cititorul poate urmări explicația cu diagrama pliată. |
-| Se schimbă scenariile Shop sau dovezile | Compară ce verifică fiecare runner cu reperul Java. | Actualizează rezultatele și legăturile din [comparația J8](j8-parity.md#latest-qualification). |
+| Se mută un link sau o secțiune | Deschide destinația și ancora fără autentificare. Verifică ambele ediții. | Ghidurile curente trimit la ramura proiectului. Dovezile istorice trimit la sursa care le-a produs. |
+| Se schimbă o afirmație | Citește ghidul proiectului, sursa relevantă și rezultatul original. | Textul identifică comportamentul observat, selecția și condițiile. |
+| Se schimbă o diagramă sau o traducere | Compară nodurile, legăturile și legenda. Verifică lectura pe ecran îngust. | Ambele ediții transmit aceleași relații și referințe. |
+| Se schimbă selecția sau dovezile Shop | Compară comportamentul așteptat cu reperul Java. | [Comparația J8](j8-parity.md#latest-qualification) trimite la rezultatele corespunzătoare. |
 
 [Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/practices/README_Atf_DocumentationBestPractices.md#diagrame-o-întrebare-o-perspectivă)
 
 ## Model comun de testare
 
-Pornește de la comportamentul care poate fi afectat. Alege cel mai mic test care îl poate observa și derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă.
-
-![Alegerea verificării după comportamentul afectat](../diagrams/test-selection.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Alegerea probei după comportamentul afectat
+    accDescr: Alege un test focalizat pentru un contract izolabil sau o probă pe platforma reală când comportamentul depinde de ea. Rularea încheiată are propriul rezultat nativ.
+    Risk["Comportament afectat"] -->|stabilește| Boundary{"Ce trebuie observat?"}
+    Boundary -->|contract izolabil| Focus["Test focalizat"]
+    Boundary -->|platformă reală| Platform["Probă pe platformă"]
+    Focus -->|consemnează| Result["Rezultat nativ"]
+    Platform -->|consemnează| Result
+```
 
 <details>
-<summary>Legendă — ce observă fiecare traseu</summary>
+<summary>Legendă — alege cea mai mică probă care observă comportamentul</summary>
 
-- **Testul focalizat** folosește o regulă, o poziție, o tranziție sau o intrare de adaptor controlată. Pune lângă cazul valid un contraexemplu care distinge defectul.
-- **Proba pe platformă** observă intrarea reală, randarea, repornirea procesului ori actualizarea la o versiune semnată. Păstrează scenariul scurt și declară browserul, dispozitivul sau buildul verificat.
-- **Rezultatul nativ** consemnează comportamentul așteptat și observat, verdictul și perimetrul lui. Raportul prezintă această dovadă.
+- Derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă. Folosește un contraexemplu care eșuează din motivul urmărit.
+- Păstrează în selecție browserul, dispozitivul sau buildul semnat când comportamentul depinde de el. Consemnează platforma și condițiile observate.
+- Runnerul identifică testele rulate și verdictele lor. Raportul explică observațiile prin comparații și capturi.
 
 </details>
 
 | Nivel | Ce verifică | Exemplu |
 | --- | --- | --- |
-| Unitar | O regulă sau un calcul determinist | O poziție Chess refuză mutarea care își lasă propriul rege în șah. |
-| Componentă | Starea, persistența, proiecția UI, adaptorul sau raportarea | Jurnalul Rentz reface o tactică încheiată și păstrează o singură creditare la repetarea comenzii. |
-| Integrare | O limită dintre module reale, o punte sau o capabilitate externă | O rulare Shop confruntă identitățile testelor native cu comparațiile primite de puntea de raportare. |
-| Sanity sau E2E pe platformă | Interacțiunea reală în browser, lifecycle Android, accesibilitate, randare sau publicare | O probă Android redeschide jocul salvat după repornirea procesului. |
-| Guvernanță | Limite de sursă, documentație, selecția testelor sau admiterea dovezilor | Poarta respinge o recepție care aparține altei rulări. |
+| Unitar | Un calcul sau o regulă deterministă | Whist verifică limitele de afișare ale mesei. [Card Table Core](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) |
+| Componentă | Starea, persistența, proiecția UI sau adaptorul | Rentz reface o tactică salvată și o creditează o singură dată la repetarea comenzii. [Probe executabile](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_ExecutableTests.md) |
+| Integrare | O limită dintre module sau servicii reale | J2 urmărește un eveniment sintetic prin Kafka și MySQL reale. Matricea arată separat probele de componentă MOCK și H2 încorporat. [Matricea Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) |
+| Sanity pe platformă | O observație țintită pe platforma reală | Chess redeschide analiza unei partide după repornirea procesului aplicației instalate. [Game Review pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei) |
+| E2E | Un parcurs al utilizatorului prin aplicație | Shop urmărește cumpărarea din browser până la confirmarea comenzii. [Scenariile Shop](j8-parity.md#reguli-observabile) |
+
+Admiterea dovezilor ține de guvernanță. Verificatorul C# respinge un rezultat nativ care aparține altei rulări. [Controalele pentru dovezi NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-governance/src/test/NativeRunEvidenceTests.cs)
 
 ## Exemple din Whist și Chess
 
-Whist pornește de la modul și nivelul de testare. Chess indexează probele și după parcursul jucătorului. Folosește ambele perspective ca să ajungi de la un defect observat pe ecran la cel mai mic caz care îl poate reproduce.
-
-| Comportament afectat | Verificare minimă | Când adaugi o probă pe platformă |
+| Comportament afectat | Probă focalizată | Când contează platforma |
 | --- | --- | --- |
-| Chenarele sau cărțile se deplasează când se schimbă tura în Whist | Trimite aceleași stări publice ale mesei către componenta de prezentare. Verifică poziția fixă a chenarelor și amplasarea cărților de-a lungul tranziției. Un control negativ deplasează sau elimină un loc pentru a verifica oracolul. [Continuitatea mesei](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) | Observă un profil de ecran afectat când se schimbă compoziția nativă, dimensiunea fontului sau interacțiunea în browser. |
-| Comenzile de reluare restrâng tabla Chess | Folosește un ecran compact și mărește textul explicației. Verifică dacă tabla rămâne pătrată și își păstrează dimensiunea alocată. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) | Deschide reluarea pe profilul afectat când se schimbă resursele native sau tratarea interacțiunii. |
-| Analiza finală din Chess reia o căutare salvată | Restaurează analiza salvată și verifică dacă solicită doar calculele rămase. O cerere repetată pentru un calcul deja terminat trebuie să pice testul. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#alegerea-nivelului) | Rulează proba semnată când verifici repornirea procesului sau furnizorul livrat în APK. |
-
-<details>
-<summary>Cazuri executabile — o secvență controlată și o probă de platformă</summary>
-
-- **Whist.** `WebTableContinuityComponentTest` trimite stări controlate oracolului Web de producție și folosește un loc deplasat drept control negativ. Rezultatul Node TAP importat acoperă acea secvență. [Verificarea Card Table Core](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare)
-- **Chess.** `ReplayCheckpointTest` verifică restaurarea ramurii și a cursoarelor independente, precum și respingerea unei surse, ordini a liniilor sau a unui mod de reluare schimbat. Proba Android semnată verifică recrearea activității, geometria tablei și partida salvată. [Proba Chess pentru reluare](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/README.md#sanity-nativ-la-dimensiunea-sursei)
-
-</details>
+| Locurile sau cărțile se deplasează când se schimbă tura în Whist | Verifică limitele fixe ale locurilor și pozițiile așteptate ale cărților între stările controlate. Un loc deplasat arată dacă proba detectează regresia. [Continuitatea mesei](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) | Folosește profilul de ecran afectat când se schimbă compoziția nativă, dimensiunea fontului sau interacțiunea în browser. |
+| Comenzile de rejucare restrâng tabla Chess | Verifică dacă o explicație lungă lasă pătratul tablei la dimensiunea alocată. [Testul de geometrie](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/src/test/java/ro/atf/chess/board/ReplayBoardLayoutTest.java) | Folosește profilul de randare afectat când se schimbă aspectul sau adaptorul de intrare. [Rejucare pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/android-replay.md#proba-compactă-de-release) |
+| Analiza finală din Chess repetă o căutare salvată | Restaurează colectorul salvat și verifică dacă cere doar calculele rămase. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md#alegerea-nivelului) | Folosește proba semnată când afirmația privește APK-ul distribuit și furnizorul pe care îl include. [Game Review pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei) |
 
 ### Mută o verificare la un nivel inferior
 
-1. Păstrează datele de test, rezultatul așteptat stabilit independent și un caz negativ care eșuează din motivul urmărit. Consemnează identificatorii selecțiilor veche și nouă pentru revizuire.
-2. Rulează noua verificare pe codul de producție. Dacă două adaptoare implementează același contract, dă-le aceeași intrare și compară ieșirea fiecăruia cu rezultatul așteptat.
-3. Păstrează cea mai scurtă tranziție care mai cere platforma reală. Pentru scor sau reluare, pornește dintr-un checkpoint legal când acesta verifică același comportament. Folosește o partidă completă când verifici integritatea întregii partide sau forța de joc. [Arhitectura testelor Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md#transferul-verificărilor)
+1. Păstrează datele de test, rezultatul așteptat independent și contraexemplul relevant. Consemnează selecția veche și pe cea care protejează acum comportamentul.
+2. Rulează proba focalizată pe contractul de producție. Dă adaptoarelor echivalente aceeași intrare și compară fiecare rezultat cu aceeași așteptare.
+3. Păstrează cea mai scurtă tranziție care mai cere platforma reală. Folosește un checkpoint legal când acoperă schimbarea și o partidă completă când afirmația depinde de ea. [Arhitectura testelor Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/README.md#transferul-verificărilor)
 
 ### Compară execuțiile aceluiași contract
 
-[Scenariile Shop și criteriile lor](j8-parity.md#reguli-observabile) · [Concordanța dintre rezultate și rapoarte](j8-runner-parity.md)
+[Scenariile Shop și rezultatele așteptate](j8-parity.md#reguli-observabile) · [Rezultate native și rapoarte](j8-runner-parity.md)
 
 ## RAG și LangGraph
 
-![De la schimbarea unui test protejat la decizia proiectului](../diagrams/langgraph-decision.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: De la o schimbare protejată la decizia proiectului
+    accDescr: Baza și calea revizuite identifică un control. Controlul indică proba nativă, iar rezultatul susține decizia proiectului. LangGraph poate semnala lipsuri folosind contextul revizuit.
+    Scope["Bază și cale"] -->|identifică| Control["Control local"]
+    Control -->|cere| Native["Probă nativă"]
+    Native -->|susține| Decision["Decizia proiectului"]
+    Scope -.->|oferă context| Review["LangGraph"]
+    Review -.->|semnalează lipsuri| Decision
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Review advisory
+```
 
 <details>
-<summary>Legendă — cine deține decizia</summary>
+<summary>Legendă — ce susține decizia proiectului</summary>
 
-- **Bază și cale.** Pentru un test protejat, proiectul identifică intrarea eligibilă pentru baza și calea revizuite. [Registrele proiectelor](../../README.md#test-change-registers)
-- **Probă nativă.** Proiectul verifică dacă rezultatul original corespunde selecției cerute de control.
-- **Checkpoint LangGraph.** Păstrează contextul revizuit și poate semnala lipsuri în selecție sau dovezi.
+- Controlul eligibil leagă calea protejată de selecție și de proba cerută. [Registrele proiectelor](../../README.md#test-change-registers)
+- Proiectul confruntă rezultatul original cu selecția. Traseul întrerupt indică observațiile consultative din contextul revizuit.
 
 </details>
 
-| Proiect | Ce produce fluxul | Cine decide acceptanța |
+| Proiect | Revizuire sau reluare | Acceptare |
 | --- | --- | --- |
-| ATF TypeScript | Revizuirea păstrează sursele și dovezile consultate. Le verifică din nou la reluare. | Verificatorul proiectului decide dacă dovada se califică. [Ghidul RAG și al revizuirii](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
-| Whist Lab | Pilotul opțional compară traseele. Recuperarea verdictului reia etapele existente de admitere și evaluare. [Recuperarea verdictului Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) | Runnerul nativ execută testele. Evaluatorul furnizează verdictul, iar responsabilul ediției decide promovarea. |
-| Chess Lab | Pilotul verifică planul JVM ordonat și recepțiile. `RECEIPTS_MATCHED` descrie reconcilierea consultativă. [Pilotul LangGraph Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph) | `ReleaseGate` califică ediția candidată și validează dovezile publicării. [Instrumentele de release](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#responsabilități) |
+| ATF TypeScript | La reluare, verifică sursa și inventarul dovezilor înainte și după proba nativă. | Verificatorul proiectului decide dacă dovada se califică. [Ghidul de reluare](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
+| Whist | Pilotul consultativ compară traseele înregistrate. Pilotul opțional de verdict reia etapele rămase. | Evaluatorul furnizează verdictul, iar responsabilul ediției decide promovarea. [Recuperarea verdictului Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| Chess | Pilotul compară planul JVM ordonat și recipisele. `RECEIPTS_MATCHED` consemnează reconcilierea consultativă. | `ReleaseGate` califică ediția candidată și validează dovezile publicării. [Pilotul Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph) · [Instrumentele de release](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#responsabilități) |
 
 <a id="decide-ce-poți-reutiliza"></a>
 
 ### Reia o rulare de calificare
 
-![Reluarea calificării din checkpoint](../diagrams/checkpoint-recovery.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Ce se poate reutiliza după o pauză
+    accDescr: Confruntă sursa, selecția și recipisele cu checkpointul. Reutilizează rezultatul admis, completează proba rămasă sau revizuiește diferența în proiect.
+    Saved["Checkpoint"] -->|confruntă| Inputs{"Sursă și recipise"}
+    Inputs -->|admise| Resume["Reia lucrul rămas"]
+    Inputs -->|în așteptare| Complete["Completează proba"]
+    Inputs -->|schimbate| Review["Revizuiește diferența"]
+```
 
 <details>
-<summary>Legendă — când se pot reutiliza dovezile</summary>
+<summary>Legendă — ce înseamnă fiecare rezultat la reluare</summary>
 
-La reluare, confruntă sursa, selecția și recepțiile originale cu contextul salvat. Pentru o cale de test protejată, verifică dacă intrarea mai este eligibilă pentru domeniul revizuit.
-
-| Observație la reluare | Decizie |
+| Observație | Acțiune |
 | --- | --- |
-| Intrările Whist coincid, iar recepția etapei este admisă | Păstrează identitatea rulării originale și reia etapele rămase. [Recuperarea verdictului Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| În Chess lipsește un rezultat JVM planificat | `PENDING`. Completează verificarea planificată și reia revizuirea. |
-| O recepție înregistrată în Chess s-a schimbat sau a dispărut | Pilotul marchează recipisa ca invalidă. Înlocuirea ei cere un plan și o rulare noi. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
+| Intrările și recipisele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără recipisă, iar dacă lanțul e complet folosește verdictul deja admis. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| În Chess încă lipsește o recipisă JVM planificată | `PENDING`. Completează proba planificată. |
+| O recipisă Chess deja admisă s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază recipisa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
+
+Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domeniul revizuit.
 
 </details>
 
 ## Dovezi și responsabili
 
-![De la ediția publicată la rezultatul nativ](../diagrams/release-evidence-chain.svg)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Urmărește ediția calificată până la rularea originală
+    accDescr: Indexul identifică ediția și trimite la recipisă. Recipisa leagă rularea de rezultatul nativ și de raport, când acesta există.
+    Edition["Indexul ediției"] -->|trimite la| Receipt["Recipisa rulării"]
+    Receipt -->|identifică| Native["Rezultat nativ"]
+    Receipt -->|leagă| Report["Raport"]
+```
 
 <details>
-<summary>Legendă — de la ediția publicată la rezultatul observat</summary>
+<summary>Legendă — ce poți susține din dovezi</summary>
 
-- **Indexul ediției** identifică artefactul calificat și trimite la recepția rulării.
-- **Rezultatul nativ** consemnează cazurile rulate și verdictele lor.
-- **Extent** explică observațiile, comparațiile și capturile din aceeași rulare.
+- Potrivește ediția, platforma și varianta cu rularea originală înainte să compari rezultatele.
+- Rezultatul nativ consemnează cazurile executate și verdictele. Raportul explică observațiile prin comparațiile și capturile acelei rulări, când sunt disponibile.
 
 </details>
 
@@ -127,14 +152,9 @@ La reluare, confruntă sursa, selecția și recepțiile originale cu contextul s
 
 | Întrebare | Verificare |
 | --- | --- |
-| Au rulat verificările cerute? | Compară identificatorii cazurilor cerute și executate. Consemnează blocajele și omisiunile împreună cu motivul. |
-| Raportul explică rularea? | Compară verdictele cu rezultatul runnerului. Urmărește comparațiile, detaliile pliabile și capturile originale. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
-| Ce acoperă dovada ediției publicate? | Urmează indexul până la rezultatul pentru ediția, platforma și varianta pe care le verifici. |
-
-Reconstruirea raportului păstrează identitatea execuției originale. Numără o singură dată cazul care apare în mai multe prezentări ale aceleiași rulări. Înregistrează explicit eșecurile, blocajele și verificările nerulate.
-
-[Indexul proiectelor](../../README.md#test-levels) · [Rularea și raportarea Shop](j8-runner-parity.md)
+| Au rulat cazurile selectate? | Compară identitățile cazurilor cerute și executate. Consemnează eșecurile, blocajele și cazurile nerulate, cu motivul lor. |
+| Raportul și rezultatul nativ coincid? | Potrivește verdictele, comparațiile și capturile originale cu rularea. Numără o singură dată fiecare caz prezentat în mai multe forme. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
 
 ## Feedback pentru documentația ATF
 
-**ATF J2 · Eventuate.** Matricea leagă selecția nativă, comanda și dovada așteptată pentru rulările locale, cele cu infrastructură și selecțiile LIVE pregătite. [Matricea J2](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)
+În feedbackul proiectului responsabil, consemnează afirmația, sursa, observația care lipsește și verificarea care poate clarifica situația.
