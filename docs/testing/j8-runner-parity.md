@@ -22,7 +22,7 @@ flowchart LR
 
 ## Evaluare
 
-Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Săgețile marchează schimbările de notă pentru raportare și măsurarea eliberării.
+Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Valorile intermediare exprimă aprecierea din revizuire. [Dovezile pe mediu de execuție](#dovezi-pe-mediu-de-execuție) arată ce schimbări au fost verificate.
 
 | Axă | C# | TypeScript | Python |
 | --- | ---: | ---: | ---: |

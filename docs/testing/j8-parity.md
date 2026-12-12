@@ -26,9 +26,11 @@ flowchart LR
 <a id="calificarea-cu-dovada-sursei"></a>
 <a id="cohorta-de-referință-pliers"></a>
 
-## Rezultate
+<a id="rezultate"></a>
 
-Cele trei porturi au trecut toate cele 36 de verificări.
+## Lot calificat
+
+În acest lot publicat, cele trei porturi au trecut 36/36 verificări. Rândul Java arată rulările de referință.
 
 Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit două bucăți Pliers din stoc și au verificat același preț, aceeași cantitate și aceeași plată ca J8.
 
@@ -39,7 +41,7 @@ Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit
 | TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
 | Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
 
-Verificarea sursei a confirmat pentru fiecare rulare publicată intrările executabile care au produs-o.
+Fiecare rezultat se aplică sursei consemnate pentru rularea lui. Pentru o revizie ulterioară, consultă dovezile rulării corespunzătoare.
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>
