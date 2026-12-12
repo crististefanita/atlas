@@ -107,27 +107,20 @@ flowchart LR
 
 </details>
 
-[Alegerea nivelului de testare](docs/testing/README.md#model-comun-de-testare)
+<details>
+<summary>Biblioteci comune, responsabilități locale</summary>
+
+- [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md) definește porturile și contractele pe care proiectul le conectează la adaptoarele și configurația locală.
+- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) evaluează schimbările protejate pe baza profilului de căi și a controalelor proiectului.
+- [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) publică în Extent observațiile și verdictele furnizate de proiectul consumator.
+
+J8 verifică biblioteca pe care o încarcă și aplică politica proprie. [Integrarea bibliotecii în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală)
+
+</details>
 
 <a id="revizuire-reluabilă-cu-langgraph"></a>
 <a id="evidence-contract"></a>
 <a id="de-la-sursă-la-dovadă-verificabilă"></a>
-
-<details>
-<summary>Biblioteci comune și revizuire consultativă</summary>
-
-- [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md) — Contracte și porturi → Adaptoare și setări.
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) — Controale executabile → Reguli și praguri.
-- [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) — Rapoarte în Extent → Aserțiuni și verdict.
-
-J0 califică și publică bibliotecile. J8 verifică pachetul pe care îl încarcă și rulează controalele alese prin politica proprie. [Biblioteca comună și politica locală în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală)
-
-În ATF AI, o afirmație despre comportament păstrează trimiterea la sursă. O afirmație despre rulare cere și identitatea testului executat. [Trasabilitatea în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes)
-
-[Reluarea unei calificări](docs/testing/README.md#reia-o-rulare-de-calificare)
-
-</details>
-
 <a id="status"></a>
 <a id="indicators"></a>
 <a id="lectii"></a>
@@ -136,7 +129,7 @@ J0 califică și publică bibliotecile. J8 verifică pachetul pe care îl încar
 <a id="infrastructura-pentru-verificare-cu-ai"></a>
 <a id="de-la-idee-la-o-schimbare-atf-verificată"></a>
 
-Urmărește cum o observație devine o probă de componentă și susține o decizie. [De la idee la o schimbare ATF verificată](docs/testing/j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+[Alege proba](docs/testing/README.md#model-comun-de-testare) · [Verifică schimbarea](docs/testing/README.md#contract-continuity) · [Reia calificarea](docs/testing/README.md#reia-o-rulare-de-calificare)
 
 <a id="release-evidence"></a>
 <a id="dovezile-de-release"></a>
@@ -163,20 +156,23 @@ Urmărește cum o observație devine o probă de componentă și susține o deci
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Ce lasă o schimbare verificată următoarei revizuiri
-    accDescr: Contextul citat orientează proiectarea. O probă țintită susține ce consemnăm în ghidul componentei. RAG și LangGraph pot regăsi informația în altă revizuire.
-    Context["Context citat"] -->|orientează| Design["Proiectare"]
-    Design -->|după probă| Guide["Ghidul regulii"]
-    Guide -.->|prin RAG| Context
+    accTitle: Ce lasă o schimbare pentru următoarea revizuire
+    accDescr: Proba nativă exercită contractul din cod. Rezultatul susține ghidul proiectului. O revizuire ulterioară poate reutiliza explicația împreună cu sursa și dovada citate.
+    Code["Contract"] -->|verificat prin| Tests["Probă nativă"]
+    Tests -->|susține| Guide["Ghid"]
+    Guide -.->|citat în| Context["Revizuire nouă"]
+    classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Context advisory
 ```
 
 <details>
-<summary>Legendă — trei practici observate în proiecte</summary>
+<summary>Legendă — modele aplicate în proiecte</summary>
 
-| Practică | Cum se aplică |
-| --- | --- |
-| <a id="reluarea-unei-revizuiri"></a>Reutilizăm contextul împreună cu sursa lui | La reluarea unei revizuiri, păstrăm regula citată și condițiile în care am obținut dovada. Dacă sursa, datele sau selecția s-au schimbat, verificăm ce concluzii se mai aplică. [Reluarea în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
-| <a id="guvernanță-și-reutilizare"></a>Proiectăm după responsabilități | În J1, două aplicații folosesc aceleași acțiuni de browser. Acțiunile întorc observații, iar fiecare aplicație le interpretează după propriile reguli. [De la observație la verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) |
-| <a id="învățare-și-autoritate"></a>Păstrăm lecția unde va fi folosită | Regula verificată și motivul deciziei rămân în ghidul componentei. La următoarea revizuire, criteriul poate fi confruntat cu o observație nouă. |
+| Zonă | Model | Unde se vede |
+| --- | --- | --- |
+| <a id="guvernanță-și-reutilizare"></a>Cod | Porturi și adaptoare | În J1, acțiunile comune întorc observații. Shop și AutoEx aplică propriile reguli. [De la observație la verdict în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md#de-la-observație-la-verdict) |
+| Teste | Teste de contract | Porturile Shop păstrează precondițiile, rezultatul așteptat independent și observațiile cerute de reperul Java. [Contractul Shop](docs/testing/j8-parity.md#reguli-observabile) |
+| <a id="învățare-și-autoritate"></a>Documentație | Documentație ca cod | J3 verifică matricea de teste față de declarațiile Maven și JDK. [Verificarea executabilă a documentației J3](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/README.md#shared-documentation-governance) |
+| <a id="reluarea-unei-revizuiri"></a>Context | RAG cu citări și checkpoint | ATF AI leagă afirmația de sursă și de testul executat când invocă o rulare. TypeScript verifică din nou sursa și inventarul dovezilor la reluare. [Sursă și dovadă în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/atf-atlas/README.md#review-breadth-and-quality-axes) · [Reluarea în ATF TS](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
 
 </details>

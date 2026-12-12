@@ -6,17 +6,19 @@ Dovezile Shop se califică atunci când rezultatul nativ aparține selecției ve
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Cum se confruntă dovezile Shop
-    accDescr: Proiectul confruntă cazurile native selectate cu raportul Extent. Concordanța dintre rulare, selecție și rezultate susține publicarea.
+    accDescr: Proiectul confruntă cazurile native selectate cu raportul Extent. Recipisa identifică sursa rulării și leagă fișierele păstrate.
     Native["Rezultat nativ"] -->|se compară| Match["Control"]
     Extent["Extent"] -->|se compară| Match
+    Receipt["Recipisa rulării"] -->|leagă sursa| Match
     Match -->|admite| Catalog["Catalog"]
 ```
 
 <details>
 <summary>Legendă — ce trebuie să corespundă</summary>
 
-- **Rezultatul nativ** stabilește rularea, identitatea cazurilor executate, verdictele și starea ciclului de viață. Compară-l cu selecția cerută și cu sursa care l-a produs.
+- **Rezultatul nativ** identifică testele executate și verdictele lor. Compară-l cu selecția cerută.
 - **Extent** adaugă comparațiile și capturile. Proiectul le confruntă cu rezultatele native înainte să admită raportul în catalog.
+- **Recipisa rulării** leagă sursa de inventarul dovezilor. Jurnalul de execuție consemnează pornirea și închiderea browserului.
 
 </details>
 

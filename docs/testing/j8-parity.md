@@ -59,7 +59,9 @@ Fiecare rezultat se aplică sursei consemnate pentru rularea lui. Pentru o reviz
 
 ## Păstrăm contractul între limbaje
 
-Pentru fiecare scenariu, comparăm precondițiile, rezultatul așteptat stabilit independent și schimburile API pe care scenariul le urmărește. Fiecare port poate exprima verificările în felul firesc limbajului său, cu aceleași observații.
+Când se schimbă un scenariu, compară precondițiile, rezultatul așteptat independent și observațiile UI sau API cerute cu [contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md). Confruntă apoi cazurile selectate cu rezultatul nativ al fiecărui motor.
+
+Păstrează aceleași observații prin mecanismele firești fiecărui mediu de execuție. Consemnează regula verificată la proiectul responsabil. [Verifică legătura dintre cod, teste și ghiduri](README.md#contract-continuity)
 
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>
