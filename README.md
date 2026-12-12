@@ -89,7 +89,7 @@ flowchart LR
 
 </details>
 
-[Alegerea nivelului de testare](docs/testing/README.md#model-comun-de-testare) · [Ce susține dovada](#rag-langgraph)
+[Alegerea nivelului de testare](docs/testing/README.md#model-comun-de-testare) · [Ce susține dovada](#rag-langgraph) · [Registrele schimbărilor de teste](#test-change-registers)
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
@@ -102,17 +102,18 @@ flowchart LR
 
 ## RAG, LangGraph și guvernanța comună
 
-Proiectul aplică propria politică dovezilor. RAG regăsește ghidurile cu citări, iar LangGraph poate semnala lipsuri în revizuire.
+Pentru testele protejate, proiectul identifică intrarea eligibilă și verifică dovada. RAG regăsește surse citabile, iar LangGraph poate semnala lipsuri.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Cum ajunge dovada la decizia proiectului
-    accDescr: Dovezile native și controalele J0 susțin verificarea locală. RAG regăsește ghidurile cu citări, iar LangGraph semnalează lipsuri. Proiectul ia decizia de acceptare.
-    Evidence["Dovadă nativă"] -->|intră în| Checks["Verificare"]
+    accTitle: Cum orientează registrul verificarea locală
+    accDescr: Registrul indică proba cerută. Rezultatul nativ și controalele J0 susțin verificarea locală. RAG și LangGraph pot semnala lipsuri înaintea deciziei proiectului.
+    Register["Registru local"] -->|indică proba| Checks["Verificare locală"]
+    Evidence["Rezultat nativ"] -->|aduce dovada| Checks
     Library["Controale J0"] -->|sprijină| Checks
-    Checks -->|susține| Decision["Decizie"]
-    Review["RAG · LangGraph"] -.->|orientează| Decision
+    Checks -->|susține| Decision["Decizia proiectului"]
+    Review["RAG · LangGraph"] -.->|semnalează lipsuri| Checks
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
@@ -129,6 +130,30 @@ flowchart LR
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) | Rapoarte în Extent | Aserțiuni și verdict |
 
 J0 califică și publică bibliotecile. J8 verifică pachetul pe care îl încarcă și rulează controalele alese prin politica proprie. [Biblioteca comună și politica locală în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală)
+
+</details>
+
+<a id="test-change-registers"></a>
+
+<details>
+<summary>Registrele schimbărilor de teste</summary>
+
+Pentru o cale de test protejată, consultă registrul proiectului responsabil.
+
+| Proiect | Registrul schimbărilor de teste |
+| --- | --- |
+| ATF J8 | [Registru](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF C# | [Registru](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF TypeScript | [Registru](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF Python | [Registru](https://github.com/crististefanita/atf_py/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J0 | [Registru](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF AI | [Registru](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J1 | [Registru](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J2 | [Registru](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J3 · Speech | [Controale executabile](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/ATF_Workspace_Test_Controls.md#test-change-review) · [Registru istoric](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Whist | [Registru](https://github.com/crististefanita/whist/blob/main_RO/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow) |
+| Rentz | [Registru](https://github.com/crististefanita/rentz/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Chess | [Registru](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
 
 </details>
 

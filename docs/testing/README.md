@@ -72,13 +72,14 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 
 ## RAG și LangGraph
 
-![Revizuire consultativă și calificare nativă](../diagrams/langgraph-decision.svg)
+![De la schimbarea unui test protejat la decizia proiectului](../diagrams/langgraph-decision.svg)
 
 <details>
 <summary>Legendă — cine deține decizia</summary>
 
-- **Săgeata întreruptă** arată contribuția consultativă a checkpointului, care păstrează contextul revizuit.
-- **Săgeata continuă dinspre rezultatul nativ** arată dovada pe care se bazează decizia proiectului. [Guvernanța Atlas](../../README.md#rag-langgraph)
+- **Bază și cale.** Pentru un test protejat, proiectul identifică intrarea eligibilă pentru baza și calea revizuite. [Registrele proiectelor](../../README.md#test-change-registers)
+- **Probă nativă.** Proiectul verifică dacă rezultatul original corespunde selecției cerute de control.
+- **Checkpoint LangGraph.** Păstrează contextul revizuit și poate semnala lipsuri în selecție sau dovezi.
 
 </details>
 
@@ -97,7 +98,7 @@ Whist pornește de la modul și nivelul de testare. Chess indexează probele și
 <details>
 <summary>Legendă — când se pot reutiliza dovezile</summary>
 
-La reluare, confruntă sursa, selecția și recepțiile originale cu contextul salvat.
+La reluare, confruntă sursa, selecția și recepțiile originale cu contextul salvat. Pentru o cale de test protejată, verifică dacă intrarea mai este eligibilă pentru domeniul revizuit.
 
 | Observație la reluare | Decizie |
 | --- | --- |

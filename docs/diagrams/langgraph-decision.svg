@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="118" viewBox="0 0 440 118" role="img" aria-labelledby="title description">
-  <title id="title">Revizuire consultativă și calificare nativă</title>
-  <desc id="description">Ghidurile citate orientează checkpointul LangGraph. Checkpointul are rol consultativ, iar dovada nativă susține decizia proiectului.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="116" viewBox="0 0 556 116" role="img" aria-labelledby="title description">
+  <title id="title">De la controlul local la decizia proiectului</title>
+  <desc id="description">Baza și calea identifică un control eligibil. Proba nativă susține decizia proiectului. Checkpointul LangGraph păstrează contextul și poate semnala lipsuri.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
       <path class="arrow" d="M0 0L7 3.5L0 7Z"/>
@@ -24,19 +24,25 @@
       .edge { stroke: #181818; }
     }
   </style>
-  <rect class="background" width="440" height="118" rx="8"/>
-  <path class="route" d="M98 26 H154"/>
-  <text class="edge" x="126" y="19">ghidează</text>
-  <path class="route advisory" d="M268 26 C300 26 305 53 336 53"/>
-  <text class="edge" x="303" y="31">orientează</text>
-  <path class="route" d="M268 92 C300 92 305 65 336 65"/>
-  <text class="edge" x="303" y="94">susține</text>
-  <rect class="box" x="10" y="9" width="88" height="34" rx="6"/>
-  <text class="node" x="54" y="31">Ghiduri</text>
-  <rect class="box" x="155" y="9" width="113" height="34" rx="6"/>
-  <text class="node" x="211.5" y="31">Checkpoint</text>
-  <rect class="box" x="155" y="75" width="113" height="34" rx="6"/>
-  <text class="node" x="211.5" y="97">Rezultat nativ</text>
-  <rect class="box" x="337" y="42" width="93" height="34" rx="6"/>
-  <text class="node" x="383.5" y="64">Decizie</text>
+  <rect class="background" width="556" height="116" rx="8"/>
+  <path class="route" d="M113 29 H153"/>
+  <text class="edge" x="133.5" y="23">alege</text>
+  <path class="route" d="M263 29 H309"/>
+  <text class="edge" x="286.5" y="23">cere</text>
+  <path class="route" d="M412 29 H460"/>
+  <text class="edge" x="436.5" y="23">susține</text>
+  <path class="route advisory" d="M61 46 V92 H182"/>
+  <text class="edge" x="121" y="85">context</text>
+  <path class="route advisory" d="M353 92 H504 V47"/>
+  <text class="edge" x="425" y="85">consultativ</text>
+  <rect class="box" x="9" y="12" width="104" height="34" rx="6"/>
+  <text class="node" x="61" y="34">Bază și cale</text>
+  <rect class="box" x="154" y="12" width="109" height="34" rx="6"/>
+  <text class="node" x="208.5" y="34">Control local</text>
+  <rect class="box" x="310" y="12" width="102" height="34" rx="6"/>
+  <text class="node" x="361" y="34">Probă nativă</text>
+  <rect class="box" x="461" y="12" width="86" height="34" rx="6"/>
+  <text class="node" x="504" y="34">Decizie</text>
+  <rect class="box" x="183" y="75" width="170" height="34" rx="6"/>
+  <text class="node" x="268" y="97">Checkpoint LangGraph</text>
 </svg>
