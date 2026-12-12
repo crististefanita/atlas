@@ -181,9 +181,9 @@ flowchart LR
 <details>
 <summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Aliniere.** Confruntăm cerințele și selecțiile din ghid cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
-- **Probă nativă.** Comparăm comportamentul observat cu așteptarea din contract.
-- **Dovadă auditabilă.** Păstrăm sursa, selecția executată, condițiile și rezultatul nativ, ca omul și agentul AI să poată verifica afirmația.
+- **Aliniere** — Cerințele și selecțiile din ghid, confruntate cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- **Probă nativă** — Așteptarea din contract, confruntată cu observația.
+- **Dovadă** — Sursa rulării · Cazurile executate · Condițiile · Rezultatul nativ.
 
 </details>
 
@@ -194,4 +194,5 @@ flowchart LR
 
 ### Ce putem reutiliza
 
-Reutilizăm o practică după ce îi verificăm ipotezele în contextul nou. Reutilizăm o dovadă dacă îi putem regăsi rularea și confirma că acoperă aceeași afirmație, cu intrări relevante echivalente.
+- **Practică** — Ipoteze verificate în noul context.
+- **Dovadă** — Rularea originală identificată · Aceeași afirmație · Intrări relevante echivalente.
