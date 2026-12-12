@@ -2,25 +2,28 @@
   <title id="title">ATF frameworks, Shop ports, and shared libraries</title>
   <desc id="description">The atf_CS, atf_ts and atf_py ports follow the atf_j8 Shop model and use atf_j0 through the JVM bridge. Java frameworks also use atf_j0.</desc>
   <defs>
+    <linearGradient id="node-border">
+      <stop offset="0%" stop-color="#d5d5d5"/>
+      <stop offset="100%" stop-color="#e3e3e3"/>
+    </linearGradient>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
       <path class="arrow" d="M0 0L7 3.5L0 7Z"/>
     </marker>
   </defs>
   <style>
     .group { fill: none; stroke: #b6c0cc; }
-    .box { fill: #ffffff; stroke: #8c99a8; }
-    .reference { fill: #edf3f8; stroke: #7d98ae; }
+    .box { fill: #eee; stroke: url(#node-border); filter: drop-shadow(1px 2px 2px #b9b9b9); }
+    .box.reference { fill: #edf3f8; stroke: #7d98ae; }
     .route { fill: none; stroke: #647282; stroke-width: 1.4; marker-end: url(#arrow); }
     .advisory { stroke-dasharray: 4 3; }
     .arrow { fill: #647282; }
     text { text-anchor: middle; font-family: system-ui, sans-serif; fill: #253241; }
-    .node { font-size: 13px; font-weight: 650; }
+    .node { font-family: "Trebuchet MS", Verdana, Arial, sans-serif; font-size: 15px; fill: #000; }
+    .node.reference { fill: #17354c; }
     .group-title, .edge { font-size: 12px; }
     .group-title { font-weight: 600; }
     @media (prefers-color-scheme: dark) {
       .group { stroke: #606f80; }
-      .box { fill: #222c38; stroke: #8a9aab; }
-      .reference { fill: #243746; stroke: #91acc3; }
       .route { stroke: #a7b5c5; }
       .arrow { fill: #a7b5c5; }
       text { fill: #e5edf6; }
@@ -36,18 +39,18 @@
   <text class="edge" x="356" y="73">uses</text>
   <text class="edge" x="250" y="141">uses via JVM</text>
   <text class="edge" x="175" y="44">follows</text>
-  <rect class="box" x="24" y="41" width="100" height="22" rx="5"/>
-  <rect class="box" x="24" y="70" width="100" height="22" rx="5"/>
-  <rect class="box" x="24" y="99" width="100" height="22" rx="5"/>
+  <rect class="box" x="24" y="41" width="100" height="22"/>
+  <rect class="box" x="24" y="70" width="100" height="22"/>
+  <rect class="box" x="24" y="99" width="100" height="22"/>
   <text class="node" x="74" y="57">atf_CS</text>
   <text class="node" x="74" y="86">atf_ts</text>
   <text class="node" x="74" y="115">atf_py</text>
-  <rect class="box reference" x="214" y="41" width="100" height="22" rx="5"/>
-  <rect class="box" x="214" y="70" width="100" height="22" rx="5"/>
-  <rect class="box" x="214" y="99" width="100" height="22" rx="5"/>
-  <text class="node" x="264" y="57">atf_j8</text>
+  <rect class="box reference" x="214" y="41" width="100" height="22"/>
+  <rect class="box" x="214" y="70" width="100" height="22"/>
+  <rect class="box" x="214" y="99" width="100" height="22"/>
+  <text class="node reference" x="264" y="57">atf_j8</text>
   <text class="node" x="264" y="86">ATF_AI</text>
   <text class="node" x="264" y="115">atf_j1 · atf_j2</text>
-  <rect class="box" x="386" y="65" width="78" height="32" rx="5"/>
+  <rect class="box" x="386" y="65" width="78" height="32"/>
   <text class="node" x="425" y="86">atf_j0</text>
 </svg>
