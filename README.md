@@ -20,23 +20,12 @@ The map connects the Shop ports and Java frameworks to the libraries they use.
 
 <a id="java-examples"></a>
 
-```mermaid
-%%{init: {"theme":"neutral","look":"classic","layout":"dagre","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":8,"padding":5,"diagramPadding":8,"minNodeWidth":12}}}%%
-flowchart LR
-    accTitle: How the ATF projects share libraries
-    accDescr: The Shop ports follow Java J8 and use J0 libraries through the JVM bridge. Java J8 and the other Java projects use the libraries directly.
-    Ports["Shop ports"] -.->|follow| J8["Java J8"]
-    Ports -->|via JVM| J0["J0 libraries"]
-    J8 -->|uses| J0
-    Java["Java consumers"] -->|use| J0
-    classDef reference fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class J8 reference
-```
+![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legend — dependencies and project guides</summary>
 
-- **Solid arrows** show use of [atf_j0](#platforma-atf). Java J8 and the other Java consumers load the libraries directly. The Shop ports use the JVM bridge.
+- **Solid arrows** show use of [atf_j0](#platforma-atf). Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
 - **Dashed arrow** links the ports to the [Shop scenario reference](#automatizare).
 
 - **ATF J0 · Shared libraries** — Publishes reusable testing, reporting and governance libraries. [J0 README](https://github.com/crististefanita/atf_j0/blob/main/README.md)
