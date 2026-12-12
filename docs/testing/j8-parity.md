@@ -1,23 +1,25 @@
 # Paritatea Shop în ATF
 
-Comparația folosește Java J8 ca reper pentru comportamentul urmărit în fiecare scenariu Shop.
+Java J8 stabilește comportamentul așteptat și dovezile cerute pentru cele șase scenarii Shop. Fiecare ediție rulează selecția cu Playwright și Selenium.
+
+[Rezultate calificate](#latest-qualification) · [Contractul scenariilor](#reguli-observabile) · [Admiterea dovezilor](j8-runner-parity.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Aceeași selecție Shop pe două motoare
-    accDescr: Java J8 furnizează șase scenarii. Fiecare motor rulează selecția separat și produce dovezi proprii.
-    Cases["J8 · 6 scenarii"] -->|rulează pe| Playwright["Playwright"]
-    Cases -->|rulează pe| Selenium["Selenium"]
-    Playwright -->|produce| Results["Dovezi"]
+    accTitle: Un contract Shop, cu rezultate proprii fiecărui motor
+    accDescr: Cele șase scenarii Java J8 definesc reperul pentru fiecare ediție. Playwright și Selenium rulează selecția separat și produc dovezi pentru propriile rulări.
+    Cases["Contract J8"] -->|verificat cu| Playwright["Playwright"]
+    Cases -->|verificat cu| Selenium["Selenium"]
+    Playwright -->|produce| Results["Dovezi de rulare"]
     Selenium -->|produce| Results
 ```
 
 <details>
 <summary>Legendă — cum se citește comparația</summary>
 
-- **Reperul** fixează comportamentul așteptat înainte de rulare.
-- **Rezultatele celor două motoare** se citesc separat. Linkul din fiecare rând duce la rapoartele originale ale proiectului.
+- **Reperul** fixează comportamentul așteptat și dovezile UI și API cerute în fiecare caz.
+- **Dovada fiecărui motor** aparține rulării sale. În catalogul proiectului, alege motorul pentru rezultatul nativ și raportul original.
 
 </details>
 
@@ -30,7 +32,7 @@ flowchart LR
 
 ## Lot calificat
 
-În acest lot publicat, cele trei porturi au trecut 36/36 verificări. Rândul Java arată rulările de referință.
+În lotul publicat, cele trei porturi au trecut **36/36** de verificări. Rândul Java arată rulările de referință.
 
 Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit două bucăți Pliers din stoc și au verificat același preț, aceeași cantitate și aceeași plată ca J8.
 
@@ -48,20 +50,20 @@ Fiecare rezultat se aplică sursei consemnate pentru rularea lui. Pentru o reviz
 
 ## Ce acoperă cele șase scenarii
 
-| Scenariu | Ce urmărește verificarea |
-| --- | --- |
-| Catalog | Primul produs își păstrează identitatea din listă până în pagina de detaliu. |
-| Cumpărare ca invitat | Pașii din browser se potrivesc cu schimburile API observate. |
-| Cumpărare ca invitat cu dovadă din interfață | Parcursul vizibil se încheie cu confirmarea comenzii. |
-| Cumpărare ca invitat într-un singur flux | Un singur traseu din raport grupează verificările vizibile ale cumpărării. |
-| Cont nou | Înregistrarea și cumpărarea duc la aceeași comandă în browser și în API. |
-| Cont existent | Autentificarea, facturarea și plata duc la aceeași comandă în browser și în API. |
+| Scenariu | Ce îl distinge | Dovadă cerută |
+| --- | --- | --- |
+| Catalog | Primul produs își păstrează identitatea din listă până în pagina de detaliu. | Produsul în UI |
+| Cumpărare ca invitat | Vizitatorul finalizează cumpărarea. | UI și schimburi API observate pasiv |
+| Cumpărare ca invitat cu dovadă din interfață | Vizitatorul finalizează cumpărarea cu observații la fiecare checkpoint. | UI la fiecare checkpoint |
+| Cumpărare ca invitat într-un singur flux | Un checkpoint grupează verificările vizibile ale cumpărării. | Un checkpoint UI consolidat |
+| Cont nou | Pregătirea înregistrează și autentifică un cont nou. | Cumpărarea în UI și API |
+| Cont existent | Pregătirea autentifică un cont existent. | Cumpărarea în UI și API |
 
 ## Păstrăm contractul între limbaje
 
-Când se schimbă un scenariu, compară precondițiile, rezultatul așteptat independent și observațiile UI sau API cerute cu [contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md). Confruntă apoi cazurile selectate cu rezultatul nativ al fiecărui motor.
+Când se schimbă un scenariu, compară precondițiile, rezultatul așteptat independent și observațiile UI sau API cerute. Caută același caz în rezultatul original al fiecărui motor. [Contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md)
 
-Păstrează aceleași observații prin mecanismele firești fiecărui mediu de execuție. Consemnează regula verificată la proiectul responsabil. [Verifică legătura dintre cod, teste și ghiduri](README.md#contract-continuity)
+Consemnează regula verificată în ghidul proiectului responsabil. [Verifică legătura dintre cod, teste și ghiduri](README.md#contract-continuity)
 
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>

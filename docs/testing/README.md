@@ -2,36 +2,9 @@
 
 ## Pe scurt
 
-Alege o probă, reia o calificare sau urmărește dovezile unei ediții publicate.
+[Indexul proiectelor](../../README.md#testing-and-governance) duce la matricea, strategia de execuție și dovezile fiecărui proiect.
 
-[Indexul proiectelor](../../README.md#testing-and-governance) · [Model de testare](#model-comun-de-testare) · [Verifică schimbarea](#contract-continuity) · [Exemple](#exemple-din-whist-și-chess) · [RAG și LangGraph](#rag-și-langgraph) · [Dovezi](#dovezi-și-responsabili)
-
-## Verificări Atlas
-
-Folosește [indexul proiectelor](../../README.md#testing-and-governance) pentru a găsi matricea, strategia, dovezile și registrul fiecărui proiect.
-
-| Când se schimbă Atlas | Verificare | Acceptare |
-| --- | --- | --- |
-| Se mută un link sau o secțiune | Deschide destinația și ancora fără autentificare. Verifică ambele ediții. | Ghidurile curente trimit la ramura proiectului. Dovezile istorice trimit la sursa care le-a produs. |
-| Se schimbă o afirmație | Citește ghidul proiectului, sursa relevantă și rezultatul original. | Textul identifică comportamentul observat, selecția și condițiile. |
-| Se schimbă o diagramă sau o traducere | Compară nodurile, legăturile și legenda. Verifică lectura pe ecran îngust. | Ambele ediții transmit aceleași relații și referințe. |
-| Se schimbă selecția sau dovezile Shop | Compară comportamentul așteptat cu reperul Java. | [Comparația J8](j8-parity.md#latest-qualification) trimite la rezultatele corespunzătoare. |
-
-[Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/practices/README_Atf_DocumentationBestPractices.md#diagrame-o-întrebare-o-perspectivă)
-
-<a id="contract-continuity"></a>
-
-### Păstrează continuitatea dintre cod, teste și ghiduri
-
-Urmărește același contract în implementare, în proba selectată și în ghidul proiectului responsabil.
-
-| Ce se schimbă | Ce reverifici | Ce actualizezi |
-| --- | --- | --- |
-| Contractul sau declarația de build | Rulează proba focalizată pe comportamentul schimbat. Compară selecțiile și cerințele documentate cu configurația de build. | Aliniază ghidul la comportamentul, configurația și selecția reale. |
-| Un test protejat sau un selector | Găsește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută de proiect. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Leagă schimbarea de rezultatul original și consemnează controlul în registrul proiectului. |
-| Dovada sau contextul pe care îl reutilizezi | Identifică sursa, selecția executată și rezultatul. Compară intrările inițiale cu cele ale schimbării în curs de revizuire. | Păstrează citarea sursei, rezultatul nativ și condițiile de reutilizare. |
-
-[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+[Alege proba](#model-comun-de-testare) · [Verifică schimbarea](#contract-continuity) · [Reia calificarea](#reia-o-rulare-de-calificare) · [Urmărește dovada](#dovezi-și-responsabili)
 
 ## Model comun de testare
 
@@ -64,15 +37,18 @@ flowchart LR
 | Sanity pe platformă | O observație țintită pe platforma reală | Chess redeschide analiza unei partide după repornirea procesului aplicației instalate. [Game Review pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei) |
 | E2E | Un parcurs al utilizatorului prin aplicație | Shop urmărește cumpărarea din browser până la confirmarea comenzii. [Scenariile Shop](j8-parity.md#reguli-observabile) |
 
-Admiterea dovezilor ține de guvernanță. Verificatorul C# respinge un rezultat nativ care aparține altei rulări. [Controalele pentru dovezi NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-governance/src/test/NativeRunEvidenceTests.cs)
+### Exemple din Whist și Chess
 
-## Exemple din Whist și Chess
+<details>
+<summary>Probe focalizate și limite de platformă</summary>
 
 | Comportament afectat | Probă focalizată | Când contează platforma |
 | --- | --- | --- |
 | Locurile sau cărțile se deplasează când se schimbă tura în Whist | Verifică limitele fixe ale locurilor și pozițiile așteptate ale cărților între stările controlate. Un loc deplasat arată dacă proba detectează regresia. [Continuitatea mesei](https://github.com/crististefanita/whist/blob/main_RO/whist-lab-app/card-table-core/README.md#verificare) | Folosește profilul de ecran afectat când se schimbă compoziția nativă, dimensiunea fontului sau interacțiunea în browser. |
 | Comenzile de rejucare restrâng tabla Chess | Verifică dacă o explicație lungă lasă pătratul tablei la dimensiunea alocată. [Testul de geometrie](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/src/test/java/ro/atf/chess/board/ReplayBoardLayoutTest.java) | Folosește profilul de randare afectat când se schimbă aspectul sau adaptorul de intrare. [Rejucare pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/android-replay.md#proba-compactă-de-release) |
 | Analiza finală din Chess repetă o căutare salvată | Restaurează colectorul salvat și verifică dacă cere doar calculele rămase. [Strategia Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md#alegerea-nivelului) | Folosește proba semnată când afirmația privește APK-ul distribuit și furnizorul pe care îl include. [Game Review pe Android](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/android/apk-review.md#calificarea-android-a-analizei-partidei) |
+
+</details>
 
 ### Mută o verificare la un nivel inferior
 
@@ -84,27 +60,40 @@ Admiterea dovezilor ține de guvernanță. Verificatorul C# respinge un rezultat
 
 [Scenariile Shop și rezultatele așteptate](j8-parity.md#reguli-observabile) · [Rezultate native și rapoarte](j8-runner-parity.md)
 
+<a id="contract-continuity"></a>
+
+## Păstrează continuitatea dintre cod, teste și ghiduri
+
+Urmărește același contract în implementare, în proba selectată și în ghidul proiectului responsabil.
+
+| Ce se schimbă | Ce reverifici | Ce actualizezi |
+| --- | --- | --- |
+| Contractul sau declarația de build | Rulează proba focalizată pe comportamentul schimbat. Compară selecțiile și cerințele documentate cu configurația de build. | Aliniază ghidul la comportamentul, configurația și selecția reale. |
+| Un test protejat sau un selector | Găsește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută de proiect. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Leagă schimbarea de rezultatul original și consemnează controlul în registrul proiectului. |
+| Dovada sau contextul pe care îl reutilizezi | Identifică sursa, selecția executată și rezultatul. Compară intrările inițiale cu cele ale schimbării în curs de revizuire. | Păstrează citarea sursei, rezultatul nativ și condițiile de reutilizare. |
+
+[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+
 ## RAG și LangGraph
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: De la o schimbare protejată la decizia proiectului
-    accDescr: Baza și calea revizuite identifică un control. Controlul indică proba nativă, iar rezultatul susține decizia proiectului. LangGraph poate semnala lipsuri folosind contextul revizuit.
-    Scope["Bază și cale"] -->|identifică| Control["Control local"]
-    Control -->|cere| Native["Probă nativă"]
-    Native -->|susține| Decision["Decizia proiectului"]
-    Scope -.->|oferă context| Review["LangGraph"]
-    Review -.->|semnalează lipsuri| Decision
+    accTitle: Cum ajung citările și rezultatul nativ în revizuire
+    accDescr: RAG regăsește citări, iar LangGraph aduce contextul în revizuire. Rezultatul nativ furnizează dovada, iar politica proiectului guvernează decizia.
+    Sources["Surse"] -.->|citări| Context["RAG · LangGraph"]
+    Context -.->|orientează| Review["Revizuire"]
+    Native["Rezultat nativ"] -->|susține| Review
+    Review -->|fundamentează| Decision["Decizie"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
+    class Context advisory
 ```
 
 <details>
 <summary>Legendă — ce susține decizia proiectului</summary>
 
-- Controlul eligibil leagă calea protejată de selecție și de proba cerută. [Registrele proiectelor](../../README.md#test-change-registers)
-- Proiectul confruntă rezultatul original cu selecția. Traseul întrerupt indică observațiile consultative din contextul revizuit.
+- Controlul local indică selecția nativă pentru o schimbare protejată. [Registrele proiectelor](../../README.md#test-change-registers)
+- Săgețile întrerupte aduc context citat în revizuire. Proiectul confruntă rezultatul nativ cu selecția și decide dacă dovada respectă politica sa.
 
 </details>
 
@@ -121,12 +110,12 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Ce se poate reutiliza după o pauză
-    accDescr: Confruntă sursa, selecția și recipisele cu checkpointul. Reutilizează rezultatul admis, completează proba rămasă sau revizuiește diferența în proiect.
-    Saved["Checkpoint"] -->|confruntă| Inputs{"Sursă și recipise"}
-    Inputs -->|admise| Resume["Reia lucrul rămas"]
-    Inputs -->|în așteptare| Complete["Completează proba"]
-    Inputs -->|schimbate| Review["Revizuiește diferența"]
+    accTitle: Ce putem folosi dintr-o rulare salvată
+    accDescr: Confruntă sursa, selecția și recipisele cu checkpointul. Reutilizează rezultatul complet admis, reia proba rămasă sau revizuiește intrările care diferă.
+    Saved["Checkpoint"] -->|compară| Inputs{"Intrări și recipise"}
+    Inputs -->|dovadă admisă| Reuse["Reutilizează"]
+    Inputs -->|de completat| Continue["Reia proba"]
+    Inputs -->|diferențe| Review["Revizuiește"]
 ```
 
 <details>
@@ -164,10 +153,19 @@ flowchart LR
 
 ### Închide auditul
 
-| Întrebare | Verificare |
-| --- | --- |
-| Au rulat cazurile selectate? | Compară identitățile cazurilor cerute și executate. Consemnează eșecurile, blocajele și cazurile nerulate, cu motivul lor. |
-| Raportul și rezultatul nativ coincid? | Potrivește verdictele, comparațiile și capturile originale cu rularea. Numără o singură dată fiecare caz prezentat în mai multe forme. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
+- **Selecția.** Compară cazurile cerute și executate. Consemnează eșecurile, blocajele și cazurile nerulate, cu motivul lor.
+- **Concordanța.** Leagă verdictele și observațiile de rularea originală. Numără o singură dată fiecare caz prezentat în rezultatul nativ și în raport. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor)
+
+## Verificări Atlas
+
+| Când se schimbă Atlas | Verificare | Acceptare |
+| --- | --- | --- |
+| Se mută un link sau o secțiune | Deschide destinația și ancora fără autentificare. Verifică ambele ediții. | Ghidurile curente trimit la ramura proiectului. Dovezile istorice trimit la sursa care le-a produs. |
+| Se schimbă o afirmație | Citește ghidul proiectului, sursa relevantă și rezultatul original. | Textul identifică comportamentul observat, selecția și condițiile. |
+| Se schimbă o diagramă sau o traducere | Compară nodurile, legăturile și legenda. Verifică lectura pe ecran îngust. | Ambele ediții transmit aceleași relații și referințe. |
+| Se schimbă selecția sau dovezile Shop | Compară comportamentul așteptat cu reperul Java. | [Comparația J8](j8-parity.md#latest-qualification) trimite la rezultatele corespunzătoare. |
+
+[Bune practici J0 pentru documentație](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/practices/README_Atf_DocumentationBestPractices.md#diagrame-o-întrebare-o-perspectivă)
 
 ## Feedback pentru documentația ATF
 

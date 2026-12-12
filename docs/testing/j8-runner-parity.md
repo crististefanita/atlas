@@ -1,6 +1,8 @@
 # Cum acceptă ATF dovezile Shop
 
-Dovezile Shop se califică atunci când rezultatul nativ aparține selecției verificate, iar raportul Extent descrie aceeași rulare.
+Leagă selecția, sursa rulării și raportul Extent de rezultatul nativ original. Calificarea se referă la acea rulare.
+
+[Evaluarea lotului](#evaluare) · [Dovezi pe mediu de execuție](#dovezi-pe-mediu-de-execuție) · [Proba de componentă Selenium](#de-la-idee-la-o-schimbare-atf-verificată)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -18,13 +20,16 @@ flowchart LR
 
 - **Rezultatul nativ** identifică testele executate și verdictele lor. Compară-l cu selecția cerută.
 - **Extent** adaugă comparațiile și capturile. Proiectul le confruntă cu rezultatele native înainte să admită raportul în catalog.
-- **Recipisa rulării** leagă sursa de inventarul dovezilor. Jurnalul de execuție consemnează pornirea și închiderea browserului.
+- **Recipisa rulării** leagă sursa de inventarul dovezilor. Folosește jurnalul de execuție pentru afirmații despre pornirea și închiderea browserului.
 
 </details>
 
 ## Evaluare
 
-Notele sintetizează rezultatele [lotului calificat](j8-parity.md#lot-calificat). Adunăm scenariile trecute pe Playwright și Selenium. Numărăm o verificare a sursei pentru fiecare motor al cărui manifest consemnează `currentSource: PASSED`.
+Notele sunt procente pentru [lotul calificat](j8-parity.md#lot-calificat), calculate pe două axe.
+
+- **Scenarii.** Șase cazuri pe motor, în total douăsprezece pe Playwright și Selenium.
+- **Sursă.** O verificare pe motor atunci când manifestul publicat consemnează `currentSource: PASSED` pentru rularea respectivă.
 
 | Port | Scenarii trecute | Rulări cu sursa verificată | Manifest |
 | --- | ---: | ---: | --- |
@@ -42,9 +47,9 @@ Notele sintetizează rezultatele [lotului calificat](j8-parity.md#lot-calificat)
 
 | Ediție | Ce păstrează rularea | Cum se verifică |
 | --- | --- | --- |
-| C# | Un raport Extent și un set de măsurători pentru toate clasele UI selectate în sesiunea NUnit a unui motor. | Două clase cu rezultate native diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
+| C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Clasele cu rezultate diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
 | TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă cazurile, totalurile și identitatea raportului cu selecția. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md) |
-| Python | Timpii și starea eliberării pentru ambele motoare. Cazurile de mai jos arată cum se interpretează. | Probele de componentă verifică ordinea, durata și rezultatul fiecărei faze, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| Python | XML pytest, timpii fazelor și rezultatele închiderii pentru ambele motoare. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 
 <a id="diferențe-rămase"></a>
 
@@ -58,14 +63,21 @@ Notele sintetizează rezultatele [lotului calificat](j8-parity.md#lot-calificat)
 
 ## De la idee la o schimbare ATF verificată
 
-<details>
-<summary>Legendă — schimbarea Selenium în practică</summary>
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Verificarea izolată a timeout-ului de navigare Selenium
+    accDescr: Expirarea apelului HTTP putea ascunde timeout-ul nativ de navigare. O pagină locală blocată permite verificarea cu NUnit a timeout-ului când navigarea și transportul WebDriver au limite separate.
+    Risk["Timeout mascat"] -->|izolat pe| Probe["Pagină blocată"]
+    Probe -->|verifică| Fix["Limite separate"]
+```
 
-| Revizuire | Ce a arătat verificarea |
-| --- | --- |
-| Observație | În C# Selenium, expirarea apelului HTTP putea ascunde timeout-ul de navigare dat de ChromeDriver. |
-| Probă de componentă | O pagină locală ține conexiunea deschisă fără să răspundă. NUnit confirmă că Selenium returnează timeout-ul nativ de navigare. [Dovada NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page) |
-| Limita dovezii | Cauza întârzierii paginii din rularea inițială a rămas neconfirmată. |
+<details>
+<summary>Legendă — proba și domeniul ei</summary>
+
+- **Observație.** Expirarea apelului HTTP putea ascunde timeout-ul de navigare al ChromeDriver.
+- **Dovadă.** O pagină locală ține conexiunea deschisă. NUnit confirmă că Selenium returnează timeout-ul de navigare cu limitele separate. [Dovada NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page)
+- **Domeniu.** Proba stabilește răspunsul adaptorului în condiții controlate. Cauza întârzierii din rularea inițială rămâne deschisă.
 
 </details>
 
