@@ -22,16 +22,15 @@ flowchart LR
 
 ## Assessment
 
-A score of 100 means the reviewed guarantee matches J8 for the stated scope. Intermediate scores express the review judgment. The [runtime evidence](#evidence-by-runtime) records the verified changes.
+Scores summarize the [qualified cohort](j8-parity.md#qualified-cohort). Add the scenario passes from Playwright and Selenium. Count one source verification per engine when the manifest records `currentSource: PASSED`.
 
-| Axis | C# | TypeScript | Python |
-| --- | ---: | ---: | ---: |
-| Six Shop scenarios | 100 | 100 | 100 |
-| Runner verdict and cleanup | 98 | 97 | 97 |
-| Agreement between result and report | 99 → 100 | 99 → 100 | 99 |
-| Visibility into setup and release | 98 | 98 | 97 → 100 |
-| Acceptance of the published Shop evidence | 100 | 100 | 100 |
-| Traceability to the original run | 100 | 100 | 100 |
+| Port | Scenario passes | Runs with verified source | Manifest |
+| --- | ---: | ---: | --- |
+| C# | 100 (12/12) | 100 (2/2) | [C#](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+| TypeScript | 100 (12/12) | 100 (2/2) | [TypeScript](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+| Python | 100 (12/12) | 100 (2/2) | [Python](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+
+[Runtime evidence](#evidence-by-runtime) describes the checks for verdicts, reporting and cleanup.
 
 <a id="changes-and-remaining-differences"></a>
 
@@ -53,7 +52,7 @@ A score of 100 means the reviewed guarantee matches J8 for the stated scope. Int
 | --- | --- |
 | Python · Playwright | Python and Java close the context, browser and runtime in that order. The browser trace identifies how much of the close waits for Chromium itself to exit. [Python measurements](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | Python · Selenium | W3C quit closes the session. The adapter stops the local driver directly and checks that it exited before cleaning the profile. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
-| C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [C# provider](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/README.md) |
+| C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [Timeout implementation](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## From idea to a verified ATF change
 
@@ -63,7 +62,7 @@ A score of 100 means the reviewed guarantee matches J8 for the stated scope. Int
 | Review | What the check showed |
 | --- | --- |
 | Observation | In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. |
-| Check | A stalled local page let the component check confirm that NUnit received the native navigation error after the deadlines were separated. |
+| Local probe | With a stalled local page, NUnit received the native navigation error after the deadlines were separated. |
 | Scope | The cause of the delay on the original page remained unconfirmed. |
 
 </details>

@@ -66,4 +66,4 @@ For each scenario, compare the preconditions, the independent expected result an
 <a id="architecture-and-governance"></a>
 <a id="retained-evidence-and-acceptance"></a>
 
-[Runner, reporting and governance scores](j8-runner-parity.md#assessment) · [Shop in the project map](../../README.md#automatizare)
+[Cohort scores and runner evidence](j8-runner-parity.md#assessment) · [Shop in the project map](../../README.md#automatizare)
