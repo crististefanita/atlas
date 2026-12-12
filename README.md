@@ -152,8 +152,6 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 **Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
 
-Atlas connects all three to an auditable test result. People and AI agents can follow the same references from the intended behavior to the producing source, the executed cases and the native verdict.
-
 <a id="engineering-context"></a>
 <a id="context"></a>
 <a id="what-we-learn-from-the-projects"></a>
@@ -167,23 +165,24 @@ Atlas connects all three to an auditable test result. People and AI agents can f
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: From feedback to auditable evidence and reusable context
-    accDescr: Feedback identifies what to investigate. Code, documentation and tests frame the check. Its auditable result supports a decision, and the guide records the rule, the evidence and its scope for future reviews.
-    Feedback["Feedback"] -->|prompts| Check["Check"]
-    Contract["Code · Docs · Tests"] -->|frame| Check
-    Check -->|evidence| Decision["Decision"]
-    Decision -->|recorded in| Context["Reusable<br/>context"]
-    classDef retained fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context retained
+    accTitle: Code, documentation and tests lead to shared evidence
+    accDescr: Executable checks compare documented requirements and selections with the source or build configuration. The native test checks the expected behavior. People and AI agents can verify the same evidence against its source and original result.
+    Inputs["Code<br/>Documentation<br/>Tests"] -->|declarations| Align["Alignment<br/>check"]
+    Inputs -->|expectations| Run["Native<br/>check"]
+    Align -->|findings| Evidence["Auditable evidence<br/>Source · cases<br/>Verdict"]
+    Run -->|verdict| Evidence
+    Evidence -->|checked by| Person["Person"]
+    Evidence -->|checked by| Agent["AI agent"]
+    classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
+    class Evidence audit
 ```
 
 <details>
-<summary>Legend — what each step establishes</summary>
+<summary>Legend — what we verify and retain</summary>
 
-- **Feedback.** Describe the observation and what would establish that the issue is resolved.
-- **Check.** Start from the behavior expected by the contract and choose the smallest test that can observe it. An auditable result identifies the producing source, the executed selection, the conditions and the native verdict.
-- **Decision.** The project decides whether the evidence supports the conclusion. Changes to protected tests require explicit approval.
-- **Context.** The guide retains the rule, the reason for the decision and what the check established. Executable documentation checks compare documented requirements and selections with the source or build configuration. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+- **Alignment.** Compare documented requirements and selections with the source or build configuration. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+- **Native check.** Compare the observed behavior with the expectation in the contract.
+- **Auditable evidence.** Retain the source, executed selection, conditions and native result so both readers can verify the claim.
 
 </details>
 
