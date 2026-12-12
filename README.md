@@ -20,23 +20,12 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 <a id="java-examples"></a>
 
-```mermaid
-%%{init: {"theme":"neutral","look":"classic","layout":"dagre","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":8,"padding":5,"diagramPadding":8,"minNodeWidth":12}}}%%
-flowchart LR
-    accTitle: Cum folosesc proiectele ATF bibliotecile comune
-    accDescr: Porturile Shop urmează Java J8 și folosesc bibliotecile J0 prin puntea JVM. Java J8 și celelalte proiecte Java le folosesc direct.
-    Ports["Porturi Shop"] -.->|urmează| J8["Java J8"]
-    Ports -->|prin JVM| J0["Biblioteci J0"]
-    J8 -->|consumă| J0
-    Java["Cadre Java"] -->|consumă| J0
-    classDef reference fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class J8 reference
-```
+![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
 
 <details>
 <summary>Legendă — dependențe și ghiduri de proiect</summary>
 
-- **Săgețile continue** arată folosirea bibliotecilor [atf_j0](#platforma-atf). Java J8 și celelalte proiecte Java le încarcă direct. Porturile Shop folosesc puntea JVM.
+- **Săgețile continue** arată folosirea bibliotecilor [atf_j0](#platforma-atf). Proiectele Java le consumă direct. Porturile Shop folosesc puntea JVM.
 - **Săgeata întreruptă** leagă porturile de [reperul scenariilor Shop](#automatizare).
 
 - **ATF J0 · Biblioteci comune** — Publică bibliotecile reutilizabile de testare, raportare și guvernanță. [README J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md)
