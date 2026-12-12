@@ -62,7 +62,7 @@ Scores summarize the [qualified cohort](j8-parity.md#qualified-cohort). Add the 
 | Review | What the check showed |
 | --- | --- |
 | Observation | In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. |
-| Local probe | With a stalled local page, NUnit received the native navigation error after the deadlines were separated. |
+| Component probe | A local page holds its connection open without responding. NUnit confirms that Selenium returns the native page-load timeout. [NUnit evidence](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#selenium-stalled-page) |
 | Scope | The cause of the delay on the original page remained unconfirmed. |
 
 </details>
