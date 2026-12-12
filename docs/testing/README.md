@@ -72,13 +72,14 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 
 ## RAG and LangGraph
 
-![Advisory review and native qualification](../diagrams/langgraph-decision.svg)
+![From a protected test change to the project decision](../diagrams/langgraph-decision.svg)
 
 <details>
 <summary>Legend — who owns the decision</summary>
 
-- **Dashed arrow** carries advisory input from the checkpoint. The checkpoint records the context reviewed.
-- **Solid arrow from the native result** carries the evidence used by the project to decide. [Atlas governance](../../README.md#rag-langgraph)
+- **Base and path.** For a protected test, the project finds the eligible control at the reviewed base and path. [Project registers](../../README.md#test-change-registers)
+- **Native proof.** The project checks that the original result matches the selection required by the control.
+- **LangGraph checkpoint.** It retains the context reviewed and can flag gaps in the selection or evidence.
 
 </details>
 
@@ -95,7 +96,7 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 <details>
 <summary>Legend — when evidence can be reused</summary>
 
-On resume, compare the source, selection and original receipts with the saved context.
+On resume, compare the source, selection and original receipts with the saved context. For a protected test path, check the control’s eligibility against the reviewed scope.
 
 | Observation on resume | Decision |
 | --- | --- |

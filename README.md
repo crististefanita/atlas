@@ -89,7 +89,7 @@ flowchart LR
 
 </details>
 
-[Choose the test level](docs/testing/README.md#shared-test-model) · [Check what the evidence supports](#rag-langgraph)
+[Choose the test level](docs/testing/README.md#shared-test-model) · [Check what the evidence supports](#rag-langgraph) · [Test-change registers](#test-change-registers)
 
 <a id="ai-si-verificare"></a>
 <a id="rag-langgraph"></a>
@@ -102,17 +102,18 @@ flowchart LR
 
 ## RAG, LangGraph and shared governance
 
-The project applies its own policy to the evidence. RAG retrieves cited guidance and LangGraph can flag gaps for review.
+For protected tests, the project finds the applicable control and checks the evidence. RAG retrieves citable sources and LangGraph can flag gaps.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: How evidence reaches a project decision
-    accDescr: Native evidence and J0 controls support local verification. RAG retrieves cited guidance and LangGraph flags questions. The project makes the acceptance decision.
-    Evidence["Run evidence"] -->|feeds| Checks["Verification"]
-    Library["J0 controls"] -->|supplies| Checks
-    Checks -->|supports| Decision["Decision"]
-    Review["RAG · LangGraph"] -.->|advises| Decision
+    accTitle: How the local control guides verification
+    accDescr: The register identifies the required proof. Native results and J0 controls support local verification. RAG and LangGraph can flag gaps before the project decides.
+    Register["Local register"] -->|names the proof| Checks["Local verification"]
+    Evidence["Native result"] -->|supplies evidence| Checks
+    Library["J0 controls"] -->|support| Checks
+    Checks -->|support| Decision["Project decision"]
+    Review["RAG · LangGraph"] -.->|flags gaps| Checks
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Review advisory
 ```
@@ -129,6 +130,30 @@ flowchart LR
 | [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) | Reports in Extent | Assertions and verdict |
 
 J0 qualifies and publishes the libraries. J8 checks the package it loads and runs the controls selected by its own policy. [Shared library and local policy in J8](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy)
+
+</details>
+
+<a id="test-change-registers"></a>
+
+<details>
+<summary>Test-change registers</summary>
+
+For a protected test path, use the register maintained by the owning project.
+
+| Project | Test-change register |
+| --- | --- |
+| ATF J8 | [Register](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF C# | [Register](https://github.com/crististefanita/atf_CS/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF TypeScript | [Register](https://github.com/crististefanita/atf_ts/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF Python | [Register](https://github.com/crististefanita/atf_py/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J0 | [Register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF AI | [Register](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J1 | [Register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J2 | [Register](https://github.com/crististefanita/atf_j2/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J3 · Speech | [Executable controls](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/ATF_Workspace_Test_Controls.md#test-change-review) · [Historical register](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Whist | [Register](https://github.com/crististefanita/whist/blob/main/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow) |
+| Rentz | [Register](https://github.com/crististefanita/rentz/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Chess | [Register](https://github.com/crististefanita/chess/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
 
 </details>
 
