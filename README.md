@@ -63,8 +63,6 @@ Transcribes English audio locally. [Speech README](https://github.com/crististef
 
 </details>
 
-[Architecture labs](#games) introduce Whist, Rentz and Chess.
-
 </details>
 
 <a id="runtime-references"></a>
