@@ -180,9 +180,9 @@ flowchart LR
 <details>
 <summary>Legend — what we verify and retain</summary>
 
-- **Alignment.** Compare documented requirements and selections with the source or build configuration. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
-- **Native check.** Compare the observed behavior with the expectation in the contract.
-- **Auditable evidence.** Retain the source, executed selection, conditions and native result so both readers can verify the claim.
+- **Alignment** — Documented requirements and selections checked against the source or build configuration. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+- **Native check** — The expected behavior checked against the observation.
+- **Evidence** — Producing source · Executed cases · Conditions · Native result.
 
 </details>
 
@@ -193,4 +193,5 @@ flowchart LR
 
 ### What we can reuse
 
-We reuse a practice after checking its assumptions in the new context. We reuse evidence when we can trace it to its original run and confirm that it covers the same claim under equivalent relevant inputs.
+- **Practice** — Assumptions checked in the new context.
+- **Evidence** — Original run identified · Same claim · Equivalent relevant inputs.
