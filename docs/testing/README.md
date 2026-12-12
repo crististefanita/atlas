@@ -2,36 +2,9 @@
 
 ## At a glance
 
-Choose a check, resume a qualification, or trace a published edition to its evidence.
+The [project index](../../README.md#testing-and-governance) leads to each owner's matrix, execution strategy and evidence.
 
-[Project index](../../README.md#testing-and-governance) · [Test model](#shared-test-model) · [Verify a change](#contract-continuity) · [Examples](#worked-examples-from-whist-and-chess) · [RAG and LangGraph](#rag-and-langgraph) · [Evidence](#evidence-and-owners)
-
-## Atlas checks
-
-Use the [project index](../../README.md#testing-and-governance) to find the matrix, strategy, evidence and register owned by each project.
-
-| When Atlas changes | Check | Acceptance |
-| --- | --- | --- |
-| A link or section moves | Open the destination and its anchor without signing in. Check both editions. | Current guidance points to the owner’s branch. Historical evidence points to the source that produced it. |
-| A claim changes | Read the owning guide, relevant source and original result. | The text identifies the observed behavior, selection and conditions. |
-| A diagram or translation changes | Compare the nodes, links and legend. Check the narrow layout. | Both editions show the same relationships and references. |
-| The Shop selection or evidence changes | Compare the expected behavior with the Java reference. | The [J8 review](j8-parity.md#latest-qualification) points to the matching results. |
-
-[J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
-
-<a id="contract-continuity"></a>
-
-### Keep code, tests and guides in sync
-
-Follow the affected contract through the implementation, the selected check and the owner’s guide.
-
-| What changes | What to recheck | What to update |
-| --- | --- | --- |
-| Contract or build declaration | Run the focused check for the changed behavior. Compare the documented selections and requirements with the build configuration. | Keep the guide aligned with the actual behavior, configuration and selection. |
-| Protected test or selector | Find the eligible control for the reviewed base and path. Run the native selection required by the owner. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Link the change to its original result and record the control in the project register. |
-| Evidence or context for reuse | Identify the source, executed selection and result. Compare the prior inputs with those for the change under review. | Retain the source citation, native result and reuse conditions. |
-
-[When evidence can be reused](../../README.md#engineering-reuse) · [Worked example — C# Selenium page-load timeout](j8-runner-parity.md#from-idea-to-a-verified-atf-change)
+[Choose a check](#shared-test-model) · [Verify a change](#contract-continuity) · [Resume qualification](#resume-a-qualification-run) · [Trace the evidence](#evidence-and-owners)
 
 ## Shared test model
 
@@ -64,15 +37,18 @@ flowchart LR
 | Platform sanity | A focused observation on a real platform | Chess restores a game review after restarting the installed app’s process. [Android Game Review](https://github.com/crististefanita/chess/blob/main/docs/testing/android/apk-review.md#android-game-review-qualification) |
 | E2E | A user journey across the application | Shop follows the browser purchase journey through order confirmation. [Shop scenarios](j8-parity.md#observable-rules) |
 
-Evidence admission is a governance check. The C# guard rejects native evidence from a different run. [NUnit evidence controls](https://github.com/crististefanita/atf_CS/blob/main/atf-governance/src/test/NativeRunEvidenceTests.cs)
+### Worked examples from Whist and Chess
 
-## Worked examples from Whist and Chess
+<details>
+<summary>Focused checks and their platform limits</summary>
 
 | Behavior at risk | Focused check | When the platform matters |
 | --- | --- | --- |
 | Whist seats or cards shift on a turn change | Verify fixed seat bounds and expected card positions across controlled states. A displaced seat verifies that the check detects the regression. [Table continuity](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification) | Use the affected viewport when native composition, font sizing or browser input changes. |
 | Chess replay controls squeeze the board | Check that a long explanation leaves the allotted square unchanged. [Replay layout test](https://github.com/crististefanita/chess/blob/main/atf-tests/src/test/java/ro/atf/chess/board/ReplayBoardLayoutTest.java) | Use the affected rendering profile when the layout or input adapter changes. [Android replay](https://github.com/crististefanita/chess/blob/main/docs/testing/android/android-replay.md#compact-release-probe) |
 | Chess final review repeats a saved search | Restore the saved collector and verify that it requests only missing work. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md#choosing-the-test-level) | Use the signed probe when the claim concerns the distributed APK and its provider. [Android Game Review](https://github.com/crististefanita/chess/blob/main/docs/testing/android/apk-review.md#android-game-review-qualification) |
+
+</details>
 
 ### Move a check to a lower level
 
@@ -84,27 +60,40 @@ Evidence admission is a governance check. The C# guard rejects native evidence f
 
 [Shop scenarios and expectations](j8-parity.md#observable-rules) · [Native results and reports](j8-runner-parity.md)
 
+<a id="contract-continuity"></a>
+
+## Keep code, tests and guides in sync
+
+Follow the affected contract through the implementation, the selected check and the owner’s guide.
+
+| What changes | What to recheck | What to update |
+| --- | --- | --- |
+| Contract or build declaration | Run the focused check for the changed behavior. Compare the documented selections and requirements with the build configuration. | Keep the guide aligned with the actual behavior, configuration and selection. |
+| Protected test or selector | Find the eligible control for the reviewed base and path. Run the native selection required by the owner. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Link the change to its original result and record the control in the project register. |
+| Evidence or context for reuse | Identify the source, executed selection and result. Compare the prior inputs with those for the change under review. | Retain the source citation, native result and reuse conditions. |
+
+[When evidence can be reused](../../README.md#engineering-reuse) · [Worked example — C# Selenium page-load timeout](j8-runner-parity.md#from-idea-to-a-verified-atf-change)
+
 ## RAG and LangGraph
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: From a protected change to the project decision
-    accDescr: The reviewed base and path identify the control. The control specifies a native check whose result supports the project decision. LangGraph can flag gaps using the reviewed context.
-    Scope["Base and path"] -->|selects| Control["Local control"]
-    Control -->|requires| Native["Native check"]
-    Native -->|supports| Decision["Project decision"]
-    Scope -.->|provides context| Review["LangGraph"]
-    Review -.->|flags gaps| Decision
+    accTitle: How cited context and native results inform a review
+    accDescr: RAG retrieves citations and LangGraph brings the context into the review. The native result supplies evidence to the project, whose policy governs the decision.
+    Sources["Sources"] -.->|cited in| Context["RAG · LangGraph"]
+    Context -.->|informs| Review["Review"]
+    Native["Native result"] -->|supports| Review
+    Review -->|informs| Decision["Decision"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Review advisory
+    class Context advisory
 ```
 
 <details>
 <summary>Legend — what informs the project decision</summary>
 
-- The eligible control ties a protected path to a selection and its required proof. [Project registers](../../README.md#test-change-registers)
-- The project checks the original result against that selection. A dashed route carries advisory observations from the reviewed context.
+- The local control identifies the native selection for a protected change. [Project registers](../../README.md#test-change-registers)
+- Dashed arrows carry cited context into the review. The project compares the native result with the selection and decides whether it meets its policy.
 
 </details>
 
@@ -119,12 +108,12 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Decide what can be reused after a pause
-    accDescr: Compare the source, selection and receipts with the checkpoint. Reuse an accepted result, complete a pending check or have the project review a discrepancy.
-    Saved["Checkpoint"] -->|compares| Inputs{"Source and receipts"}
-    Inputs -->|accepted| Resume["Resume remaining work"]
-    Inputs -->|pending| Complete["Complete the check"]
-    Inputs -->|changed| Review["Review the discrepancy"]
+    accTitle: Decide what a saved run can support
+    accDescr: Compare the source, selection and receipts with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
+    Saved["Checkpoint"] -->|compare| Inputs{"Inputs and receipts"}
+    Inputs -->|evidence admitted| Reuse["Reuse result"]
+    Inputs -->|pending| Continue["Resume check"]
+    Inputs -->|changed| Review["Review inputs"]
 ```
 
 <details>
@@ -162,10 +151,19 @@ flowchart LR
 
 ### Close the audit
 
-| Question | Check |
-| --- | --- |
-| Did the selected cases run? | Compare the requested and executed case identities. Record failures, blocked checks and cases that did not run, with their reasons. |
-| Do the report and the native result agree? | Match outcomes, comparisons and original captures to that run. Count each case once across its views. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
+- **Selection.** Match requested and executed cases. Record failures, blocked checks and cases that did not run, with their reasons.
+- **Agreement.** Reconcile verdicts and observations with the original run. Count each case once across the native result and report. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
+
+## Atlas checks
+
+| When Atlas changes | Check | Acceptance |
+| --- | --- | --- |
+| A link or section moves | Open the destination and its anchor without signing in. Check both editions. | Current guidance points to the owner’s branch. Historical evidence points to the source that produced it. |
+| A claim changes | Read the owning guide, relevant source and original result. | The text identifies the observed behavior, selection and conditions. |
+| A diagram or translation changes | Compare the nodes, links and legend. Check the narrow layout. | Both editions show the same relationships and references. |
+| The Shop selection or evidence changes | Compare the expected behavior with the Java reference. | The [J8 review](j8-parity.md#latest-qualification) points to the matching results. |
+
+[J0 documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
 
 ## ATF documentation feedback
 

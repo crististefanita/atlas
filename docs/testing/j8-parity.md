@@ -1,23 +1,25 @@
 # Shop parity across ATF
 
-The comparison uses Java J8 as the reference for the behavior each Shop scenario should observe.
+Java J8 defines the expected behavior and evidence for the six Shop scenarios. Each edition runs the selection with Playwright and Selenium.
+
+[Qualified results](#latest-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: One Shop selection across two browser engines
-    accDescr: Java J8 supplies six scenarios. Each browser engine runs the selection independently and yields its own evidence.
-    Cases["J8 · six cases"] -->|runs on| Playwright["Playwright"]
-    Cases -->|runs on| Selenium["Selenium"]
-    Playwright -->|produces| Results["Evidence"]
+    accTitle: One Shop contract with independent engine results
+    accDescr: The six Java J8 scenarios define the reference for each edition. Playwright and Selenium run the selection independently and produce evidence for their own runs.
+    Cases["J8 contract"] -->|checked with| Playwright["Playwright"]
+    Cases -->|checked with| Selenium["Selenium"]
+    Playwright -->|produces| Results["Run evidence"]
     Selenium -->|produces| Results
 ```
 
 <details>
 <summary>Legend — how to read the comparison</summary>
 
-- **Reference** anchors the expected behavior before the run.
-- **Engine results** are read separately. The evidence link in each row leads to that project’s original reports.
+- **Reference** fixes the expected behavior and the required UI and API evidence for each case.
+- **Engine evidence** belongs to its own run. Within each project catalog, select the engine to find the native result and original report.
 
 </details>
 
@@ -30,7 +32,7 @@ flowchart LR
 
 ## Qualified cohort
 
-In this published cohort, the three ports passed 36/36 checks. The Java row shows the reference runs.
+The three ports passed **36/36** checks in the published cohort. Java is the reference row.
 
 Each run used a fresh synthetic account. The purchase scenarios used two Pliers from stock and checked the same expected price, quantity and payment as J8.
 
@@ -48,20 +50,20 @@ Each result applies to the source recorded with that run. Use the evidence from 
 
 ## What the six scenarios cover
 
-| Scenario | What the check follows |
-| --- | --- |
-| Catalog | The first product keeps the same identity from the list to its detail page. |
-| Guest purchase | The checkout and its observed API exchanges agree. |
-| Guest purchase with UI evidence | The visible checkout completes and confirms the order. |
-| Guest purchase as one flow | One report entry brings the visible purchase checks together. |
-| New account | Registration and checkout lead to the same order in the browser and API. |
-| Existing account | Sign-in, billing and checkout lead to the same order in the browser and API. |
+| Scenario | What distinguishes it | Required evidence |
+| --- | --- | --- |
+| Catalog | The first product keeps its identity from the list to its detail page. | Product in the UI |
+| Guest purchase | The visitor completes checkout. | UI and passively observed API exchanges |
+| Guest purchase with UI evidence | The visitor completes checkout with observations at each checkpoint. | UI at each checkpoint |
+| Guest purchase as one flow | One checkpoint brings the visible purchase checks together. | Consolidated UI checkpoint |
+| New account | Setup registers and signs in a new account. | Purchase in the UI and API |
+| Existing account | Setup signs in with an existing account. | Purchase in the UI and API |
 
 ## Keep the contract stable across runtimes
 
-When a scenario changes, compare its preconditions, independent expectation and required UI or API observations with the [Java Shop contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md). Then reconcile the selected cases with the native result for each engine.
+When a scenario changes, compare its preconditions, independent expectation and required UI or API observations. Check the same case in each engine’s original result. [Java Shop contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md)
 
-Preserve the observations with the native idioms of each runtime. Keep the verified rule with the project that owns it. [Verify a change across code, tests and guides](README.md#contract-continuity)
+Keep the verified rule in the owning project’s guide. [Verify a change across code, tests and guides](README.md#contract-continuity)
 
 <a id="initial-review"></a>
 <a id="scores-by-axis"></a>

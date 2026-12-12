@@ -1,6 +1,8 @@
 # How ATF accepts Shop evidence
 
-Shop evidence qualifies when the native result belongs to the reviewed selection and the Extent report describes that same run.
+Match the selection, producing source and Extent report to the original native result. Qualification refers to that run.
+
+[Cohort assessment](#assessment) · [Runtime evidence](#evidence-by-runtime) · [Selenium component check](#from-idea-to-a-verified-atf-change)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -18,13 +20,16 @@ flowchart LR
 
 - **Native result** identifies the executed cases and their verdicts. Compare it with the requested selection.
 - **Extent** adds the comparisons and captures. The project matches them to the native cases before admitting the report to the catalog.
-- **Run receipt** ties the producing source to the evidence inventory. The lifecycle record describes browser startup and release.
+- **Run receipt** ties the producing source to the evidence inventory. Use the lifecycle record for claims about browser startup and shutdown.
 
 </details>
 
 ## Assessment
 
-Scores summarize the [qualified cohort](j8-parity.md#qualified-cohort). Add the scenario passes from Playwright and Selenium. Count one source verification per engine when the manifest records `currentSource: PASSED`.
+Scores are percentages for the [qualified cohort](j8-parity.md#qualified-cohort), calculated on two measures.
+
+- **Scenarios.** Six cases per engine, for twelve across Playwright and Selenium.
+- **Source.** One check per engine when the published manifest records `currentSource: PASSED` for that run.
 
 | Port | Scenario passes | Runs with verified source | Manifest |
 | --- | ---: | ---: | --- |
@@ -42,9 +47,9 @@ Scores summarize the [qualified cohort](j8-parity.md#qualified-cohort). Add the 
 
 | Edition | What the run retains | How it is checked |
 | --- | --- | --- |
-| C# | One Extent report and one lifecycle record across UI fixtures in a single NUnit selection for one engine. | Two fixtures with different native outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance reconciles the test points, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
-| Python | Phase timings and release outcomes for both engines. The browser cases below explain how to interpret them. | Component checks verify the order, duration and outcome of each phase, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | Fixtures with different outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
+| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance matches cases, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
+| Python | pytest XML, phase timings and shutdown outcomes for both engines. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
 <a id="differences-still-worth-tracking"></a>
 
@@ -58,14 +63,21 @@ Scores summarize the [qualified cohort](j8-parity.md#qualified-cohort). Add the 
 
 ## From idea to a verified ATF change
 
-<details>
-<summary>Legend — the Selenium change in practice</summary>
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Checking the Selenium navigation timeout in isolation
+    accDescr: An HTTP deadline could hide the native navigation timeout. A blocked local page lets NUnit verify the timeout with separate limits for navigation and WebDriver transport.
+    Risk["Hidden timeout"] -->|isolated with| Probe["Stalled page"]
+    Probe -->|checks| Fix["Separate limits"]
+```
 
-| Review | What the check showed |
-| --- | --- |
-| Observation | In C# Selenium, an HTTP deadline could hide ChromeDriver’s navigation timeout. |
-| Component probe | A local page holds its connection open without responding. NUnit confirms that Selenium returns the native page-load timeout. [NUnit evidence](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#selenium-stalled-page) |
-| Scope | The cause of the delay on the original page remained unconfirmed. |
+<details>
+<summary>Legend — the check and its scope</summary>
+
+- **Observation.** The HTTP deadline could hide ChromeDriver’s navigation timeout.
+- **Evidence.** A local page holds the connection open. NUnit confirms that Selenium returns the navigation timeout with the separate limits. [NUnit evidence](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#selenium-stalled-page)
+- **Scope.** The check establishes the adapter’s response under controlled conditions. The cause of the original delay remains open.
 
 </details>
 
