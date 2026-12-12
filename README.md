@@ -23,17 +23,47 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 ![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
 
 <details>
-<summary>Legendă — dependențe și reperul Shop</summary>
+<summary>Legendă — dependențe și ghiduri de proiect</summary>
 
 - **Săgețile continue** arată folosirea bibliotecilor [atf_j0](#platforma-atf). Proiectele Java le consumă direct. Porturile Shop folosesc puntea JVM.
 - **Săgeata întreruptă** leagă porturile de [reperul scenariilor Shop](#automatizare).
 
-| Proiect | Rol în ecosistem |
-| --- | --- |
-| [atf_j8](#automatizare) | Referința de scenarii pentru cele patru ediții Shop. |
-| [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md) | Verificări UI și API cu contracte, adaptoare și dovezi separate. |
-| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md) | Fluxuri API și UI definite de suitele Shop și AutoEx. |
-| [atf_j2](https://github.com/crististefanita/atf_j2/blob/main_RO/README.md) | Trasee de verificare Eventuate în MOCK, H2 încorporat și LIVE cu activare explicită. |
+<details>
+<summary>ATF J0 · Biblioteci comune</summary>
+
+Publică bibliotecile reutilizabile de testare, raportare și guvernanță. [README J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md)
+
+</details>
+
+<details>
+<summary>ATF AI · Testare UI și API</summary>
+
+Compune verificări de browser și API cu contracte, adaptoare și dovezi separate. [README ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md)
+
+</details>
+
+<details>
+<summary>ATF J1 · Shop și AutoEx</summary>
+
+Verifică cele două aplicații prin suitele proprii pentru browser și API. [README J1](https://github.com/crististefanita/atf_j1/blob/main_RO/README.md)
+
+</details>
+
+<details>
+<summary>ATF J2 · Eventuate</summary>
+
+Verifică contractele Eventuate în MOCK, cu H2 încorporat și în LIVE cu activare explicită. [README J2](https://github.com/crististefanita/atf_j2/blob/main_RO/README.md)
+
+</details>
+
+<details>
+<summary>ATF J3 · Speech</summary>
+
+Transcrie local fișiere audio în limba engleză. [README Speech](https://github.com/crististefanita/atf_j3/blob/main_RO/README.md)
+
+</details>
+
+[Laboratoarele de arhitectură](#games) prezintă Whist, Rentz și Chess.
 
 </details>
 
@@ -43,14 +73,14 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 ### Practice Shop în patru limbaje
 
-Java J8 este reperul funcțional. [Compară scenariile și rezultatele Shop](docs/testing/j8-parity.md#latest-qualification).
+[Compară scenariile și rezultatele Shop](docs/testing/j8-parity.md#latest-qualification).
 
-| Ediție | Runner nativ | Raportare |
-| --- | --- | --- |
-| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | JUnit · Maven | ATF Reporting direct |
-| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | NUnit · .NET | Punte JVM către Extent |
-| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | node:test · Node.js | Punte JVM către Extent |
-| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | pytest · uv | Punte JVM către Extent |
+| Ediție | Rol în Shop | Runner nativ | Raportare |
+| --- | --- | --- | --- |
+| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md) | Reper funcțional | JUnit · Maven | ATF Reporting direct |
+| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main_RO/README.md) | Port Shop | NUnit · .NET | Punte JVM către Extent |
+| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main_RO/README.md) | Port Shop | node:test · Node.js | Punte JVM către Extent |
+| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main_RO/README.md) | Port Shop | pytest · uv | Punte JVM către Extent |
 
 <a id="test-levels"></a>
 <a id="nivelurile-de-testare"></a>
