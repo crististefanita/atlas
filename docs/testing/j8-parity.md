@@ -66,4 +66,4 @@ Pentru fiecare scenariu, comparăm precondițiile, rezultatul așteptat stabilit
 <a id="arhitectură-și-guvernanță"></a>
 <a id="dovezi-păstrate-și-acceptare"></a>
 
-[Note pentru runner, raportare și guvernanță](j8-runner-parity.md#evaluare) · [Shop pe harta proiectelor](../../README.md#automatizare)
+[Notele lotului și dovezile runnerului](j8-runner-parity.md#evaluare) · [Shop pe harta proiectelor](../../README.md#automatizare)

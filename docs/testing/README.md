@@ -12,7 +12,7 @@ Leagă matricea proiectului responsabil pentru selecție, strategia lui pentru p
 
 | Când se schimbă Atlas | Verificare minimă | Acceptare |
 | --- | --- | --- |
-| Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile publice afectate. | Linkul duce la matricea, politica, catalogul sau rularea numită. Folosește ramura proiectului pentru ghidurile curente și revizia care a produs dovezile istorice. |
+| Se mută un link, o secțiune sau o dovadă | Verifică destinațiile și ancorele în ambele ediții. Deschide destinațiile afectate fără autentificare. | Linkul duce la matricea, politica, catalogul sau rularea numită. Folosește ramura proiectului pentru ghidurile curente și revizia care a produs dovezile istorice. |
 | Se schimbă o dependență sau o afirmație despre teste | Citește ghidurile curente, configurația de build și testele relevante din proiectul responsabil. | Textul identifică responsabilul, perimetrul verificat și precondițiile care influențează rezultatul. |
 | Se schimbă o diagramă sau o ediție lingvistică | Compară relațiile dintre noduri, destinațiile și legenda în cele două ediții. Verifică lectura pe ecran îngust. | Diagrama și legenda transmit aceleași relații. Cititorul poate urmări explicația cu diagrama pliată. |
 | Se schimbă scenariile Shop sau dovezile | Compară ce verifică fiecare runner cu reperul Java. | Actualizează rezultatele și legăturile din [comparația J8](j8-parity.md#latest-qualification). |

@@ -22,16 +22,15 @@ flowchart LR
 
 ## Evaluare
 
-Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Valorile intermediare exprimă aprecierea din revizuire. [Dovezile pe mediu de execuție](#dovezi-pe-mediu-de-execuție) arată ce schimbări au fost verificate.
+Notele sintetizează rezultatele [lotului calificat](j8-parity.md#lot-calificat). Adunăm scenariile trecute pe Playwright și Selenium. Numărăm o verificare a sursei pentru fiecare motor al cărui manifest consemnează `currentSource: PASSED`.
 
-| Axă | C# | TypeScript | Python |
-| --- | ---: | ---: | ---: |
-| Cele șase scenarii Shop | 100 | 100 | 100 |
-| Verdictul runnerului și închiderea browserului | 98 | 97 | 97 |
-| Concordanța dintre rezultat și raport | 99 → 100 | 99 → 100 | 99 |
-| Vizibilitatea pornirii și închiderii | 98 | 98 | 97 → 100 |
-| Admiterea dovezilor Shop publicate | 100 | 100 | 100 |
-| Legătura cu rularea originală | 100 | 100 | 100 |
+| Port | Scenarii trecute | Rulări cu sursa verificată | Manifest |
+| --- | ---: | ---: | --- |
+| C# | 100 (12/12) | 100 (2/2) | [C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+| TypeScript | 100 (12/12) | 100 (2/2) | [TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+| Python | 100 (12/12) | 100 (2/2) | [Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
+
+[Dovezile pe mediu de execuție](#dovezi-pe-mediu-de-execuție) descriu verificările pentru verdict, raportare și închidere.
 
 <a id="remedieri-și-diferențe-rămase"></a>
 
@@ -53,7 +52,7 @@ Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Valorile 
 | --- | --- |
 | Python · Playwright | Python și Java închid contextul, browserul și runtime-ul în această ordine. Urma browserului arată cât din închidere se consumă până iese Chromium. [Măsurătorile Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 | Python · Selenium | Comanda W3C închide sesiunea. Adaptorul oprește direct driverul local și verifică ieșirea lui înainte de a curăța profilul. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
-| C# · Selenium | Adaptorul are limite separate pentru navigare și transportul WebDriver. [Proba de componentă](#de-la-idee-la-o-schimbare-atf-verificată) · [Adaptorul C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/README.md) |
+| C# · Selenium | Adaptorul are limite separate pentru navigare și transportul WebDriver. [Proba de componentă](#de-la-idee-la-o-schimbare-atf-verificată) · [Implementarea limitelor](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## De la idee la o schimbare ATF verificată
 
@@ -63,7 +62,7 @@ Nota 100 arată o garanție echivalentă cu J8 în perimetrul indicat. Valorile 
 | Revizuire | Ce a arătat verificarea |
 | --- | --- |
 | Observație | În C# Selenium, expirarea apelului HTTP putea ascunde timeout-ul de navigare dat de ChromeDriver. |
-| Probă | Cu o pagină locală blocată, proba de componentă a confirmat că NUnit primește eroarea nativă de navigare după separarea celor două limite. |
+| Probă locală | Cu o pagină locală blocată, NUnit a primit eroarea nativă de navigare după separarea celor două limite. |
 | Limita dovezii | Cauza întârzierii paginii din rularea inițială a rămas neconfirmată. |
 
 </details>
