@@ -22,7 +22,7 @@ flowchart LR
 
 ## Assessment
 
-A score of 100 means the reviewed guarantee matches J8 for the stated scope. Arrows show the changes in reporting and cleanup visibility.
+A score of 100 means the reviewed guarantee matches J8 for the stated scope. Intermediate scores express the review judgment. The [runtime evidence](#evidence-by-runtime) records the verified changes.
 
 | Axis | C# | TypeScript | Python |
 | --- | ---: | ---: | ---: |

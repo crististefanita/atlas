@@ -52,6 +52,14 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 | Chess replay controls squeeze the board | Use a compact layout and increase the explanation text. Assert that the board stays square and retains its allotted size. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Open the affected replay profile when native layout resources or actual input handling change. |
 | Chess final review resumes a saved search | Restore the saved review and assert that it requests only missing work. Treat a repeated completed request as the failure. [Chess testing strategy](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#choosing-the-test-level) | Run the signed probe when the claim concerns process restart or the provider shipped in the APK. |
 
+<details>
+<summary>Executable cases — a controlled sequence and a platform check</summary>
+
+- **Whist.** `WebTableContinuityComponentTest` feeds controlled table states to the production Web oracle and uses a displaced seat as a negative control. The imported Node TAP covers that sequence. [Card Table Core checks](https://github.com/crististefanita/whist/blob/main/whist-lab-app/card-table-core/README.md#verification)
+- **Chess.** `ReplayCheckpointTest` checks restoration of the branch and its independent cursors and rejection of changed source, line order or replay mode. The signed Android probe checks activity recreation, board layout and the saved game. [Chess replay probe](https://github.com/crististefanita/chess/blob/main/docs/testing/README.md#native-source-sized-replay-sanity)
+
+</details>
+
 ### Move a check to a lower level
 
 1. Keep the fixture, independent expected result, and a negative control that fails for the intended reason. Capture the old and new selection identifiers so the change can be reviewed.
@@ -77,8 +85,8 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 | Project | Workflow output | Acceptance authority |
 | --- | --- | --- |
 | ATF TypeScript | The review remembers the sources and evidence it used. It checks them again when it resumes. | The project verifier determines whether the evidence qualifies. [RAG and review guide](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
-| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery dispatches existing admission and evaluation stages after validating the run and its receipts. | The native runner owns execution and the existing evaluator owns the release verdict. [Whist orchestration](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/README.md#overview) |
-| Chess Lab | The pilot reconciles the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. | `ReleaseGate` owns qualification and publication. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) |
+| Whist Lab | The optional shadow compares routes. Opt-in verdict recovery resumes the existing admission and evaluation stages. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) | The native runner executes the tests. The evaluator supplies the verdict and the release owner decides promotion. |
+| Chess Lab | The pilot verifies the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes the advisory reconciliation. [Chess LangGraph pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) | `ReleaseGate` qualifies the candidate and validates the publication evidence. [Release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#responsibilities) |
 
 ### Resume a qualification run
 
@@ -87,9 +95,13 @@ Whist starts with the module and test level. Chess also indexes the checks by pl
 <details>
 <summary>Legend — when evidence can be reused</summary>
 
-- **Revalidation** checks the source, selected work, and original receipts against the saved context.
-- **Match** carries forward the accepted receipts with their original run identity and resumes missing work.
-- **Discrepancy** requires a new plan or a blocked outcome under the project policy. Native checks still determine whether the candidate qualifies.
+On resume, compare the source, selection and original receipts with the saved context.
+
+| Observation on resume | Decision |
+| --- | --- |
+| Whist inputs match and the stage receipt is accepted | Keep its original run identity and resume the remaining stages. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| A planned JVM result is missing in Chess | `PENDING`. Complete the planned check and resume the review. |
+| A recorded Chess receipt changed or disappeared | The pilot marks the receipt invalid. Replacing it requires a new plan and run. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
 
 </details>
 
@@ -120,4 +132,4 @@ A report replay preserves the original run identity. Count a case once when it a
 
 ## ATF documentation feedback
 
-**ATF J2 · Eventuate — resolved.** Each row links to the existing native selection, command and expected evidence. The matrix identifies the conditions for local, infrastructure and prepared LIVE selections. [J2 test matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)
+**ATF J2 · Eventuate.** The matrix links native selections, commands and expected evidence for local, infrastructure and prepared LIVE runs. [J2 test matrix](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix)

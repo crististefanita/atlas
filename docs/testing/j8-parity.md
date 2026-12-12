@@ -26,9 +26,11 @@ flowchart LR
 <a id="current-source-qualification"></a>
 <a id="pliers-reference-cohort"></a>
 
-## Results
+<a id="results"></a>
 
-The three ports passed all 36 checks.
+## Qualified cohort
+
+In this published cohort, the three ports passed 36/36 checks. The Java row shows the reference runs.
 
 Each run used a fresh synthetic account. The purchase scenarios used two Pliers from stock and checked the same expected price, quantity and payment as J8.
 
@@ -39,7 +41,7 @@ Each run used a fresh synthetic account. The purchase scenarios used two Pliers 
 | TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
 | Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
 
-Source verification matched each published run to the executable inputs used to produce it.
+Each result applies to the source recorded with that run. Use the evidence from the corresponding run when reviewing a later revision.
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>
