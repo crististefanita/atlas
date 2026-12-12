@@ -151,7 +151,9 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
-Atlas leagă o decizie de regula aplicată, de observația din probă și de condițiile în care concluzia rămâne valabilă.
+**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
+
+Atlas leagă toate trei de un rezultat de test auditabil. Oamenii și agenții AI pot urmări aceleași referințe de la comportamentul dorit până la sursa rulării, cazurile executate și verdictul nativ.
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
@@ -166,10 +168,11 @@ Atlas leagă o decizie de regula aplicată, de observația din probă și de con
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: De la feedback la context reutilizabil
-    accDescr: Feedbackul formulează întrebarea pentru probă. Dovada susține decizia. Ghidul păstrează regula, rezultatul și domeniul verificat pentru revizuirile viitoare.
+    accTitle: De la feedback la dovadă auditabilă și context reutilizabil
+    accDescr: Feedbackul arată ce trebuie investigat. Codul, documentația și testele definesc cadrul probei. Rezultatul auditabil susține decizia, iar ghidul păstrează regula, dovada și domeniul ei pentru revizuirile viitoare.
     Feedback["Feedback"] -->|cere| Check["Probă"]
-    Check -->|susține| Decision["Decizie"]
+    Contract["Cod · Ghid · Teste"] -->|delimitează| Check
+    Check -->|dovadă| Decision["Decizie"]
     Decision -->|intră în| Context["Context<br/>reutilizabil"]
     classDef retained fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Context retained
@@ -179,9 +182,9 @@ flowchart LR
 <summary>Legendă — ce stabilește fiecare pas</summary>
 
 - **Feedback.** Descriem observația și ce ar demonstra că problema a fost rezolvată.
-- **Probă.** Pornim de la așteptarea din contract și alegem cel mai restrâns test care poate observa comportamentul vizat.
-- **Decizie.** Runnerul consemnează verdictul. Proiectul decide dacă dovada susține concluzia. Schimbarea unui test protejat cere aprobare explicită.
-- **Context.** Consemnăm regula, motivul deciziei, rularea care a produs dovada și domeniul verificat. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- **Probă.** Pornim de la așteptarea din contract și alegem cel mai restrâns test care poate observa comportamentul vizat. Rezultatul auditabil identifică sursa rulării, selecția executată, condițiile și verdictul nativ.
+- **Decizie.** Proiectul decide dacă dovada susține concluzia. Schimbarea unui test protejat cere aprobare explicită.
+- **Context.** Ghidul păstrează regula, motivul deciziei și ce a stabilit proba. Controalele executabile ale documentației confruntă cerințele și selecțiile descrise cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
 
 </details>
 
