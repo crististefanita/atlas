@@ -151,27 +151,32 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
-Atlas leagă deciziile din proiecte de codul, testele și dovezile care le susțin. Din aceste exemple putem înțelege de ce funcționează o practică și în ce condiții o putem aplica din nou.
+Atlas leagă deciziile din proiecte de codul, testele și dovezile care le susțin. Exemplul urmărește timeout-ul de navigare din C# Selenium.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Cum ajută un exemplu la următoarea schimbare
-    accDescr: Un exemplu arată cum funcționează o practică. Practica orientează ce verificăm la următoarea schimbare. Rezultatul confirmă sau rafinează lecția.
-    Example["Exemplu"] -->|arată| Practice["Practică"]
-    Practice -.->|ghidează| Check["Probă nouă"]
-    Check -->|rafinează| Practice
+    accTitle: De la feedback la context reutilizabil în C# Selenium
+    accDescr: Limita HTTP putea ascunde timeout-ul de navigare al ChromeDriver. Proba cu o pagină locală blocată face vizibil timeout-ul nativ. Adaptorul separă limitele, iar ghidul păstrează regula, dovada și domeniul verificat pentru revizuiri viitoare.
+    Feedback["Feedback"] -->|cere| Check["Probă"]
+    Check -->|susține| Decision["Decizie"]
+    Decision -->|intră în| Context["Context<br/>reutilizabil"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Practice advisory
+    class Context advisory
 ```
 
 <details>
-<summary>Legendă — cum transferăm o practică</summary>
+<summary>Legendă — C# Selenium, de la feedback la context</summary>
 
-- **Săgeata întreruptă** marchează trecerea într-un context nou. Înainte de a aplica practica, verificăm cine răspunde de regulă, ce intrări contează și ce depinde de platformă.
-- **Săgeata de întoarcere** arată cum proba îmbunătățește practica. Consemnăm ce am observat și până unde se aplică rezultatul, ca următoarea revizuire să le poată folosi pe amândouă.
+- **Feedback.** Limita HTTP putea ascunde timeout-ul de navigare.
+- **Probă.** Cu o pagină locală blocată, NUnit verifică timeout-ul nativ.
+- **Decizie.** Separăm limitele de navigare și transport, ca ChromeDriver să aibă timp să raporteze timeout-ul.
+- **Context reutilizabil.** Ghidul păstrează regula, dovada și ce stabilește proba locală. [Cazul Selenium și dovada](docs/testing/j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
 
 </details>
+
+<details>
+<summary>Alte exemple de reutilizare, verificare și guvernanță</summary>
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
@@ -203,3 +208,5 @@ flowchart LR
 - **Dovada rămâne legată de intrări.** După o editare Markdown eligibilă, Rentz poate păstra rezultatul JVM când proba originală este confirmată și intrările Gradle coincid. [Reutilizarea dovezii în Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
 Pe același traseu, de la propunere la decizie, putem măsura contribuția AI prin relevanța surselor regăsite, efortul revizuirii și posibilitatea ca altcineva să reproducă rezultatul.
+
+</details>
