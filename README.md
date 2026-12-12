@@ -23,17 +23,47 @@ The map connects the Shop ports and Java frameworks to the libraries they use.
 ![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
 
 <details>
-<summary>Legend — dependencies and the Shop reference</summary>
+<summary>Legend — dependencies and project guides</summary>
 
 - **Solid arrows** show use of [atf_j0](#platforma-atf). Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
 - **Dashed arrow** links the ports to the [Shop scenario reference](#automatizare).
 
-| Project | Role in the ecosystem |
-| --- | --- |
-| [atf_j8](#automatizare) | Scenario reference for the four Shop editions. |
-| [ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main/README.md) | Composable UI and API checks with separate contracts, adapters and evidence. |
-| [atf_j1](https://github.com/crististefanita/atf_j1/blob/main/README.md) | UI and API journeys owned by the Shop and AutoEx suites. |
-| [atf_j2](https://github.com/crististefanita/atf_j2/blob/main/README.md) | Eventuate contracts with MOCK, embedded H2 and opt-in LIVE checks. |
+<details>
+<summary>ATF J0 · Shared libraries</summary>
+
+Publishes reusable testing, reporting and governance libraries. [J0 README](https://github.com/crististefanita/atf_j0/blob/main/README.md)
+
+</details>
+
+<details>
+<summary>ATF AI · UI and API testing</summary>
+
+Composes browser and API checks with separate contracts, adapters and evidence. [ATF AI README](https://github.com/crististefanita/ATF_AI/blob/main/README.md)
+
+</details>
+
+<details>
+<summary>ATF J1 · Shop and AutoEx</summary>
+
+Verifies the two applications through their own browser and API suites. [J1 README](https://github.com/crististefanita/atf_j1/blob/main/README.md)
+
+</details>
+
+<details>
+<summary>ATF J2 · Eventuate</summary>
+
+Checks Eventuate contracts in MOCK, embedded H2 and opt-in LIVE. [J2 README](https://github.com/crististefanita/atf_j2/blob/main/README.md)
+
+</details>
+
+<details>
+<summary>ATF J3 · Speech</summary>
+
+Transcribes English audio locally. [Speech README](https://github.com/crististefanita/atf_j3/blob/main/README.md)
+
+</details>
+
+[Architecture labs](#games) introduce Whist, Rentz and Chess.
 
 </details>
 
@@ -43,14 +73,14 @@ The map connects the Shop ports and Java frameworks to the libraries they use.
 
 ### Practice Shop in four languages
 
-Java J8 supplies the functional reference. [Compare the Shop scenarios and results](docs/testing/j8-parity.md#latest-qualification).
+[Compare the Shop scenarios and results](docs/testing/j8-parity.md#latest-qualification).
 
-| Edition | Native runner | Reporting |
-| --- | --- | --- |
-| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | JUnit · Maven | Direct ATF Reporting |
-| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | NUnit · .NET | JVM bridge to Extent |
-| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main/README.md) | node:test · Node.js | JVM bridge to Extent |
-| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main/README.md) | pytest · uv | JVM bridge to Extent |
+| Edition | Shop role | Native runner | Reporting |
+| --- | --- | --- | --- |
+| [Java · atf_j8](https://github.com/crististefanita/atf_j8/blob/main/README.md) | Functional reference | JUnit · Maven | Direct ATF Reporting |
+| [C# · atf_CS](https://github.com/crististefanita/atf_CS/blob/main/README.md) | Shop port | NUnit · .NET | JVM bridge to Extent |
+| [TypeScript · atf_ts](https://github.com/crististefanita/atf_ts/blob/main/README.md) | Shop port | node:test · Node.js | JVM bridge to Extent |
+| [Python · atf_py](https://github.com/crististefanita/atf_py/blob/main/README.md) | Shop port | pytest · uv | JVM bridge to Extent |
 
 <a id="test-levels"></a>
 <a id="nivelurile-de-testare"></a>
