@@ -150,27 +150,32 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-Atlas connects project decisions to the code, tests and evidence that support them. These examples show why a practice works and under what conditions we can apply it again.
+Atlas connects project decisions to the code, tests and evidence that support them. This example follows the C# Selenium navigation timeout.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: How one project example informs the next change
-    accDescr: An example makes a practice concrete. The practice guides what we check on another change. The new result confirms or refines the lesson.
-    Example["Example"] -->|shows| Practice["Practice"]
-    Practice -.->|guides| Check["New check"]
-    Check -->|refines| Practice
+    accTitle: From feedback to reusable context in C# Selenium
+    accDescr: The HTTP deadline could hide ChromeDriver's navigation timeout. A blocked local page makes the native timeout observable. The adapter uses separate limits, and the guide records the rule, the evidence and its scope for future reviews.
+    Feedback["Feedback"] -->|prompts| Check["Check"]
+    Check -->|supports| Decision["Decision"]
+    Decision -->|recorded in| Context["Reusable<br/>context"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Practice advisory
+    class Context advisory
 ```
 
 <details>
-<summary>Legend — when a practice carries over</summary>
+<summary>Legend — C# Selenium from feedback to context</summary>
 
-- **The dashed arrow** marks the point where a practice has to fit a new context. Check the rule owner, the inputs and the platform before applying it.
-- **The return arrow** shows how evidence improves a practice. Record what the check observed and the limits of the conclusion so the next review can use both.
+- **Feedback.** The HTTP deadline could hide the navigation timeout.
+- **Check.** A stalled local page lets NUnit verify the native timeout.
+- **Decision.** Give navigation and transport separate limits so ChromeDriver has time to report its timeout.
+- **Reusable context.** The guide records the rule, the evidence and what the local check establishes. [Selenium case and evidence](docs/testing/j8-runner-parity.md#from-idea-to-a-verified-atf-change)
 
 </details>
+
+<details>
+<summary>More examples of reuse, verification and governance</summary>
 
 <a id="engineering-context"></a>
 <a id="context"></a>
@@ -202,3 +207,5 @@ flowchart LR
 - **Evidence travels with its inputs.** Rentz can carry forward the JVM result after an eligible Markdown edit by confirming the original evidence and matching the Gradle inputs. [Rentz evidence reuse](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#engine-editorial-reuse)
 
 The value of AI assistance can be measured on the same path from proposal to decision. Look at the relevance of the retrieved sources, the effort required for review and whether someone else can reproduce the result.
+
+</details>
