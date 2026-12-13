@@ -45,7 +45,7 @@ Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată prop
 | --- | --- | --- |
 | Java J8 | XML JUnit, Extent și un jurnal de execuție pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
 | C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Clasele cu rezultate diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
-| TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă cazurile, totalurile și identitatea raportului cu selecția. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md) |
+| TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă raportul cu selecția nativă. Finalizarea are un termen propriu și păstrează eșecul. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md#eșec-și-rapoarte-păstrate) |
 | Python | XML pytest, timpii fazelor și rezultatele închiderii pentru ambele motoare. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 
 <a id="diferențe-rămase"></a>
@@ -55,7 +55,7 @@ Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată prop
 | Mediu | Ce distinge verificarea |
 | --- | --- |
 | Python · Playwright | Python și Java închid contextul, browserul și runtime-ul în această ordine. Urma browserului arată cât din închidere se consumă până iese Chromium. [Măsurătorile Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
-| Python · Selenium | Comanda W3C închide sesiunea. Adaptorul oprește direct driverul local și verifică ieșirea lui înainte de a curăța profilul. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| Python · Selenium | Închiderea WebDriver și curățarea profilului se măsoară separat. Pytest păstrează eșecul închiderii chiar dacă profilul a fost curățat. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 | C# · Selenium | Adaptorul are limite separate pentru navigare și transportul WebDriver. [Proba de componentă](#de-la-idee-la-o-schimbare-atf-verificată) · [Implementarea limitelor](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## De la idee la o schimbare ATF verificată
