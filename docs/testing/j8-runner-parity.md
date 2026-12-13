@@ -45,7 +45,7 @@ The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share
 | --- | --- | --- |
 | Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
 | C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | Fixtures with different outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance matches cases, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
+| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) |
 | Python | pytest XML, phase timings and shutdown outcomes for both engines. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
 <a id="differences-still-worth-tracking"></a>
@@ -55,7 +55,7 @@ The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share
 | Runtime | What the check distinguishes |
 | --- | --- |
 | Python · Playwright | Python and Java close the context, browser and runtime in that order. The browser trace identifies how much of the close waits for Chromium itself to exit. [Python measurements](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
-| Python · Selenium | W3C quit closes the session. The adapter stops the local driver directly and checks that it exited before cleaning the profile. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| Python · Selenium | WebDriver shutdown and profile cleanup are timed separately. Pytest keeps a failed quit even when cleanup succeeds. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [Timeout implementation](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## From idea to a verified ATF change
