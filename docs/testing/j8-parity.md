@@ -32,18 +32,14 @@ flowchart LR
 
 ## Qualified cohort
 
-The three ports passed **36/36** checks in the published cohort. Java is the reference row.
-
-Each run used a fresh synthetic account. The purchase scenarios used two Pliers from stock and checked the same expected price, quantity and payment as J8.
+The four implementations passed **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
 
 | Edition | Playwright | Selenium | Evidence |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Reference results](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md#shop-pliers-20261209) |
-| C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
-| TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
-| Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-native-evidence) |
-
-Each result applies to the source recorded with that run. Use the evidence from the corresponding run when reviewing a later revision.
+| Java J8 | 6/6 | 6/6 | [Reference reports](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>

@@ -26,18 +26,14 @@ flowchart LR
 
 ## Assessment
 
-Scores are percentages for the [qualified cohort](j8-parity.md#qualified-cohort), calculated on two measures.
+The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share of scenarios passed and runs with verified sources.
 
-- **Scenarios.** Six cases per engine, for twelve across Playwright and Selenium.
-- **Source.** One check per engine when the published manifest records `currentSource: PASSED` for that run.
-
-| Port | Scenario passes | Runs with verified source | Manifest |
+| Edition | Scenarios passed | Run sources verified | Evidence |
 | --- | ---: | ---: | --- |
-| C# | 100 (12/12) | 100 (2/2) | [C#](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-| TypeScript | 100 (12/12) | 100 (2/2) | [TypeScript](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-| Python | 100 (12/12) | 100 (2/2) | [Python](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-
-[Runtime evidence](#evidence-by-runtime) describes the checks for verdicts, reporting and cleanup.
+| Java J8 | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| C# | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| TypeScript | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| Python | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 
 <a id="changes-and-remaining-differences"></a>
 
@@ -47,6 +43,7 @@ Scores are percentages for the [qualified cohort](j8-parity.md#qualified-cohort)
 
 | Edition | What the run retains | How it is checked |
 | --- | --- | --- |
+| Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
 | C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | Fixtures with different outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
 | TypeScript | Original Node TAP alongside the structured results and Extent. | Governance matches cases, totals and report identity with the selection. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md) |
 | Python | pytest XML, phase timings and shutdown outcomes for both engines. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
