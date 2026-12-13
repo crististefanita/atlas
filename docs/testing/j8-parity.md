@@ -32,18 +32,14 @@ flowchart LR
 
 ## Lot calificat
 
-În lotul publicat, cele trei porturi au trecut **36/36** de verificări. Rândul Java arată rulările de referință.
-
-Fiecare rulare a folosit un cont sintetic nou. La cumpărare, testele au folosit două bucăți Pliers din stoc și au verificat același preț, aceeași cantitate și aceeași plată ca J8.
+Cele patru implementări au trecut **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
 
 | Ediție | Playwright | Selenium | Dovezi |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Rezultatele de referință](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md#shop-pliers-20261209) |
-| C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
-| TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
-| Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-native-evidence) |
-
-Fiecare rezultat se aplică sursei consemnate pentru rularea lui. Pentru o revizie ulterioară, consultă dovezile rulării corespunzătoare.
+| Java J8 | 6/6 | 6/6 | [Rapoartele de referință](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>

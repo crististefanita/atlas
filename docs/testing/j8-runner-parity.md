@@ -26,18 +26,14 @@ flowchart LR
 
 ## Evaluare
 
-Notele sunt procente pentru [lotul calificat](j8-parity.md#lot-calificat), calculate pe două axe.
+Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată proporția scenariilor trecute și a rulărilor cu sursa verificată.
 
-- **Scenarii.** Șase cazuri pe motor, în total douăsprezece pe Playwright și Selenium.
-- **Sursă.** O verificare pe motor atunci când manifestul publicat consemnează `currentSource: PASSED` pentru rularea respectivă.
-
-| Port | Scenarii trecute | Rulări cu sursa verificată | Manifest |
+| Ediție | Scenarii trecute | Rulări cu sursa verificată | Dovezi |
 | --- | ---: | ---: | --- |
-| C# | 100 (12/12) | 100 (2/2) | [C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-| TypeScript | 100 (12/12) | 100 (2/2) | [TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-| Python | 100 (12/12) | 100 (2/2) | [Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-native-evidence/manifest.json) |
-
-[Dovezile pe mediu de execuție](#dovezi-pe-mediu-de-execuție) descriu verificările pentru verdict, raportare și închidere.
+| Java J8 | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| C# | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| TypeScript | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| Python | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 
 <a id="remedieri-și-diferențe-rămase"></a>
 
@@ -47,6 +43,7 @@ Notele sunt procente pentru [lotul calificat](j8-parity.md#lot-calificat), calcu
 
 | Ediție | Ce păstrează rularea | Cum se verifică |
 | --- | --- | --- |
+| Java J8 | XML JUnit, Extent și un jurnal de execuție pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
 | C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Clasele cu rezultate diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
 | TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă cazurile, totalurile și identitatea raportului cu selecția. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md) |
 | Python | XML pytest, timpii fazelor și rezultatele închiderii pentru ambele motoare. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
