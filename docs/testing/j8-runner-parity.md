@@ -2,7 +2,7 @@
 
 Match the selection, producing source and Extent report to the original native result. Qualification refers to that run.
 
-[Cohort assessment](#assessment) · [Runtime evidence](#evidence-by-runtime) · [Selenium component check](#from-idea-to-a-verified-atf-change)
+[Cohort assessment](#assessment) · [From E2E to Extent](#e2e-to-extent) · [Runtime evidence](#evidence-by-runtime) · [Selenium component check](#from-idea-to-a-verified-atf-change)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -35,6 +35,29 @@ The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share
 | TypeScript | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 | Python | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 
+<a id="e2e-to-extent"></a>
+
+## From E2E to Extent
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: How Shop E2E evidence reaches Extent
+    accDescr: Java calls the reporting adapter in the same JVM. The C Sharp, TypeScript and Python ports exchange line-delimited JSON with a Java bridge. Java reporting produces Extent HTML and retains a separate audit file.
+    Java["Java E2E"] -->|direct calls| Reporting["Reporting<br/>in the JVM"]
+    Ports["C# · TS · Python"] -->|JSON bridge| Reporting
+    Reporting -->|renders| Html["Extent HTML"]
+    Reporting -->|retains| Audit["audit.json"]
+```
+
+<details>
+<summary>Legend — JSON for transport and audit</summary>
+
+- **Transport.** Java passes objects directly. The ports exchange one JSON message per line with the Java process through `stdin` and `stdout`. [Java](https://github.com/crististefanita/atf_j8/blob/main/atf-reporting/src/main/java/com/atf/reporting/ReportRun.java) · [C#](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/src/main/JavaReportTransport.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/main/atf-reporting/src/transport.ts) · [Python](https://github.com/crististefanita/atf_py/blob/main/src/atf_py/reporting/__init__.py)
+- **Audit.** Each edition retains `audit.json` beside the original Extent HTML. The verifier matches the cases and comparisons against the report and checks the verdicts against the native result from the same run.
+
+</details>
+
 <a id="changes-and-remaining-differences"></a>
 
 <a id="what-improved"></a>
@@ -45,8 +68,8 @@ The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share
 | --- | --- | --- |
 | Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
 | C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | Fixtures with different outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
-| TypeScript | Original Node TAP alongside the structured results and Extent. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) |
-| Python | pytest XML, phase timings and shutdown outcomes for both engines. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| TypeScript | Original Node TAP and structured runner results in `native.json`. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) |
+| Python | pytest XML, structured runner results in `native.json` and lifecycle timings. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
 <a id="differences-still-worth-tracking"></a>
 
