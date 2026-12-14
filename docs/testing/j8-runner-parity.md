@@ -2,27 +2,40 @@
 
 Match the selection, producing source and Extent report to the original native result. Qualification refers to that run.
 
-[Cohort assessment](#assessment) · [From E2E to Extent](#e2e-to-extent) · [Runtime evidence](#evidence-by-runtime) · [Selenium component check](#from-idea-to-a-verified-atf-change)
+[Same-run evidence](#same-run-evidence) · [Cohort assessment](#assessment) · [From E2E to Extent](#e2e-to-extent) · [Runtime evidence](#evidence-by-runtime) · [Selenium component check](#from-idea-to-a-verified-atf-change)
+
+<a id="same-run-evidence"></a>
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: How Shop evidence is reconciled
-    accDescr: The project matches the selected native cases to the Extent report. The run receipt identifies the producing source and binds the retained files.
-    Native["Native result"] -->|checked in| Match["Comparison"]
-    Extent["Extent"] -->|checked in| Match
-    Receipt["Run receipt"] -->|binds the source| Match
-    Match -->|qualifies| Catalog["Catalog"]
+    accTitle: How the three Shop artifacts bind to one run
+    accDescr: The manifest identifies the engine, run and original files. The check compares the native cases and verdicts with the audit and matches the HTML digest in the audit to the Extent report.
+    Run["Manifest<br/>engine · run"] -->|indexes| Native["Native result"]
+    Run -->|indexes| Audit["audit.json"]
+    Run -->|indexes| Html["Extent HTML"]
+    Native -->|cases · verdict| Match["Reconciliation"]
+    Audit -->|ID · digest| Match
+    Html -->|original| Match
 ```
 
 <details>
-<summary>Legend — what has to agree</summary>
+<summary>Legend — same run, same files</summary>
 
-- **Native result** identifies the executed cases and their verdicts. Compare it with the requested selection.
-- **Extent** adds the comparisons and captures. The project matches them to the native cases before admitting the report to the catalog.
-- **Run receipt** ties the producing source to the evidence inventory. Use the lifecycle record for claims about browser startup and shutdown.
+- **Identity.** The manifest records the engine, run ID and file digests. `audit.json` retains the run ID and the HTML digest.
+- **Verdict.** The native result records the cases and verdicts. The audit retains the comparisons displayed by Extent.
+- **Receipt.** Java binds the XML through its source receipt. C# records the run ID in TRX. In TypeScript and Python, `native.json` ties structured outcomes to the audit and HTML.
 
 </details>
+
+### Original Playwright files
+
+| Edition | Native result | Audit | Report | Run binding |
+| --- | --- | --- | --- | --- |
+| Java J8 | [JUnit XML](https://github.com/crististefanita/atf_j8/blob/6cfc4e1981b2caf0bdeaa4b49ec3bad6a9306052/artifacts/reports/shop-pliers-flow-parity/playwright/TEST-junit-jupiter.xml) | [audit.json](https://github.com/crististefanita/atf_j8/blob/6cfc4e1981b2caf0bdeaa4b49ec3bad6a9306052/artifacts/reports/shop-pliers-flow-parity/playwright/audit.json) | [Extent](https://github.com/crististefanita/atf_j8/blob/6cfc4e1981b2caf0bdeaa4b49ec3bad6a9306052/artifacts/reports/shop-pliers-flow-parity/playwright/extent-report.html) | [Source receipt](https://github.com/crististefanita/atf_j8/blob/6cfc4e1981b2caf0bdeaa4b49ec3bad6a9306052/artifacts/reports/shop-pliers-flow-parity/playwright/source-receipt.json) |
+| C# | [NUnit TRX](https://github.com/crististefanita/atf_CS/blob/bbe647b4ef51543448d7bb2dce2d07c00ebc82e9/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/Shop.trx) | [audit.json](https://github.com/crististefanita/atf_CS/blob/bbe647b4ef51543448d7bb2dce2d07c00ebc82e9/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/audit.json) | [Extent](https://github.com/crististefanita/atf_CS/blob/bbe647b4ef51543448d7bb2dce2d07c00ebc82e9/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/extent-report.html) | [Source receipt](https://github.com/crististefanita/atf_CS/blob/bbe647b4ef51543448d7bb2dce2d07c00ebc82e9/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/source-receipt.json) |
+| TypeScript | [Node TAP](https://github.com/crististefanita/atf_ts/blob/ef677edbebfe12df74cc2148dc277ae1b2cb7a25/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/node-test.tap) | [audit.json](https://github.com/crististefanita/atf_ts/blob/ef677edbebfe12df74cc2148dc277ae1b2cb7a25/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/audit.json) | [Extent](https://github.com/crististefanita/atf_ts/blob/ef677edbebfe12df74cc2148dc277ae1b2cb7a25/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/extent-report.html) | [native.json](https://github.com/crististefanita/atf_ts/blob/ef677edbebfe12df74cc2148dc277ae1b2cb7a25/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/native.json) |
+| Python | [pytest XML](https://github.com/crististefanita/atf_py/blob/b614e8e8a7206ee446b1233d5862e788d295b678/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/pytest.xml) | [audit.json](https://github.com/crististefanita/atf_py/blob/b614e8e8a7206ee446b1233d5862e788d295b678/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/audit.json) | [Extent](https://github.com/crististefanita/atf_py/blob/b614e8e8a7206ee446b1233d5862e788d295b678/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/extent-report.html) | [native.json](https://github.com/crististefanita/atf_py/blob/b614e8e8a7206ee446b1233d5862e788d295b678/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/native.json) |
 
 ## Assessment
 
