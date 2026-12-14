@@ -24,7 +24,7 @@ flowchart LR
 
 - **Identity.** The manifest records the engine, run ID and file digests. `audit.json` retains the run ID and the HTML digest.
 - **Verdict.** The native result records the cases and verdicts. The audit retains the comparisons displayed by Extent.
-- **Receipt.** Java binds the XML through its source receipt. C# records the run ID in TRX. In TypeScript and Python, `native.json` ties structured outcomes to the audit and HTML.
+- **Source receipt.** In Java and C#, `source-receipt.json` binds the tested source to the native result, audit and Extent report. C# also records the run ID in TRX. In TypeScript and Python, `native.json` ties structured outcomes to the audit and HTML.
 
 </details>
 
