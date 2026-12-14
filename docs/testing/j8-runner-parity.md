@@ -2,27 +2,40 @@
 
 Leagă selecția, sursa rulării și raportul Extent de rezultatul nativ original. Calificarea se referă la acea rulare.
 
-[Evaluarea lotului](#evaluare) · [De la E2E la Extent](#e2e-to-extent) · [Dovezi pe mediu de execuție](#dovezi-pe-mediu-de-execuție) · [Proba de componentă Selenium](#de-la-idee-la-o-schimbare-atf-verificată)
+[Aceeași rulare](#same-run-evidence) · [Evaluarea lotului](#evaluare) · [De la E2E la Extent](#e2e-to-extent) · [Dovezi pe mediu de execuție](#dovezi-pe-mediu-de-execuție) · [Proba de componentă Selenium](#de-la-idee-la-o-schimbare-atf-verificată)
+
+<a id="same-run-evidence"></a>
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
-    accTitle: Cum se confruntă dovezile Shop
-    accDescr: Proiectul confruntă cazurile native selectate cu raportul Extent. Recipisa identifică sursa rulării și leagă fișierele păstrate.
-    Native["Rezultat nativ"] -->|se compară| Match["Control"]
-    Extent["Extent"] -->|se compară| Match
-    Receipt["Recipisa rulării"] -->|leagă sursa| Match
-    Match -->|admite| Catalog["Catalog"]
+    accTitle: Cum se leagă cele trei dovezi de aceeași rulare Shop
+    accDescr: Manifestul identifică motorul, rularea și fișierele originale. Controlul compară cazurile și verdictele native cu auditul și confruntă amprenta HTML din audit cu raportul Extent.
+    Run["Manifest<br/>motor · rulare"] -->|indexează| Native["Rezultat nativ"]
+    Run -->|indexează| Audit["audit.json"]
+    Run -->|indexează| Html["Extent HTML"]
+    Native -->|cazuri · verdict| Match["Concordanță"]
+    Audit -->|ID · amprentă| Match
+    Html -->|original| Match
 ```
 
 <details>
-<summary>Legendă — ce trebuie să corespundă</summary>
+<summary>Legendă — aceeași rulare, aceleași fișiere</summary>
 
-- **Rezultatul nativ** identifică testele executate și verdictele lor. Compară-l cu selecția cerută.
-- **Extent** adaugă comparațiile și capturile. Proiectul le confruntă cu rezultatele native înainte să admită raportul în catalog.
-- **Recipisa rulării** leagă sursa de inventarul dovezilor. Folosește jurnalul de execuție pentru afirmații despre pornirea și închiderea browserului.
+- **Identitate.** Manifestul fixează motorul, ID-ul și amprentele fișierelor. `audit.json` păstrează ID-ul și amprenta HTML-ului.
+- **Verdict.** Rezultatul nativ consemnează cazurile și verdictele. Auditul păstrează comparațiile pe care Extent le afișează.
+- **Recipisă.** Java leagă XML-ul prin recipisa sursei. C# consemnează ID-ul în TRX. În TypeScript și Python, `native.json` leagă rezultatele structurate de audit și de HTML.
 
 </details>
+
+### Fișierele originale pe Playwright
+
+| Ediție | Rezultat nativ | Audit | Raport | Legătura rulării |
+| --- | --- | --- | --- | --- |
+| Java J8 | [JUnit XML](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/shop-pliers-flow-parity/playwright/TEST-junit-jupiter.xml) | [audit.json](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/shop-pliers-flow-parity/playwright/audit.json) | [Extent](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/shop-pliers-flow-parity/playwright/extent-report.html) | [Recipisă](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/shop-pliers-flow-parity/playwright/source-receipt.json) |
+| C# | [NUnit TRX](https://github.com/crististefanita/atf_CS/blob/da3a0314dec41dda96e285fab6b4bd600dbe6eec/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/Shop.trx) | [audit.json](https://github.com/crististefanita/atf_CS/blob/da3a0314dec41dda96e285fab6b4bd600dbe6eec/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/audit.json) | [Extent](https://github.com/crististefanita/atf_CS/blob/da3a0314dec41dda96e285fab6b4bd600dbe6eec/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/extent-report.html) | [Recipisă](https://github.com/crististefanita/atf_CS/blob/da3a0314dec41dda96e285fab6b4bd600dbe6eec/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/source-receipt.json) |
+| TypeScript | [Node TAP](https://github.com/crististefanita/atf_ts/blob/ab3aaa6982f8462d8596922215b4578d3b695b2f/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/node-test.tap) | [audit.json](https://github.com/crististefanita/atf_ts/blob/ab3aaa6982f8462d8596922215b4578d3b695b2f/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/audit.json) | [Extent](https://github.com/crististefanita/atf_ts/blob/ab3aaa6982f8462d8596922215b4578d3b695b2f/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/extent-report.html) | [native.json](https://github.com/crististefanita/atf_ts/blob/ab3aaa6982f8462d8596922215b4578d3b695b2f/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/native.json) |
+| Python | [pytest XML](https://github.com/crististefanita/atf_py/blob/50b4684bfab15f74199cde3bc602d45182e6fbc1/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/pytest.xml) | [audit.json](https://github.com/crististefanita/atf_py/blob/50b4684bfab15f74199cde3bc602d45182e6fbc1/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/audit.json) | [Extent](https://github.com/crististefanita/atf_py/blob/50b4684bfab15f74199cde3bc602d45182e6fbc1/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/extent-report.html) | [native.json](https://github.com/crististefanita/atf_py/blob/50b4684bfab15f74199cde3bc602d45182e6fbc1/artifacts/reports/shop-pliers-flow-parity/playwright/playwright-77bef2fe-b480-4ad5-9cea-38b4a48d64bf/native.json) |
 
 ## Evaluare
 
