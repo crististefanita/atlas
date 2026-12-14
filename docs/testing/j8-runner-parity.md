@@ -2,7 +2,7 @@
 
 Leagă selecția, sursa rulării și raportul Extent de rezultatul nativ original. Calificarea se referă la acea rulare.
 
-[Evaluarea lotului](#evaluare) · [Dovezi pe mediu de execuție](#dovezi-pe-mediu-de-execuție) · [Proba de componentă Selenium](#de-la-idee-la-o-schimbare-atf-verificată)
+[Evaluarea lotului](#evaluare) · [De la E2E la Extent](#e2e-to-extent) · [Dovezi pe mediu de execuție](#dovezi-pe-mediu-de-execuție) · [Proba de componentă Selenium](#de-la-idee-la-o-schimbare-atf-verificată)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -35,6 +35,29 @@ Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată prop
 | TypeScript | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 | Python | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 
+<a id="e2e-to-extent"></a>
+
+## De la E2E la Extent
+
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Cum ajung dovezile E2E Shop în Extent
+    accDescr: Java apelează adaptorul de raportare în același JVM. Porturile C#, TypeScript și Python schimbă mesaje JSON pe linii cu o punte Java. Raportarea din JVM produce HTML-ul Extent și păstrează un fișier separat de audit.
+    Java["E2E Java"] -->|apeluri directe| Reporting["Raportare<br/>în JVM"]
+    Ports["C# · TS · Python"] -->|punte JSON| Reporting
+    Reporting -->|randează| Html["Extent HTML"]
+    Reporting -->|păstrează| Audit["audit.json"]
+```
+
+<details>
+<summary>Legendă — JSON pentru transport și audit</summary>
+
+- **Transport.** Java transmite obiecte direct. Porturile schimbă câte un mesaj JSON pe linie cu procesul Java, prin `stdin` și `stdout`. [Java](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-reporting/src/main/java/com/atf/reporting/ReportRun.java) · [C#](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-reporting/src/main/JavaReportTransport.cs) · [TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-reporting/src/transport.ts) · [Python](https://github.com/crististefanita/atf_py/blob/main_RO/src/atf_py/reporting/__init__.py)
+- **Audit.** Fiecare ediție păstrează `audit.json` lângă HTML-ul original. Verificarea confruntă cazurile și comparațiile cu raportul, iar verdictele cu rezultatul nativ al aceleiași rulări.
+
+</details>
+
 <a id="remedieri-și-diferențe-rămase"></a>
 
 <a id="ce-s-a-îmbunătățit"></a>
@@ -45,8 +68,8 @@ Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată prop
 | --- | --- | --- |
 | Java J8 | XML JUnit, Extent și un jurnal de execuție pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
 | C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Clasele cu rezultate diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
-| TypeScript | Ieșirea originală Node în format TAP lângă rezultatele structurate și Extent. | Verificarea confruntă raportul cu selecția nativă. Finalizarea are un termen propriu și păstrează eșecul. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md#eșec-și-rapoarte-păstrate) |
-| Python | XML pytest, timpii fazelor și rezultatele închiderii pentru ambele motoare. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| TypeScript | TAP Node original și rezultatele structurate ale runnerului în `native.json`. | Verificarea confruntă raportul cu selecția nativă. Finalizarea are un termen propriu și păstrează eșecul. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md#eșec-și-rapoarte-păstrate) |
+| Python | XML pytest, rezultatele structurate în `native.json` și timpii fazelor. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 
 <a id="diferențe-rămase"></a>
 
