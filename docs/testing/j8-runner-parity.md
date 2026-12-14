@@ -24,7 +24,8 @@ flowchart LR
 
 - **Identitate.** Manifestul fixează motorul, ID-ul și amprentele fișierelor. `audit.json` păstrează ID-ul și amprenta HTML-ului.
 - **Verdict.** Rezultatul nativ consemnează cazurile și verdictele. Auditul păstrează comparațiile pe care Extent le afișează.
-- **Fișa rulării.** În Java și C#, `source-receipt.json` leagă sursa testată de rezultatul nativ, de audit și de raportul Extent. TRX-ul C# păstrează și ID-ul rulării. În TypeScript și Python, `native.json` leagă rezultatele structurate de audit și HTML.
+- **Fișa rulării în Java și C#.** `source-receipt.json` leagă sursa testată de rezultatul nativ, de audit și de raportul Extent. TRX-ul C# păstrează și ID-ul rulării.
+- **Rezultate structurate în TypeScript și Python.** `native.json` consemnează rezultatele runnerului și amprentele auditului și ale raportului Extent.
 
 </details>
 

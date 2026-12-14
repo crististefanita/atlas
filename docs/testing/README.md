@@ -101,7 +101,7 @@ flowchart LR
 | --- | --- | --- |
 | ATF TypeScript | La reluare, verifică sursa și inventarul dovezilor înainte și după proba nativă. | Verificatorul proiectului decide dacă dovada se califică. [Ghidul de reluare](https://github.com/crististefanita/atf_ts/blob/main_RO/atf-rag/README.md#limita-operațională) |
 | Whist | Pilotul consultativ compară traseele înregistrate. Pilotul opțional de verdict reia etapele rămase. | Evaluatorul furnizează verdictul, iar responsabilul ediției decide promovarea. [Recuperarea verdictului Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| Chess | Pilotul compară planul JVM ordonat și recipisele. `RECEIPTS_MATCHED` consemnează reconcilierea consultativă. | `ReleaseGate` califică ediția candidată și validează dovezile publicării. [Pilotul Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph) · [Instrumentele de release](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#responsabilități) |
+| Chess | Pilotul compară ordinea probelor JVM și fișele rulărilor. `RECEIPTS_MATCHED` consemnează reconcilierea consultativă. | `ReleaseGate` califică ediția candidată și validează dovezile publicării. [Pilotul Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph) · [Instrumentele de release](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#responsabilități) |
 
 <a id="decide-ce-poți-reutiliza"></a>
 
@@ -111,8 +111,8 @@ flowchart LR
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Ce putem folosi dintr-o rulare salvată
-    accDescr: Confruntă sursa, selecția și recipisele cu checkpointul. Reutilizează rezultatul complet admis, reia proba rămasă sau revizuiește intrările care diferă.
-    Saved["Checkpoint"] -->|compară| Inputs{"Intrări și recipise"}
+    accDescr: Confruntă sursa, selecția și fișele păstrate cu checkpointul. Reutilizează rezultatul complet admis, reia proba rămasă sau revizuiește intrările care diferă.
+    Saved["Checkpoint"] -->|compară| Inputs{"Intrări și fișe"}
     Inputs -->|dovadă admisă| Reuse["Reutilizează"]
     Inputs -->|de completat| Continue["Reia proba"]
     Inputs -->|diferențe| Review["Revizuiește"]
@@ -123,9 +123,9 @@ flowchart LR
 
 | Observație | Acțiune |
 | --- | --- |
-| Intrările și recipisele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără recipisă, iar dacă lanțul e complet folosește verdictul deja admis. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| În Chess încă lipsește o recipisă JVM planificată | `PENDING`. Completează proba planificată. |
-| O recipisă Chess deja admisă s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază recipisa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
+| Intrările și fișele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără fișă, iar dacă lanțul e complet folosește verdictul deja admis. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| În Chess lipsește fișa unei rulări JVM planificate | `PENDING`. Completează proba planificată. |
+| O fișă de rulare Chess deja admisă s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază fișa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
 
 Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domeniul revizuit.
 
@@ -137,8 +137,8 @@ Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domen
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Urmărește ediția calificată până la rularea originală
-    accDescr: Indexul identifică ediția și trimite la recipisă. Recipisa leagă rularea de rezultatul nativ și de raport, când acesta există.
-    Edition["Indexul ediției"] -->|trimite la| Receipt["Recipisa rulării"]
+    accDescr: Indexul identifică ediția și trimite la fișa rulării. Fișa leagă rularea de rezultatul nativ și de raport, când acesta există.
+    Edition["Indexul ediției"] -->|trimite la| Receipt["Fișa rulării"]
     Receipt -->|identifică| Native["Rezultat nativ"]
     Receipt -->|leagă| Report["Raport"]
 ```
