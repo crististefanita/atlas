@@ -16,7 +16,7 @@ Atlas maps the ATF projects, the checks they run and the evidence they publish.
 
 <a id="module-map"></a>
 
-The map connects the Shop ports and Java frameworks to the libraries they use.
+The map connects the Shop ports and Java frameworks to the libraries they use. [Library guides and distribution](#shared-library-distribution)
 
 <a id="java-examples"></a>
 
@@ -105,6 +105,8 @@ flowchart LR
 
 </details>
 
+<a id="shared-library-distribution"></a>
+
 <details>
 <summary>Shared libraries and local policy</summary>
 
@@ -112,7 +114,11 @@ flowchart LR
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) evaluates protected changes from the project’s path profile and review controls.
 - [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes observations and verdicts supplied by the consumer in Extent.
 
-J8 verifies the publication it loads and applies its own policy. [J8 library integration](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy)
+Each consumer verifies the exact package used by its Java build or JVM bridge. Documentation tools select their own archive and loader.
+
+- [Consumer guides](https://github.com/crististefanita/atf_j0/blob/main/lib/README.md#consumer-guides) lead to the local package selections. [J8 library integration](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) shows how a project verifies the publication it loads.
+- [Shared library distribution](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md) records the verified Maven pairs. [Governance Tools identity](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md#tools-identity) records the archive, loader and entry points.
+- [Reporting release catalog](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/README.md) connects the published pair to producer and consumer evidence.
 
 </details>
 
