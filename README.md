@@ -16,7 +16,7 @@ Atlas arată cum se leagă proiectele ATF, ce verificări rulează și unde publ
 
 <a id="harta-modulelor"></a>
 
-Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc.
+Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc. [Ghiduri și distribuția bibliotecilor](#shared-library-distribution)
 
 <a id="java-examples"></a>
 
@@ -106,6 +106,8 @@ flowchart LR
 
 </details>
 
+<a id="shared-library-distribution"></a>
+
 <details>
 <summary>Biblioteci comune, responsabilități locale</summary>
 
@@ -113,7 +115,11 @@ flowchart LR
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) evaluează schimbările protejate pe baza profilului de căi și a controalelor proiectului.
 - [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) publică în Extent observațiile și verdictele furnizate de proiectul consumator.
 
-J8 verifică biblioteca pe care o încarcă și aplică politica proprie. [Integrarea bibliotecii în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală)
+Fiecare consumator verifică pachetul folosit de buildul Java sau de puntea JVM. Instrumentele de documentație își selectează propria arhivă și propriul loader.
+
+- [Ghidurile consumatorilor](https://github.com/crististefanita/atf_j0/blob/main_RO/lib/README.md#consumer-guides) trimit la selecțiile locale. [Integrarea bibliotecii în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) arată cum verifică proiectul publicația pe care o încarcă.
+- [Distribuția bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md) consemnează perechile Maven verificate. [Identitatea Governance Tools](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md#tools-identity) consemnează arhiva, loaderul și punctele de intrare.
+- [Catalogul de release Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/README.md) leagă perechea publicată de dovezile producătorului și ale consumatorilor.
 
 </details>
 
