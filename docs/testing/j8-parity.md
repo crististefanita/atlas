@@ -2,7 +2,7 @@
 
 Java J8 defines the expected behavior and evidence for the six Shop scenarios. Each edition runs the selection with Playwright and Selenium.
 
-[Qualified results](#latest-qualification) · [Configured-product results](#configured-product-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
+[Qualified results](#latest-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -27,11 +27,25 @@ flowchart LR
 <a id="latest-qualification"></a>
 <a id="current-qualification"></a>
 <a id="current-source-qualification"></a>
+
+## One product on both engines
+
+**48/48** on Playwright and Selenium with Pliers from one ToolShop instance, two units per order and a fresh account per run.
+
+| Edition | Playwright | Selenium | Evidence |
+| --- | ---: | ---: | --- |
+| Java J8 | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json) |
+| C# | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
+| TypeScript | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
+| Python | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
+
 <a id="pliers-reference-cohort"></a>
 
 <a id="results"></a>
 
-## Qualified cohort
+<a id="qualified-cohort"></a>
+
+## Reference cohorts
 
 The Pliers reference cohort recorded **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
 
