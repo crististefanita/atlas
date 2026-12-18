@@ -32,11 +32,11 @@ flowchart LR
 
 ## Lot calificat
 
-Cele patru implementări au trecut **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
+Lotul calificat a înregistrat **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
 
 | Ediție | Playwright | Selenium | Dovezi |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Rapoartele de referință](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| Java J8 | 6/6 | 6/6 | [Rapoartele de referință](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |

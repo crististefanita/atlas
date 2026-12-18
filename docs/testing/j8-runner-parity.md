@@ -24,7 +24,7 @@ flowchart LR
 
 - **Identitate.** Manifestul fixează motorul, ID-ul și amprentele fișierelor. `audit.json` păstrează ID-ul și amprenta HTML-ului.
 - **Verdict.** Rezultatul nativ consemnează cazurile și verdictele. Auditul păstrează comparațiile pe care Extent le afișează.
-- **Fișa rulării în Java și C#.** `source-receipt.json` leagă sursa testată de rezultatul nativ, de audit și de raportul Extent. TRX-ul C# păstrează și ID-ul rulării.
+- **Fișa rulării.** În Java, `source-receipt.json` leagă sursa testată de JUnit XML și Extent. În C#, leagă datele de intrare și ID-ul rulării de TRX, audit și Extent.
 - **Rezultate structurate în TypeScript și Python.** `native.json` consemnează rezultatele runnerului și amprentele auditului și ale raportului Extent.
 
 </details>
@@ -44,7 +44,7 @@ Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată prop
 
 | Ediție | Scenarii trecute | Rulări cu sursa verificată | Dovezi |
 | --- | ---: | ---: | --- |
-| Java J8 | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
+| Java J8 | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 | C# | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 | TypeScript | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |
 | Python | 100 (12/12) | 100 (2/2) | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-flow-parity/manifest.json) |

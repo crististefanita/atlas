@@ -125,7 +125,7 @@ flowchart LR
 | --- | --- |
 | Intrările și fișele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără fișă, iar dacă lanțul e complet folosește verdictul deja admis. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
 | În Chess lipsește fișa unei rulări JVM planificate | `PENDING`. Completează proba planificată. |
-| O fișă de rulare Chess deja admisă s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază fișa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
+| Fișa unei rulări Chess deja admise s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază fișa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
 
 Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domeniul revizuit.
 
@@ -138,9 +138,9 @@ Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domen
 flowchart LR
     accTitle: Urmărește ediția calificată până la rularea originală
     accDescr: Indexul identifică ediția și trimite la fișa rulării. Fișa leagă rularea de rezultatul nativ și de raport, când acesta există.
-    Edition["Indexul ediției"] -->|trimite la| Receipt["Fișa rulării"]
-    Receipt -->|identifică| Native["Rezultat nativ"]
-    Receipt -->|leagă| Report["Raport"]
+    Edition["Indexul ediției"] -->|trimite la| RunRecord["Fișa rulării"]
+    RunRecord -->|identifică| Native["Rezultat nativ"]
+    RunRecord -->|leagă| Report["Raport"]
 ```
 
 <details>
