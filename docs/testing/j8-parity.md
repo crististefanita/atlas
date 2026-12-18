@@ -32,11 +32,11 @@ flowchart LR
 
 ## Qualified cohort
 
-The four implementations passed **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
+The qualified cohort recorded **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
 
 | Edition | Playwright | Selenium | Evidence |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Reference reports](https://github.com/crististefanita/atf_j8/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
+| Java J8 | 6/6 | 6/6 | [Reference reports](https://github.com/crististefanita/atf_j8/blob/6cfc4e1981b2caf0bdeaa4b49ec3bad6a9306052/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |

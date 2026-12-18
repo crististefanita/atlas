@@ -101,7 +101,7 @@ flowchart LR
 | --- | --- | --- |
 | ATF TypeScript | Replay checks the source and evidence inventory before and after the native check. | The project verifier determines whether the evidence qualifies. [Replay guide](https://github.com/crististefanita/atf_ts/blob/main/atf-rag/README.md#operational-boundary) |
 | Whist | The shadow compares recorded routes. The opt-in verdict pilot resumes pending stages. | The evaluator supplies the verdict and the release owner decides promotion. [Whist verdict recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| Chess | The pilot compares the ordered JVM plan and receipts. `RECEIPTS_MATCHED` describes advisory reconciliation. | `ReleaseGate` qualifies the candidate and validates its publication evidence. [Chess pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) · [Release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#responsibilities) |
+| Chess | The pilot compares the ordered JVM plan and run records. `RECEIPTS_MATCHED` describes advisory reconciliation. | `ReleaseGate` qualifies the candidate and validates its publication evidence. [Chess pilot](https://github.com/crististefanita/chess/blob/main/docs/release/README.md#langgraph-pilot) · [Release tools](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#responsibilities) |
 
 ### Resume a qualification run
 
@@ -109,8 +109,8 @@ flowchart LR
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Decide what a saved run can support
-    accDescr: Compare the source, selection and receipts with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
-    Saved["Checkpoint"] -->|compare| Inputs{"Inputs and receipts"}
+    accDescr: Compare the source, selection and saved records with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
+    Saved["Checkpoint"] -->|compare| Inputs{"Inputs and records"}
     Inputs -->|evidence admitted| Reuse["Reuse result"]
     Inputs -->|pending| Continue["Resume check"]
     Inputs -->|changed| Review["Review inputs"]
@@ -121,9 +121,9 @@ flowchart LR
 
 | Observation | Action |
 | --- | --- |
-| Whist inputs and stage receipts match | Keep the original run. Resume at the first stage without a receipt, or return the admitted verdict when the chain is complete. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
-| A planned JVM receipt in Chess is still missing | `PENDING`. Complete the planned check. |
-| A previously admitted Chess receipt changed or disappeared | `RECEIPTS_INVALID`. Reconcile the original receipt before relying on it. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+| Whist inputs and stage records match | Keep the original run. Resume at the first stage without a record, or return the admitted verdict when the chain is complete. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| The record for a planned Chess JVM run is missing | `PENDING`. Complete the planned check. |
+| A previously admitted Chess run record changed or disappeared | `RECEIPTS_INVALID`. Reconcile the original record before relying on it. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
 
 For a protected change, confirm that the control is still eligible for the reviewed scope.
 
@@ -135,10 +135,10 @@ For a protected change, confirm that the control is still eligible for the revie
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Trace the qualified edition to its original run
-    accDescr: The release index identifies the edition and links to the receipt. The receipt binds the run to the native result and the report when one is available.
-    Edition["Release index"] -->|links to| Receipt["Run receipt"]
-    Receipt -->|identifies| Native["Native result"]
-    Receipt -->|binds| Report["Report"]
+    accDescr: The release index identifies the edition and links to the run record. The record binds the run to the native result and the report when one is available.
+    Edition["Release index"] -->|links to| RunRecord["Run record"]
+    RunRecord -->|identifies| Native["Native result"]
+    RunRecord -->|binds| Report["Report"]
 ```
 
 <details>
