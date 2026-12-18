@@ -2,7 +2,7 @@
 
 Java J8 stabilește comportamentul așteptat și dovezile cerute pentru cele șase scenarii Shop. Fiecare ediție rulează selecția cu Playwright și Selenium.
 
-[Rezultate calificate](#latest-qualification) · [Contractul scenariilor](#reguli-observabile) · [Admiterea dovezilor](j8-runner-parity.md)
+[Rezultate calificate](#latest-qualification) · [Lotul cu produs configurat](#configured-product-qualification) · [Contractul scenariilor](#reguli-observabile) · [Admiterea dovezilor](j8-runner-parity.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -41,6 +41,21 @@ Lotul de referință cu Pliers a înregistrat **48/48** pe Playwright și Seleni
 | C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
+
+<a id="configured-product-qualification"></a>
+
+### Lotul cu produs configurat
+
+**48/48** pe Playwright și Selenium, cu sursa fiecărei rulări verificată.
+
+| Ediție | Produs | Playwright | Selenium | Dovezi |
+| --- | --- | ---: | ---: | --- |
+| Java J8 | Pliers | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json) |
+| C# | Hammer | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
+| TypeScript | Slip Joint Pliers | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
+| Python | Mini Screwdriver | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
+
+Java a folosit Pliers înainte și după o resetare a catalogului. Fiecare audit confirmă numele, prețul, cantitatea și ruta ID-ului observat în propria rulare.
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>
