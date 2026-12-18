@@ -34,10 +34,10 @@ flowchart LR
 
 | Ediție | Playwright | Selenium | Dovadă |
 | --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json) |
-| C# | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-shared-pliers/manifest.json) |
-| TypeScript | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-shared-pliers/manifest.json) |
-| Python | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-shared-pliers/manifest.json) |
+| Java J8 | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/manifest.json) |
+| C# | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
+| TypeScript | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
+| Python | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
 
 <a id="cohorta-de-referință-pliers"></a>
 
