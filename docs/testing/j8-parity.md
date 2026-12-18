@@ -73,6 +73,8 @@ Java a folosit Pliers înainte și după o resetare a catalogului. Fiecare audit
 
 ## Păstrăm contractul între limbaje
 
+Identitatea produsului se verifică separat de eticheta ECO de lângă nume. [Probă de componentă](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
 Când se schimbă un scenariu, compară precondițiile, rezultatul așteptat independent și observațiile UI sau API cerute. Caută același caz în rezultatul original al fiecărui motor. [Contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md)
 
 Consemnează regula verificată în ghidul proiectului responsabil. [Verifică legătura dintre cod, teste și ghiduri](README.md#contract-continuity)
