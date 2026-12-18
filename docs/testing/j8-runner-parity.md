@@ -89,9 +89,26 @@ flowchart LR
 
 ## Browser shutdown and navigation
 
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Distinguish the two waits inside Playwright browser close
+    accDescr: The driver records the close request, the process-exit event and the end of temporary-directory cleanup.
+    Close["Close request"] -->|wait for exit| Exit["Process-exit event"]
+    Exit -->|clean directories| Cleanup["Cleanup ends"]
+```
+
+<details>
+<summary>Legend — identify the slow interval</summary>
+
+- **Lifecycle.** Python times context close, browser close and runtime stop. Java records the total release duration and follows the same order.
+- **Driver trace.** `pw:browser` separates the wait for the Chromium process and its streams from directory cleanup. [Component comparison](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/playwright-close-component/measurement.json)
+
+</details>
+
 | Runtime | What the check distinguishes |
 | --- | --- |
-| Python · Playwright | Python and Java close the context, browser and runtime in that order. The browser trace identifies how much of the close waits for Chromium itself to exit. [Python measurements](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| Python · Playwright | Pytest preserves the first failed release phase and records later failures in execution order. [Component probes](https://github.com/crististefanita/atf_py/blob/main/tests/test_pytest_adapter.py) |
 | Python · Selenium | WebDriver shutdown and profile cleanup are timed separately. Pytest keeps a failed quit even when cleanup succeeds. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [Timeout implementation](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/src/main/SeleniumProvider.cs) |
 
