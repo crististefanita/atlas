@@ -73,7 +73,7 @@ flowchart LR
 
 | Edition | What the run retains | How it is checked |
 | --- | --- | --- |
-| Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
+| Java J8 | JUnit XML, Extent and one lifecycle record with release phase timings per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
 | C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | The source check binds TRX verdicts and the audit to the original HTML. On each engine, verification matches three mixed UI/API cases and three UI-only cases to the audit. [NUnit probe](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/src/test/ReportAdapterTests.cs) · [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-driver-trace) |
 | TypeScript | Original Node TAP and structured runner results in `native.json`. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-driver-trace) |
 | Python | pytest XML, structured runner results in `native.json` and lifecycle timings. | The pytest XML carries the run ID. The verifier rejects XML from the other engine. Verification compares ordered checkpoints after admitting both runs. [pytest probe](https://github.com/crististefanita/atf_py/blob/main/tests/governance/test_shop_report_parity.py) · [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
@@ -95,16 +95,16 @@ flowchart LR
 <details>
 <summary>Legend — identify the slow interval</summary>
 
-- **Lifecycle.** Python times context close, browser close and runtime stop. Java records the total release duration and follows the same order.
+- **Measured phases.** Java and Python record `context-close`, `browser-close` and `playwright-stop` in Playwright. In Selenium they record `webdriver-quit` and `profile-cleanup`.
 - **Driver trace.** `pw:browser` separates the wait for the Chromium process and its streams from directory cleanup. [Component comparison](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/playwright-close-component/measurement.json) · [Shop qualification traces](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace-playwright-close/measurement.json)
-- **Teardown.** The trace shows whether the driver forced termination. The native result records the scenario verdict.
+- **Forced stop.** A Java component stalls graceful close. It checks that the driver forces the process to exit and removes the temporary profile. [Component evidence](https://github.com/crististefanita/atf_j8/blob/main/artifacts/README.md#browser-release-component)
 
 </details>
 
 | Runtime | What the check distinguishes |
 | --- | --- |
 | Python · Playwright | Pytest preserves the first failed release phase and records later failures in execution order. [Component probes](https://github.com/crististefanita/atf_py/blob/main/tests/test_pytest_adapter.py) |
-| Python · Selenium | WebDriver shutdown and profile cleanup are timed separately. Pytest keeps a failed quit even when cleanup succeeds. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
+| Python · Selenium | Pytest keeps a failed quit even when profile cleanup succeeds. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 | C# · Selenium | The adapter applies separate deadlines to navigation and WebDriver transport. [Component check](#from-idea-to-a-verified-atf-change) · [Timeout implementation](https://github.com/crististefanita/atf_CS/blob/main/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## From idea to a verified ATF change
