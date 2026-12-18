@@ -33,21 +33,14 @@ flowchart LR
 
 | Edition | Native result | Audit | Report | Run binding |
 | --- | --- | --- | --- | --- |
-| Java J8 | [JUnit XML](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/playwright/playwright-20261218-164438770-cbc08561/TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml) | [audit.json](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/playwright/playwright-20261218-164438770-cbc08561/audit.json) | [Extent](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/playwright/playwright-20261218-164438770-cbc08561/extent-report.html) | [Run record](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/playwright/playwright-20261218-164438770-cbc08561/source-receipt.json) |
-| C# | [NUnit TRX](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-20261218-164339156-d349a7d6/Shop.trx) | [audit.json](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-20261218-164339156-d349a7d6/audit.json) | [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-20261218-164339156-d349a7d6/extent-report.html) | [Run record](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-20261218-164339156-d349a7d6/source-receipt.json) |
-| TypeScript | [Node TAP](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-bcde3947-fdc1-4259-a7d2-1f47c824c729/node-test.tap) | [audit.json](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-bcde3947-fdc1-4259-a7d2-1f47c824c729/audit.json) | [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-bcde3947-fdc1-4259-a7d2-1f47c824c729/extent-report.html) | [Run record](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-bcde3947-fdc1-4259-a7d2-1f47c824c729/native.json) |
-| Python | [pytest XML](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-9374d2e2-c297-4839-8d86-7c092e5a0984/pytest.xml) | [audit.json](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-9374d2e2-c297-4839-8d86-7c092e5a0984/audit.json) | [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-9374d2e2-c297-4839-8d86-7c092e5a0984/extent-report.html) | [Run record](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/playwright/playwright-9374d2e2-c297-4839-8d86-7c092e5a0984/native.json) |
+| Java J8 | [JUnit XML](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright/playwright-20261218-202721118-76aa101a/TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml) | [audit.json](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright/playwright-20261218-202721118-76aa101a/audit.json) | [Extent](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright/playwright-20261218-202721118-76aa101a/extent-report.html) | [Run record](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright/playwright-20261218-202721118-76aa101a/source-receipt.json) |
+| C# | [NUnit TRX](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-20261218-203610661-4a5873f2/Shop.trx) | [audit.json](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-20261218-203610661-4a5873f2/audit.json) | [Extent](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-20261218-203610661-4a5873f2/extent-report.html) | [Run record](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-20261218-203610661-4a5873f2/source-receipt.json) |
+| TypeScript | [Node TAP](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-cec94c9b-014e-469e-adf1-4ad96e49bc5f/node-test.tap) | [audit.json](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-cec94c9b-014e-469e-adf1-4ad96e49bc5f/audit.json) | [Extent](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-cec94c9b-014e-469e-adf1-4ad96e49bc5f/extent-report.html) | [Run record](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-cec94c9b-014e-469e-adf1-4ad96e49bc5f/native.json) |
+| Python | [pytest XML](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-b3d819e7-daca-4a24-b382-f9a51596364e/pytest.xml) | [audit.json](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-b3d819e7-daca-4a24-b382-f9a51596364e/audit.json) | [Extent](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-b3d819e7-daca-4a24-b382-f9a51596364e/extent-report.html) | [Run record](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace/playwright/playwright-b3d819e7-daca-4a24-b382-f9a51596364e/native.json) |
 
 ## Assessment
 
-The [shared-product qualification](j8-parity.md#latest-qualification) is scored on the share of scenarios passed and runs with verified sources.
-
-| Edition | Scenarios passed | Run sources verified | Evidence |
-| --- | ---: | ---: | --- |
-| Java J8 | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json) |
-| C# | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
-| TypeScript | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
-| Python | 100 (12/12) | 100 (2/2) | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-shared-pliers/manifest.json) |
+The [qualification table](j8-parity.md#latest-qualification) shows the verdict for six cases on each engine. Each edition's manifest separately confirms the source for both runs.
 
 <a id="e2e-to-extent"></a>
 
@@ -81,8 +74,8 @@ flowchart LR
 | Edition | What the run retains | How it is checked |
 | --- | --- | --- |
 | Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
-| C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | The source check binds TRX verdicts and the audit to the original HTML. On each engine, verification matches three mixed UI/API cases and three UI-only cases to the audit. [NUnit probe](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/src/test/ReportAdapterTests.cs) · [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-shared-pliers) |
-| TypeScript | Original Node TAP and structured runner results in `native.json`. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-shared-pliers) |
+| C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | The source check binds TRX verdicts and the audit to the original HTML. On each engine, verification matches three mixed UI/API cases and three UI-only cases to the audit. [NUnit probe](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/src/test/ReportAdapterTests.cs) · [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-driver-trace) |
+| TypeScript | Original Node TAP and structured runner results in `native.json`. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) · [Qualified evidence on both engines](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-driver-trace) |
 | Python | pytest XML, structured runner results in `native.json` and lifecycle timings. | The pytest XML carries the run ID. The verifier rejects XML from the other engine. Verification compares ordered checkpoints after admitting both runs. [pytest probe](https://github.com/crististefanita/atf_py/blob/main/tests/governance/test_shop_report_parity.py) · [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
 <a id="differences-still-worth-tracking"></a>
@@ -93,16 +86,18 @@ flowchart LR
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Distinguish the two waits inside Playwright browser close
-    accDescr: The driver records the close request, the process-exit event and the end of temporary-directory cleanup.
+    accDescr: The driver may force termination at its deadline. Its trace shows process exit and the end of directory cleanup.
     Close["Close request"] -->|wait for exit| Exit["Process-exit event"]
     Exit -->|clean directories| Cleanup["Cleanup ends"]
+    Close -->|at the deadline| Forced["Forced stop"] --> Exit
 ```
 
 <details>
 <summary>Legend — identify the slow interval</summary>
 
 - **Lifecycle.** Python times context close, browser close and runtime stop. Java records the total release duration and follows the same order.
-- **Driver trace.** `pw:browser` separates the wait for the Chromium process and its streams from directory cleanup. [Component comparison](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/playwright-close-component/measurement.json)
+- **Driver trace.** `pw:browser` separates the wait for the Chromium process and its streams from directory cleanup. [Component comparison](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/playwright-close-component/measurement.json) · [Shop qualification traces](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace-playwright-close/measurement.json)
+- **Teardown.** The trace shows whether the driver forced termination. The native result records the scenario verdict.
 
 </details>
 
