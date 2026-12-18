@@ -19,6 +19,7 @@ flowchart LR
 <summary>Legendă — cum se citește comparația</summary>
 
 - **Reperul** fixează comportamentul așteptat și dovezile UI și API cerute în fiecare caz.
+- **Datele cumpărării.** Alege un produs din stoc înainte de calificare. Consemnează identitatea, prețul unitar și cantitatea. Folosește aceleași date pe ambele motoare.
 - **Dovada fiecărui motor** aparține rulării sale. În catalogul proiectului, alege motorul pentru rezultatul nativ și raportul original.
 
 </details>
@@ -32,7 +33,7 @@ flowchart LR
 
 ## Lot calificat
 
-Lotul calificat a înregistrat **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
+Lotul de referință cu Pliers a înregistrat **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
 
 | Ediție | Playwright | Selenium | Dovezi |
 | --- | ---: | ---: | --- |

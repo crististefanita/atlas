@@ -40,7 +40,7 @@ flowchart LR
 
 ## Evaluare
 
-Pentru [lotul calificat](j8-parity.md#latest-qualification), tabelul arată proporția scenariilor trecute și a rulărilor cu sursa verificată.
+Pentru [lotul de referință calificat cu Pliers](j8-parity.md#latest-qualification), tabelul arată proporția scenariilor trecute și a rulărilor cu sursa verificată.
 
 | Ediție | Scenarii trecute | Rulări cu sursa verificată | Dovezi |
 | --- | ---: | ---: | --- |
@@ -81,7 +81,7 @@ flowchart LR
 | Ediție | Ce păstrează rularea | Cum se verifică |
 | --- | --- | --- |
 | Java J8 | XML JUnit, Extent și un jurnal de execuție pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
-| C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Clasele cu rezultate diferite apar în același audit. [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
+| C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Verificarea sursei leagă verdictele din TRX și auditul de HTML-ul original. O probă de componentă inspectează separat dovezile de catalog afișate. [Proba de componentă](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-reporting/src/test/Report.RenderChecks/README.md) [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) |
 | TypeScript | TAP Node original și rezultatele structurate ale runnerului în `native.json`. | Verificarea confruntă raportul cu selecția nativă. Finalizarea are un termen propriu și păstrează eșecul. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md#eșec-și-rapoarte-păstrate) |
 | Python | XML pytest, rezultatele structurate în `native.json` și timpii fazelor. | Probele de componentă verifică ordinea, durata și rezultatul, inclusiv după erori. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 
