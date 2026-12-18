@@ -19,6 +19,7 @@ flowchart LR
 <summary>Legend — how to read the comparison</summary>
 
 - **Reference** fixes the expected behavior and the required UI and API evidence for each case.
+- **Purchase input.** Select an in-stock product before qualification. Record its identity, unit price and quantity. Use the same input for both engines.
 - **Engine evidence** belongs to its own run. Within each project catalog, select the engine to find the native result and original report.
 
 </details>
@@ -32,7 +33,7 @@ flowchart LR
 
 ## Qualified cohort
 
-The qualified cohort recorded **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
+The Pliers reference cohort recorded **48/48** across Playwright and Selenium. The purchase scenarios used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
 
 | Edition | Playwright | Selenium | Evidence |
 | --- | ---: | ---: | --- |

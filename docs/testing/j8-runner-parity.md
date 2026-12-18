@@ -40,7 +40,7 @@ flowchart LR
 
 ## Assessment
 
-The [qualified cohort](j8-parity.md#latest-qualification) is scored on the share of scenarios passed and runs with verified sources.
+The [qualified Pliers reference cohort](j8-parity.md#latest-qualification) is scored on the share of scenarios passed and runs with verified sources.
 
 | Edition | Scenarios passed | Run sources verified | Evidence |
 | --- | ---: | ---: | --- |
@@ -81,7 +81,7 @@ flowchart LR
 | Edition | What the run retains | How it is checked |
 | --- | --- | --- |
 | Java J8 | JUnit XML, Extent and one lifecycle record per engine. | The selected cases and original report are tied to the source used for the run. [J8 reporting](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes) |
-| C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | Fixtures with different outcomes appear in the same audit. [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
+| C# | NUnit TRX, one Extent report and one lifecycle record per engine selection. | The source check binds TRX verdicts and the audit to the original HTML. An independent component check inspects the rendered catalog evidence. [Component check](https://github.com/crististefanita/atf_CS/blob/main/atf-reporting/src/test/Report.RenderChecks/README.md) [C# reporting](https://github.com/crististefanita/atf_CS/blob/main/docs/Reporting.md) |
 | TypeScript | Original Node TAP and structured runner results in `native.json`. | Governance matches the report to the native selection. Finalization has its own deadline and preserves a failure. [TypeScript reporting](https://github.com/crististefanita/atf_ts/blob/main/docs/Reporting.md#failure-and-retained-reports) |
 | Python | pytest XML, structured runner results in `native.json` and lifecycle timings. | Component checks verify order, duration and outcome, including after errors. [Python reporting](https://github.com/crististefanita/atf_py/blob/main/docs/Reporting.md) |
 
