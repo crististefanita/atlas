@@ -73,6 +73,8 @@ Java used Pliers before and after a catalog reset. Each audit confirms the name,
 
 ## Keep the contract stable across runtimes
 
+Product identity is checked independently of the adjacent ECO badge. [Component probe](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
 When a scenario changes, compare its preconditions, independent expectation and required UI or API observations. Check the same case in each engine’s original result. [Java Shop contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md)
 
 Keep the verified rule in the owning project’s guide. [Verify a change across code, tests and guides](README.md#contract-continuity)
