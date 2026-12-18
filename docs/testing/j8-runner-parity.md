@@ -89,9 +89,26 @@ flowchart LR
 
 ## Închiderea browserului și navigarea
 
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Cele două intervale din închiderea browserului Playwright
+    accDescr: Driverul consemnează cererea de închidere, evenimentul de ieșire a procesului și sfârșitul curățării directoarelor temporare.
+    Close["Cerere de închidere"] -->|așteaptă ieșirea| Exit["Ieșirea procesului"]
+    Exit -->|curăță directoarele| Cleanup["Sfârșitul curățării"]
+```
+
+<details>
+<summary>Legendă — unde apare așteptarea</summary>
+
+- **Jurnalul de execuție.** Python cronometrează separat contextul, browserul și runtime-ul. Java măsoară eliberarea în ansamblu, în aceeași ordine.
+- **Urma driverului.** `pw:browser` separă așteptarea după procesul Chromium și fluxurile lui de curățarea directoarelor. [Comparația de componentă](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/playwright-close-component/measurement.json)
+
+</details>
+
 | Mediu | Ce distinge verificarea |
 | --- | --- |
-| Python · Playwright | Python și Java închid contextul, browserul și runtime-ul în această ordine. Urma browserului arată cât din închidere se consumă până iese Chromium. [Măsurătorile Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| Python · Playwright | Pytest păstrează prima eroare de eliberare și consemnează erorile ulterioare în ordinea execuției. [Probe de componentă](https://github.com/crististefanita/atf_py/blob/main_RO/tests/test_pytest_adapter.py) |
 | Python · Selenium | Închiderea WebDriver și curățarea profilului se măsoară separat. Pytest păstrează eșecul închiderii chiar dacă profilul a fost curățat. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 | C# · Selenium | Adaptorul are limite separate pentru navigare și transportul WebDriver. [Proba de componentă](#de-la-idee-la-o-schimbare-atf-verificată) · [Implementarea limitelor](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/src/main/SeleniumProvider.cs) |
 
