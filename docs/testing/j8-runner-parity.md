@@ -73,7 +73,7 @@ flowchart LR
 
 | Ediție | Ce păstrează rularea | Cum se verifică |
 | --- | --- | --- |
-| Java J8 | XML JUnit, Extent și un jurnal de execuție pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
+| Java J8 | XML JUnit, Extent și un jurnal de execuție cu timpii fazelor de eliberare pentru fiecare motor. | Cazurile selectate și raportul original sunt legate de sursa folosită la rulare. [Raportarea J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor) |
 | C# | TRX NUnit, un raport Extent și un jurnal de execuție pe selecție și motor. | Verificarea sursei leagă verdictele din TRX și auditul de HTML-ul original. Pe fiecare motor, verificarea a confruntat cu auditul trei cazuri mixte UI/API și trei cazuri exclusiv UI. [Probă NUnit](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-reporting/src/test/ReportAdapterTests.cs) · [Raportarea C#](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/Reporting.md) · [Dovezi calificate pe ambele motoare](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-driver-trace) |
 | TypeScript | TAP Node original și rezultatele structurate ale runnerului în `native.json`. | Verificarea confruntă raportul cu selecția nativă. Finalizarea are un termen propriu și păstrează eșecul. [Raportarea TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/Reporting.md#eșec-și-rapoarte-păstrate) · [Dovezi calificate pe ambele motoare](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-driver-trace) |
 | Python | XML pytest, rezultatele structurate în `native.json` și timpii fazelor. | XML-ul pytest poartă ID-ul rulării. Verificarea respinge XML-ul celuilalt motor. Verificarea compară checkpointurile în ordine, după admiterea ambelor rulări. [Probă pytest](https://github.com/crististefanita/atf_py/blob/main_RO/tests/governance/test_shop_report_parity.py) · [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
@@ -95,16 +95,16 @@ flowchart LR
 <details>
 <summary>Legendă — unde apare așteptarea</summary>
 
-- **Jurnalul de execuție.** Python cronometrează separat contextul, browserul și runtime-ul. Java măsoară eliberarea în ansamblu, în aceeași ordine.
+- **Faze măsurate.** În Playwright, Java și Python consemnează `context-close`, `browser-close` și `playwright-stop`. În Selenium consemnează `webdriver-quit` și `profile-cleanup`.
 - **Urma driverului.** `pw:browser` separă așteptarea după procesul Chromium și fluxurile lui de curățarea directoarelor. [Comparația de componentă](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/playwright-close-component/measurement.json) · [Urmele din calificarea Shop](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-driver-trace-playwright-close/measurement.json)
-- **Eliberare.** Urma arată dacă driverul a forțat oprirea. Rezultatul nativ consemnează verdictul scenariului.
+- **Oprire forțată.** O probă Java blochează închiderea normală. Verifică dacă driverul forțează ieșirea procesului și șterge profilul temporar. [Dovezi de componentă](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/README.md#browser-release-component)
 
 </details>
 
 | Mediu | Ce distinge verificarea |
 | --- | --- |
 | Python · Playwright | Pytest păstrează prima eroare de eliberare și consemnează erorile ulterioare în ordinea execuției. [Probe de componentă](https://github.com/crististefanita/atf_py/blob/main_RO/tests/test_pytest_adapter.py) |
-| Python · Selenium | Închiderea WebDriver și curățarea profilului se măsoară separat. Pytest păstrează eșecul închiderii chiar dacă profilul a fost curățat. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
+| Python · Selenium | Pytest păstrează eșecul închiderii WebDriver chiar dacă profilul a fost curățat. [Raportarea Python](https://github.com/crististefanita/atf_py/blob/main_RO/docs/Reporting.md) |
 | C# · Selenium | Adaptorul are limite separate pentru navigare și transportul WebDriver. [Proba de componentă](#de-la-idee-la-o-schimbare-atf-verificată) · [Implementarea limitelor](https://github.com/crististefanita/atf_CS/blob/main_RO/atf-selenium/src/main/SeleniumProvider.cs) |
 
 ## De la idee la o schimbare ATF verificată
