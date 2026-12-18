@@ -2,7 +2,7 @@
 
 Java J8 defines the expected behavior and evidence for the six Shop scenarios. Each edition runs the selection with Playwright and Selenium.
 
-[Qualified results](#latest-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
+[Qualified results](#latest-qualification) · [Configured-product results](#configured-product-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -41,6 +41,21 @@ The Pliers reference cohort recorded **48/48** across Playwright and Selenium. T
 | C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
 | Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-pliers-flow-parity) |
+
+<a id="configured-product-qualification"></a>
+
+### Configured-product qualification
+
+**48/48** on Playwright and Selenium with each run verified against its producing source.
+
+| Edition | Product | Playwright | Selenium | Evidence |
+| --- | --- | ---: | ---: | --- |
+| Java J8 | Pliers | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json) |
+| C# | Hammer | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-configured-product/manifest.json) |
+| TypeScript | Slip Joint Pliers | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-configured-product/manifest.json) |
+| Python | Mini Screwdriver | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-configured-product/manifest.json) |
+
+Java used Pliers before and after a catalog reset. Each audit confirms the name, price, quantity and route for the ID observed in its own run.
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>
