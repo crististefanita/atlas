@@ -28,7 +28,21 @@ flowchart LR
 <a id="current-qualification"></a>
 <a id="current-source-qualification"></a>
 
-## One product on both engines
+## Shop qualification on Windows
+
+The 19 December cohort passed **48/48**. Each edition ran the six Shop scenarios on Playwright and Selenium. Purchases used two Pliers from the same ToolShop instance, with a fresh account for each engine selection.
+
+| Edition | Playwright | Selenium | Report pair |
+| --- | ---: | ---: | --- |
+| Java J8 | 6/6 | 6/6 | [Java reports](https://github.com/crististefanita/atlas/releases/download/shop-parity-2026-12-19/java-j8-shop.zip) |
+| C# | 6/6 | 6/6 | [C# reports](https://github.com/crististefanita/atlas/releases/download/shop-parity-2026-12-19/csharp-shop.zip) |
+| TypeScript | 6/6 | 6/6 | [TypeScript reports](https://github.com/crististefanita/atlas/releases/download/shop-parity-2026-12-19/typescript-shop.zip) |
+| Python | 6/6 | 6/6 | [Python reports](https://github.com/crististefanita/atlas/releases/download/shop-parity-2026-12-19/python-shop.zip) |
+
+Each download contains the two original Extent reports. Within each edition, the comparison matched the checkout observations, API checks and invoice confirmation between engines. [All cohort reports](https://github.com/crististefanita/atlas/releases/tag/shop-parity-2026-12-19)
+
+<details>
+<summary>Previous qualification on the same product</summary>
 
 **48/48** on Playwright and Selenium with Pliers from one ToolShop instance, two units per order and a fresh account per run.
 
@@ -38,6 +52,8 @@ flowchart LR
 | C# | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
 | TypeScript | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
 | Python | 6/6 | 6/6 | [Run manifest](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
+
+</details>
 
 <a id="pliers-reference-cohort"></a>
 
