@@ -40,7 +40,7 @@ flowchart LR
 
 ## Assessment
 
-The [qualification table](j8-parity.md#latest-qualification) shows the verdict for six cases on each engine. Each edition's manifest separately confirms the source for both runs.
+The [project evidence index](j8-parity.md#latest-qualification) leads to the verdicts for each edition. Use the run record to match the source, engine and original report.
 
 <a id="e2e-to-extent"></a>
 
