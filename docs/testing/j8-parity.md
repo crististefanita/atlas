@@ -2,7 +2,7 @@
 
 Java J8 defines the expected behavior and evidence for the six Shop scenarios. Each edition runs the selection with Playwright and Selenium.
 
-[Qualified results](#latest-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md)
+[Qualified results](#latest-qualification) · [Scenario contract](#observable-rules) · [Evidence admission](j8-runner-parity.md) · [J8 quality](#architecture-and-governance)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -29,6 +29,17 @@ flowchart LR
 <a id="current-source-qualification"></a>
 
 ## Shop qualification on Windows
+
+The 20 December revalidation matched the six Shop scenarios across all editions and engines. **47/48 cases passed**, with **42/48 admitted** across seven complete engine selections. C# on Selenium remains open.
+
+| Edition | Playwright | Selenium |
+| --- | ---: | ---: |
+| Java J8 | 6/6 | 6/6 |
+| C# | 6/6 | 5/6 |
+| TypeScript | 6/6 | 6/6 |
+| Python | 6/6 | 6/6 |
+
+### Published qualification on 19 December
 
 The 19 December cohort passed **48/48**. Each edition ran the six Shop scenarios on Playwright and Selenium. Purchases used two Pliers from the same ToolShop instance, with a fresh account for each engine selection.
 
@@ -112,6 +123,13 @@ Keep the verified rule in the owning project’s guide. [Verify a change across 
 <a id="initial-review"></a>
 <a id="scores-by-axis"></a>
 <a id="architecture-and-governance"></a>
+
+## J8 knowledge architecture
+
+The J8 working-tree assessment scored **9.4/10**. The update published on `main` completed **6/6 discovery paths** in Romanian and English, finding **14/14 required sources**. [Published J8 update](https://github.com/crististefanita/atf_j8/commit/936a392dcc114c87562b5219b40d93d95204e8f5)
+
+The release check matched all **104 execution inputs** and accepted F‑095. The live review also accepted F‑077. The results guide follows the admitted lifecycle schemas and links to the limits for report publication and browser release.
+
 <a id="retained-evidence-and-acceptance"></a>
 
 [Cohort scores and runner evidence](j8-runner-parity.md#assessment) · [Shop in the project map](../../README.md#automatizare)
