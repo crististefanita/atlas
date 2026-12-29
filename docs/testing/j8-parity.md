@@ -3,7 +3,7 @@
 Java J8 este referința pentru contractul comun Shop. Fiecare ediție îl verifică pe Playwright și Selenium și păstrează dovezile originale în propriul proiect.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":80}}}%%
 flowchart LR
     accTitle: De la contractul Shop la recipisă
     accDescr: Același contract ghidează ambele probe native. Fiecare execuție are propria recipisă, păstrată de ediția care a executat-o.
