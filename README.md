@@ -76,7 +76,7 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 Proiectul alege testele pentru schimbarea evaluată și verifică dovada din rularea cerută înainte de a decide.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: De la selecția testelor la decizia bazată pe dovezi
     accDescr: Strategia și matricea ghidează rularea nativă, iar rezultatul acesteia susține decizia proiectului. Pentru schimbări protejate, registrul precizează dovada cerută.
