@@ -71,15 +71,11 @@ flowchart LR
 
 ## Păstrează continuitatea dintre cod, teste și ghiduri
 
-Urmărește același contract în implementare, în proba selectată și în ghidul proiectului responsabil.
+- **Contract sau configurație de build.** Actualizează împreună codul, așteptările testelor și ghidul proiectului. Verifică cerințele și selecția documentate în configurația de build, apoi rulează proba focalizată.
+- **Test protejat sau selector.** Folosește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută și leagă controlul de rezultatul original în registru. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
+- **Reutilizarea dovezii.** Verifică dacă sursa, selecția executată și intrările relevante susțin aceeași afirmație. [Când putem reutiliza o dovadă](../../README.md#engineering-reuse)
 
-| Ce se schimbă | Ce reverifici | Ce actualizezi |
-| --- | --- | --- |
-| Contractul sau declarația de build | Rulează proba focalizată pe comportamentul schimbat. Compară selecțiile și cerințele documentate cu configurația de build. | Aliniază ghidul la comportamentul, configurația și selecția reale. |
-| Un test protejat sau un selector | Găsește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută de proiect. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Leagă schimbarea de rezultatul original și consemnează controlul în registrul proiectului. |
-| Dovada sau contextul pe care îl reutilizezi | Identifică sursa, selecția executată și rezultatul. Compară intrările inițiale cu cele ale schimbării în curs de revizuire. | Păstrează citarea sursei, rezultatul nativ și condițiile de reutilizare. |
-
-[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page)
+[Exemplul din catalogul Shop](j8-parity.md#aliniază-codul-testele-și-ghidul)
 
 ## RAG și LangGraph
 
