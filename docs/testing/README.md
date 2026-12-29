@@ -176,6 +176,8 @@ flowchart TB
 
 ## Verificări Atlas
 
+**Ordinea secțiunilor cu diagramă.** Context scurt fără linkuri → diagramă → legendă închisă implicit imediat sub ea → linkuri de detaliu.
+
 | Când se schimbă Atlas | Verificare | Acceptare |
 | --- | --- | --- |
 | Se mută un link sau o secțiune | Deschide destinația și ancora fără autentificare. Verifică ambele ediții. | Ghidurile curente trimit la ramura proiectului. Dovezile istorice trimit la sursa care le-a produs. |
