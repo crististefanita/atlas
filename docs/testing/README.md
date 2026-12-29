@@ -174,6 +174,8 @@ flowchart TB
 
 ## Atlas checks
 
+**Diagram section order.** Short context without links → diagram → legend closed by default immediately below → detail links.
+
 | When Atlas changes | Check | Acceptance |
 | --- | --- | --- |
 | A link or section moves | Open the destination and its anchor without signing in. Check both editions. | Current guidance points to the owner’s branch. Historical evidence points to the source that produced it. |
