@@ -200,7 +200,7 @@ flowchart LR
 | --- | --- | --- |
 | **README-first** | README | Omul și Codex folosesc același punct de intrare în componentă. |
 | **Localitate și coeziune** | Contract | Componenta păstrează împreună regula, implementarea și verificările ei. |
-| **Conectivitate semantică** | README-uri legate | Urmează relația care duce la componenta, codul sau testul relevant. [Continuitatea contractului](docs/testing/README.md#contract-continuity) |
+| **Conectivitate semantică** | README-uri legate | Urmează relația care duce la componenta, codul sau testul relevant. |
 | **Descoperire contextuală** | Context | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
 | **Verificare executabilă** | Context → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. |
 | **Simplitate și evoluție** | Dovadă → contract | Păstrează regula într-un singur loc. Folosește constatările ca să revizuiești contractul și actualizează verificările odată cu el. |
@@ -218,6 +218,10 @@ flowchart LR
 <a id="cum-verificăm-o-schimbare"></a>
 
 ### De la contract la verdict
+
+**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
+
+[Sincronizează codul, testele și ghidurile](docs/testing/README.md#contract-continuity)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
