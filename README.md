@@ -75,7 +75,7 @@ The map connects the Shop ports and Java frameworks to the libraries they use.
 The project selects tests for the change under review and checks the evidence from the requested run before deciding.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":14}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: From test selection to an evidence-based decision
     accDescr: The strategy and matrix guide the native run, which supplies the evidence for the project’s decision. For protected changes, the test register specifies the evidence the project requires.
