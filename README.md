@@ -156,7 +156,16 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
+**Vision — Distributed Executable Knowledge Architecture.** Each component makes its contract, implementation, checks and evidence discoverable from its README.
+
+| Principle | In practice |
+| --- | --- |
+| **README-first** | People and AI start from the same component README. |
+| **Locality and cohesion** | The responsible component keeps its contract, implementation and checks together. |
+| **Semantic links** | Follow a contract to the relevant code, test or evidence. [Contract continuity](docs/testing/README.md#contract-continuity) |
+| **Contextual discovery** | Codex follows the links relevant to the change and assembles context from the sources that own it. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
+| **Executable verification** | Run the selected check and trace its verdict to the original evidence. [Shop evidence](docs/testing/j8-parity.md#same-run-evidence) |
+| **Simplicity and evolution** | Maintain each rule in one place. Reuse its checks and revise them when the contract changes. |
 
 <a id="engineering-context"></a>
 <a id="context"></a>
@@ -169,16 +178,17 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 <a id="how-we-verify-a-change"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Code, documentation and tests lead to shared evidence
-    accDescr: Executable checks compare documented requirements and selections with the source or build configuration. The native test checks the expected behavior. People and AI agents can verify the same evidence against its source and original result.
-    Inputs["Code<br/>Documentation<br/>Tests"] -->|declarations| Align["Alignment<br/>check"]
-    Inputs -->|expectations| Run["Native<br/>check"]
-    Align -->|findings| Evidence["Auditable evidence<br/>Source · cases<br/>Verdict"]
+    accTitle: A shared README leads to executable evidence
+    accDescr: People and Codex start at the component README. Its contract leads to the alignment check, the native test and the evidence they produce.
+    Person["Person"] -->|opens| Owner["Component README"]
+    Agent["Codex"] -->|reads| Owner
+    Owner -->|locates| Contract["Owned contract"]
+    Contract -->|source and guide| Align["Alignment check"]
+    Contract -->|checks behavior| Run["Native check"]
+    Align -->|findings| Evidence["Evidence"]
     Run -->|verdict| Evidence
-    Evidence -->|checked by| Person["Person"]
-    Evidence -->|checked by| Agent["AI agent"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -186,9 +196,17 @@ flowchart LR
 <details>
 <summary>Legend — what we verify and retain</summary>
 
-- **Alignment** — Documented requirements and selections checked against the source or build configuration. [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+- **Alignment** — Documented requirements and selections checked against the source or build configuration.
 - **Native check** — The expected behavior checked against the observation.
 - **Evidence** — Producing source · Executed cases · Conditions · Native result.
+
+</details>
+
+<details>
+<summary>References — from contract to evidence</summary>
+
+- [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
+- [Shop receipts by edition](docs/testing/j8-parity.md#latest-qualification)
 
 </details>
 
