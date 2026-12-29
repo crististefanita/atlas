@@ -150,6 +150,8 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 **Distributed Executable Knowledge Architecture.** Omul și Codex pornesc de la același README și găsesc contractele, probele și dovezile la componentele responsabile.
 
+[Contractul Shop](docs/testing/j8-parity.md#observable-rules) · [Recipise native](docs/testing/j8-parity.md#latest-qualification)
+
 <a id="deka-principles"></a>
 
 ### Cum se leagă principiile DEKA
@@ -158,13 +160,12 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Cum folosește o revizuire cunoștințe din mai multe componente
-    accDescr: README-ul componentei deschide contractul și legăturile către README-uri relevante. Contextul selectat indică proba executabilă. Dovada originală ghidează revizuirea contractului la sursă.
-    Owner["README propriu"] -->|indexează| Contract["Contract local"]
+    accDescr: README-ul componentei deschide contractul și legăturile către README-uri relevante. Contextul arată ce probă se rulează. Dovada ghidează revizuirea contractului la sursă.
+    Owner["README"] -->|indexează| Contract["Contract"]
     Owner -->|trimite la| Related["README-uri legate"]
-    Contract -->|delimitează| Context["Context de lucru"]
+    Contract -->|delimitează| Context["Context"]
     Related -->|completează| Context
-    Context -->|alege| Check["Probă executabilă"]
-    Check -->|produce| Evidence["Dovadă originală"]
+    Context -->|prin probă| Evidence["Dovadă"]
     Evidence -->|ghidează| Contract
 ```
 
@@ -173,11 +174,11 @@ flowchart LR
 
 | Principiu | În diagramă | În practică |
 | --- | --- | --- |
-| **README-first** | README propriu | Omul și Codex folosesc același punct de intrare în componentă. |
-| **Localitate și coeziune** | Contract local | Componenta păstrează împreună regula, implementarea și verificările ei. |
+| **README-first** | README | Omul și Codex folosesc același punct de intrare în componentă. |
+| **Localitate și coeziune** | Contract | Componenta păstrează împreună regula, implementarea și verificările ei. |
 | **Conectivitate semantică** | README-uri legate | Urmează relația care duce la componenta, codul sau testul relevant. [Continuitatea contractului](docs/testing/README.md#contract-continuity) |
-| **Descoperire contextuală** | Context de lucru | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
-| **Verificare executabilă** | Probă → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. [Dovezi Shop](docs/testing/j8-parity.md#same-run-evidence) |
+| **Descoperire contextuală** | Context | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
+| **Verificare executabilă** | Context → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. |
 | **Simplitate și evoluție** | Dovadă → contract | Păstrează regula într-un singur loc. Folosește constatările ca să revizuiești contractul și actualizează verificările odată cu el. |
 
 </details>
@@ -199,11 +200,10 @@ flowchart LR
 flowchart LR
     accTitle: Două verificări susțin aceeași revizuire
     accDescr: Controlul de aliniere compară cerințele documentate cu sursa sau configurația de build. Proba nativă observă comportamentul. Omul și Codex examinează dovezile rezultate.
-    Contract["Contract"] -->|cere aliniere| Align["Aliniere la sursă"]
+    Contract["Contract"] -->|cere aliniere| Align["Aliniere"]
     Contract -->|fixează regula| Run["Probă nativă"]
-    Align -->|raportează| Evidence["Dovezi comune"]
+    Align -->|raportează| Evidence["Dovezi"]
     Run -->|consemnează| Evidence
-    Evidence -->|ajută| Review["Om și Codex"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -214,14 +214,6 @@ flowchart LR
 - **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build.
 - **Probă nativă** — Compară comportamentul așteptat cu observația testului.
 - **Dovadă** — Păstrează împreună sursa rulării, cazurile executate, condițiile și rezultatul original.
-
-</details>
-
-<details>
-<summary>Referințe — de la contract la dovadă</summary>
-
-- [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
-- [Recipise Shop pe ediții](docs/testing/j8-parity.md#latest-qualification)
 
 </details>
 
