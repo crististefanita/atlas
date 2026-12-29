@@ -15,12 +15,11 @@ Atlas arată cum se leagă proiectele ATF, ce verificări rulează și unde publ
 ## Harta proiectelor ATF
 
 <a id="harta-modulelor"></a>
-
-Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc. [Ghiduri și distribuția bibliotecilor](#shared-library-distribution)
-
 <a id="java-examples"></a>
 
 ![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
+
+Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc. [Ghiduri și distribuția bibliotecilor](#shared-library-distribution)
 
 <details>
 <summary>Legendă — dependențe și ghiduri de proiect</summary>
@@ -67,10 +66,8 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 ## Testare și guvernanță
 
-Strategia și matricea leagă comportamentul urmărit de proba nativă. [Strategii și matrice de testare pe proiecte](#project-test-index)
-
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: De la selecția testelor la decizia proiectului
     accDescr: Strategia și matricea ghidează rularea nativă. Pentru schimbări protejate, registrul precizează proba cerută. Proiectul aplică regula sa de acceptare rezultatului nativ.
@@ -78,6 +75,8 @@ flowchart LR
     Register["Registru"] -->|cere| Run
     Run -->|rezultat| Decision["Proiectul<br/>decide"]
 ```
+
+Strategia și matricea leagă comportamentul urmărit de proba nativă. [Strategii și matrice de testare pe proiecte](#project-test-index)
 
 <details>
 <summary>Legendă — selecție, rulare și decizie</summary>
@@ -172,19 +171,14 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
-**Distributed Executable Knowledge Architecture.** Omul și Codex pornesc de la același README și găsesc contractele, probele și dovezile la componentele responsabile.
-
-[Contractul Shop](docs/testing/j8-parity.md#observable-rules) · [Recipise native](docs/testing/j8-parity.md#latest-qualification)
-
 <a id="deka-principles"></a>
-
-### Cum se leagă principiile DEKA
+<a id="cum-se-leagă-principiile-deka"></a>
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
-    accTitle: Cum folosește o revizuire cunoștințe din mai multe componente
-    accDescr: README-ul componentei deschide contractul și legăturile către README-uri relevante. Contextul arată ce probă se rulează. Dovada ghidează revizuirea contractului la sursă.
+    accTitle: De la README-ul componentei la dovadă
+    accDescr: README-ul componentei arată unde se află contractul și README-urile relevante. Acest context ghidează proba. Dovada ajută la revizuirea contractului la sursă.
     Owner["README"] -->|indexează| Contract["Contract"]
     Owner -->|trimite la| Related["README-uri legate"]
     Contract -->|delimitează| Context["Context"]
@@ -193,17 +187,19 @@ flowchart LR
     Evidence -->|ghidează| Contract
 ```
 
+În **Distributed Executable Knowledge Architecture (DEKA)**, omul și Codex pornesc de la README-ul componentei și urmăresc contractul până la probele și dovezile relevante.
+
 <details>
 <summary>Legendă — cele șase principii DEKA</summary>
 
 | Principiu | În diagramă | În practică |
 | --- | --- | --- |
-| **README-first** | README | Omul și Codex folosesc același punct de intrare în componentă. |
+| **README-first** | README | Pornește de la README-ul componentei ca să găsești contractul și probele. |
 | **Localitate și coeziune** | Contract | Componenta păstrează împreună regula, implementarea și verificările ei. |
-| **Conectivitate semantică** | README-uri legate | Urmează relația care duce la componenta, codul sau testul relevant. |
+| **Conectivitate semantică** | README-uri legate | Urmează legăturile care arată cine implementează sau verifică regula. |
 | **Descoperire contextuală** | Context | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
 | **Verificare executabilă** | Context → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. |
-| **Simplitate și evoluție** | Dovadă → contract | Păstrează regula într-un singur loc. Folosește constatările ca să revizuiești contractul și actualizează verificările odată cu el. |
+| **Simplitate și evoluție** | Dovadă → contract | Păstrează o singură definiție a regulii și revizuiește-o împreună cu probele ei când dovezile cer o schimbare. |
 
 </details>
 
@@ -219,10 +215,6 @@ flowchart LR
 
 ### De la contract la verdict
 
-**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
-
-[Sincronizează codul, testele și ghidurile](docs/testing/README.md#contract-continuity)
-
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -236,12 +228,14 @@ flowchart LR
     class Evidence audit
 ```
 
+**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
+
 <details>
 <summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build.
+- **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build. [Sincronizează codul, testele și ghidurile](docs/testing/README.md#contract-continuity)
 - **Probă nativă** — Compară comportamentul așteptat cu observația testului.
-- **Dovadă** — Păstrează împreună sursa rulării, cazurile executate, condițiile și rezultatul original.
+- **Dovezi** — Păstrează împreună sursa rulării, cazurile executate, condițiile și rezultatul original.
 
 </details>
 
