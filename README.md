@@ -65,24 +65,26 @@ The map connects the Shop ports and Java frameworks to the libraries they use. [
 
 ## Testing and governance
 
-Each project defines which tests to run and what evidence it requires to validate a change.
+The project selects tests for the change under review and checks the evidence from the requested run before deciding.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":12,"padding":5,"diagramPadding":18}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: From test selection to an evidence-based decision
     accDescr: The strategy and matrix guide the native run, which supplies the evidence for the project’s decision. For protected changes, the test register specifies the evidence the project requires.
-    Strategy["Strategy<br/>and matrix"] -->|guide| Run["Native<br/>run"]
-    Run -->|gives proof| Decision["Decision"]
-    Register["Test<br/>register"] -->|needs proof| Decision
+    Selection["Selection"] -->|guides| Run["Run"]
+    Run -->|gives proof| Decision["Decision"]:::decision
+    Register["Register"] -->|needs proof| Decision
+    classDef decision fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>
 <summary>Legend — selection, run and decision</summary>
 
-- The strategy explains what the checks can establish. The matrix shows which test selections can run.
-- For a protected change, the register identifies the required proof.
-- The project checks that the evidence comes from the requested run and covers the selected tests before applying its acceptance rule.
+- **Selection** — The strategy explains what the checks can establish. The matrix identifies the test selections that can run.
+- **Run** — Evidence from the native run connects the executed tests to the observed result.
+- **Register** — For a protected change, it identifies the required proof.
+- **Decision** — The project checks that the evidence comes from the requested run and covers the selected tests before applying its acceptance rule.
 
 </details>
 
