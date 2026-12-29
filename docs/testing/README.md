@@ -6,15 +6,15 @@
 Alege nivelul de testare în funcție de comportamentul pe care trebuie să-l observi și păstrează rezultatul rulării.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: Alegerea probei după comportamentul afectat
     accDescr: Alege un test focalizat pentru un contract izolabil sau o probă pe platforma reală când comportamentul depinde de ea. Rularea încheiată are propriul rezultat nativ.
-    Risk["Comportament afectat"] -->|stabilește| Boundary{"Ce trebuie observat?"}
-    Boundary -->|contract izolabil| Focus["Test focalizat"]
-    Boundary -->|platformă reală| Platform["Probă pe platformă"]
-    Focus -->|consemnează| Result["Rezultat nativ"]
-    Platform -->|consemnează| Result
+    Boundary{"Nivel?"} -->|izolabil| Focus["Test focalizat"]
+    Boundary -->|platformă| Platform["Probă reală"]
+    Focus -->|produce| Result["Rezultat"]:::result
+    Platform -->|produce| Result
+    classDef result fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>
@@ -83,16 +83,19 @@ Consultă [tabelul proiectelor](../../README.md#project-test-index) pentru strat
 RAG găsește sursele relevante, LangGraph le aduce în revizuire, iar proiectul aplică regula de acceptare rezultatului nativ.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":12}}}%%
 flowchart LR
     accTitle: Cum ajung citările și rezultatul nativ în revizuire
     accDescr: RAG regăsește citări, iar LangGraph aduce contextul în revizuire. Rezultatul nativ furnizează dovada, iar politica proiectului guvernează decizia.
-    Sources["Surse"] -.->|citări| Context["RAG · LangGraph"]
-    Context -.->|orientează| Review["Revizuire"]
-    Native["Rezultat nativ"] -->|susține| Review
-    Review -->|fundamentează| Decision["Decizie"]
+    subgraph Context [Surse citate]
+        direction TB
+        Retriever["RAG"] -.->|citări| Coordinator["LangGraph"]
+    end
+    Context -.->|context| Review["Revizuire"]
+    Native["Rezultat nativ"] -->|dovadă| Review
+    Review -->|susține| Decision["Decizie"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context advisory
+    class Retriever,Coordinator advisory
 ```
 
 <details>
@@ -119,14 +122,14 @@ flowchart LR
 Compară sursa, selecția și fișele rulării cu checkpointul înainte să decizi ce poți reutiliza sau relua.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":36}}}%%
 flowchart LR
     accTitle: Ce putem folosi dintr-o rulare salvată
     accDescr: Confruntă sursa, selecția și fișele păstrate cu checkpointul. Reutilizează rezultatul complet admis, reia proba rămasă sau revizuiește intrările care diferă.
-    Saved["Checkpoint"] -->|compară| Inputs{"Intrări și fișe"}
-    Inputs -->|dovadă admisă| Reuse["Reutilizează"]
-    Inputs -->|de completat| Continue["Reia proba"]
-    Inputs -->|diferențe| Review["Revizuiește"]
+    Saved["Checkpoint"] -->|compară| Inputs("Stare")
+    Inputs -->|admisă| Reuse["Reutilizare"]
+    Inputs -->|restantă| Continue["Reluare"]
+    Inputs -->|diferă| Review["Revizuire"]
 ```
 
 <details>
@@ -149,13 +152,14 @@ Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domen
 Pornește de la ediția calificată și urmărește fișa rulării până la rezultatul nativ și la raport, când acesta este disponibil.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":36}}}%%
 flowchart LR
     accTitle: Urmărește ediția calificată până la rularea originală
     accDescr: Indexul identifică ediția și trimite la fișa rulării. Fișa leagă rularea de rezultatul nativ și de raport, când acesta există.
-    Edition["Indexul ediției"] -->|trimite la| RunRecord["Fișa rulării"]
-    RunRecord -->|identifică| Native["Rezultat nativ"]
+    Edition["Index"] -->|trimite| RunRecord["Fișa rulării"]
+    RunRecord -->|arată| Native["Rezultat nativ"]:::result
     RunRecord -->|leagă| Report["Raport"]
+    classDef result fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>

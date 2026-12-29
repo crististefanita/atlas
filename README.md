@@ -125,21 +125,27 @@ Matrice în documente separate · [Eventuate](https://github.com/crististefanita
 <a id="shared-library-distribution"></a>
 
 <details>
-<summary>Referințe — context și rezultate originale</summary>
+<summary>Ghiduri, dovezi și biblioteci</summary>
 
-- [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) explică rolul citărilor și al rezultatelor native în revizuire.
-- [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili) arată cum urmărești o ediție calificată până la rularea originală.
+### Revizuire și rulări originale
+
+- [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) arată ce aduc citările și rezultatele native într-o revizuire.
+- [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili) arată traseul de la ediția calificată la rularea originală.
 
 ### Biblioteci comune, responsabilități locale
 
 - [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md) definește porturile și contractele pe care proiectul le conectează la adaptoarele și configurația locală.
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) evaluează schimbările protejate pe baza profilului de căi și a controalelor proiectului.
-- [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) publică în Extent observațiile și verdictele furnizate de proiectul consumator.
+- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) verifică schimbările protejate pe baza profilului de căi și a controalelor proiectului.
+- [Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting/README.md) publică în Extent observațiile și verdictele proiectului consumator.
+
+### Verifică pachetul folosit
 
 Fiecare consumator verifică pachetul folosit de buildul Java sau de puntea JVM. Instrumentele de documentație își selectează propria arhivă și propriul loader.
 
-- [Ghidurile consumatorilor](https://github.com/crististefanita/atf_j0/blob/main_RO/lib/README.md#consumer-guides) trimit la selecțiile locale. [Integrarea bibliotecii în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) arată cum verifică proiectul publicația pe care o încarcă.
-- [Distribuția bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md) consemnează perechile Maven verificate. [Identitatea Governance Tools](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md#tools-identity) consemnează arhiva, loaderul și punctele de intrare.
+- [Ghidurile consumatorilor](https://github.com/crististefanita/atf_j0/blob/main_RO/lib/README.md#consumer-guides) arată ce pachete selectează fiecare proiect.
+- [Integrarea bibliotecii în J8](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/README.md#biblioteca-comună-și-politica-locală) arată cum verifică J8 pachetul pe care îl încarcă.
+- [Distribuția bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md) consemnează perechile Maven verificate.
+- [Identitatea Governance Tools](https://github.com/crististefanita/atf_j0/blob/main_RO/release/library-distribution/README.md#tools-identity) identifică arhiva, loaderul și punctele de intrare.
 - [Catalogul de release Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/README.md) leagă perechea publicată de dovezile producătorului și ale consumatorilor.
 
 </details>
