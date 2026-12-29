@@ -65,22 +65,22 @@ The map connects the Shop ports and Java frameworks to the libraries they use. [
 
 ## Testing and governance
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
-flowchart LR
-    accTitle: From test selection to the project decision
-    accDescr: The strategy and matrix guide the native run. For protected changes, the test register specifies the required proof. The project applies its acceptance rule to the native result.
-    Strategy["Strategy<br/>and matrix"] -->|selects| Run["Native<br/>run"]
-    Register["Test<br/>register"] -->|requires| Run
-    Run -->|result| Decision["Project<br/>decides"]
-```
+Each project defines which tests to run and what evidence it requires to validate a change.
 
-The strategy and matrix connect the behavior under review to a native check. [Testing strategies and matrices by project](#project-test-index)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":12,"padding":5,"diagramPadding":18}}}%%
+flowchart LR
+    accTitle: From test selection to an evidence-based decision
+    accDescr: The strategy and matrix guide the native run, which supplies the evidence for the project’s decision. For protected changes, the test register specifies the evidence the project requires.
+    Strategy["Strategy<br/>and matrix"] -->|guide| Run["Native<br/>run"]
+    Run -->|gives proof| Decision["Decision"]
+    Register["Test<br/>register"] -->|needs proof| Decision
+```
 
 <details>
 <summary>Legend — selection, run and decision</summary>
 
-- The strategy explains what the check can establish. The matrix lists the executable selections.
+- The strategy explains what the checks can establish. The matrix shows which test selections can run.
 - For a protected change, the register identifies the required proof.
 - The project checks that the evidence comes from the requested run and covers the selected tests before applying its acceptance rule.
 
@@ -112,17 +112,15 @@ Separate executable matrices · [Eventuate](https://github.com/crististefanita/a
 
 </details>
 
-<details>
-<summary>References — context and original results</summary>
-
-[RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) · [Evidence and owners](docs/testing/README.md#evidence-and-owners)
-
-</details>
-
 <a id="shared-library-distribution"></a>
 
 <details>
-<summary>Shared libraries and local policy</summary>
+<summary>References — context and original results</summary>
+
+- See how citations and native results inform a review in [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph).
+- Trace a qualified release back to its original run in [Evidence and owners](docs/testing/README.md#evidence-and-owners).
+
+### Shared libraries and local policy
 
 - [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) defines ports and contracts that the project connects to its own adapters and configuration.
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) evaluates protected changes from the project’s path profile and review controls.
