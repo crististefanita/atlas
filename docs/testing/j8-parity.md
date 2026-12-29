@@ -3,14 +3,15 @@
 Java J8 este referința pentru contractul comun Shop. Fiecare ediție îl verifică pe Playwright și Selenium și păstrează dovezile originale în propriul proiect.
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":80}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":4,"padding":3,"diagramPadding":36}}}%%
 flowchart LR
     accTitle: De la contractul Shop la recipisă
     accDescr: Același contract ghidează ambele probe native. Fiecare execuție are propria recipisă, păstrată de ediția care a executat-o.
-    Contract["Contract Shop"] -->|ghidează| Playwright["Rulare Playwright"]
-    Contract -->|ghidează| Selenium["Rulare Selenium"]
-    Playwright -->|una pe rulare| Receipt["Recipisă"]
-    Selenium -->|una pe rulare| Receipt
+    Contract["Contract"] -->|ghidează| Playwright["Playwright"]
+    Contract -->|ghidează| Selenium["Selenium"]
+    Playwright -->|emite| PlaywrightReceipt["Recipisă"]:::evidence
+    Selenium -->|emite| SeleniumReceipt["Recipisă"]:::evidence
+    classDef evidence fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>
