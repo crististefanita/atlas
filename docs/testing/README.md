@@ -1,6 +1,9 @@
 # Strategia de testare Atlas
 
 <a id="model-comun-de-testare"></a>
+<a id="pe-scurt"></a>
+
+Alege nivelul de testare în funcție de comportamentul pe care trebuie să-l observi și păstrează rezultatul rulării.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
@@ -13,10 +16,6 @@ flowchart LR
     Focus -->|consemnează| Result["Rezultat nativ"]
     Platform -->|consemnează| Result
 ```
-
-<a id="pe-scurt"></a>
-
-Alege nivelul de testare în funcție de comportamentul pe care trebuie să-l observi și păstrează rezultatul rulării.
 
 <details>
 <summary>Legendă — alegerea nivelului de testare</summary>

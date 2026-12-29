@@ -17,15 +17,22 @@ Atlas arată cum se leagă proiectele ATF, ce verificări rulează și unde publ
 <a id="harta-modulelor"></a>
 <a id="java-examples"></a>
 
+Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc.
+
 ![Cadrele ATF, porturile Shop și bibliotecile comune](docs/diagrams/module-map.svg)
 
-Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folosesc. [Ghiduri și distribuția bibliotecilor](#shared-library-distribution)
+<details>
+<summary>Legendă — dependențe și reperul scenariilor</summary>
+
+- **Săgețile continue** arată folosirea bibliotecilor ATF J0. Proiectele Java le consumă direct. Porturile Shop folosesc puntea JVM.
+- **Săgeata întreruptă** leagă porturile Shop de reperul scenariilor lor.
+
+</details>
 
 <details>
-<summary>Legendă — dependențe și ghiduri de proiect</summary>
+<summary>Ghidurile proiectelor și distribuția bibliotecilor</summary>
 
-- **Săgețile continue** arată folosirea bibliotecilor [atf_j0](#platforma-atf). Proiectele Java le consumă direct. Porturile Shop folosesc puntea JVM.
-- **Săgeata întreruptă** leagă porturile de [reperul scenariilor Shop](#automatizare).
+[Biblioteci comune în Atlas](#platforma-atf) · [Ghiduri și distribuția bibliotecilor](#shared-library-distribution) · [Reperul scenariilor Shop](#automatizare)
 
 - **ATF J0 · Biblioteci comune** — Publică bibliotecile reutilizabile de testare, raportare și guvernanță. [README J0](https://github.com/crististefanita/atf_j0/blob/main_RO/README.md)
 - **ATF AI · Testare UI și API** — Compune verificări de browser și API cu contracte, adaptoare și dovezi separate. [README ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/README.md)
@@ -174,6 +181,8 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 <a id="deka-principles"></a>
 <a id="cum-se-leagă-principiile-deka"></a>
 
+În **Distributed Executable Knowledge Architecture (DEKA)**, omul și Codex pornesc de la README-ul componentei și urmăresc contractul până la probele și dovezile relevante.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -187,8 +196,6 @@ flowchart LR
     Evidence -->|ghidează| Contract
 ```
 
-În **Distributed Executable Knowledge Architecture (DEKA)**, omul și Codex pornesc de la README-ul componentei și urmăresc contractul până la probele și dovezile relevante.
-
 <details>
 <summary>Legendă — cele șase principii DEKA</summary>
 
@@ -197,11 +204,13 @@ flowchart LR
 | **README-first** | README | Pornește de la README-ul componentei ca să găsești contractul și probele. |
 | **Localitate și coeziune** | Contract | Componenta păstrează împreună regula, implementarea și verificările ei. |
 | **Conectivitate semantică** | README-uri legate | Urmează legăturile care arată cine implementează sau verifică regula. |
-| **Descoperire contextuală** | Context | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
+| **Descoperire contextuală** | Context | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. |
 | **Verificare executabilă** | Context → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. |
 | **Simplitate și evoluție** | Dovadă → contract | Păstrează o singură definiție a regulii și revizuiește-o împreună cu probele ei când dovezile cer o schimbare. |
 
 </details>
+
+[Descoperirea contextuală cu RAG și LangGraph](docs/testing/README.md#rag-și-langgraph)
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
@@ -214,6 +223,8 @@ flowchart LR
 <a id="cum-verificăm-o-schimbare"></a>
 
 ### De la contract la verdict
+
+**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
@@ -228,16 +239,16 @@ flowchart LR
     class Evidence audit
 ```
 
-**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
-
 <details>
 <summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build. [Sincronizează codul, testele și ghidurile](docs/testing/README.md#contract-continuity)
+- **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build.
 - **Probă nativă** — Compară comportamentul așteptat cu observația testului.
 - **Dovezi** — Păstrează împreună sursa rulării, cazurile executate, condițiile și rezultatul original.
 
 </details>
+
+[Sincronizează codul, testele și ghidurile](docs/testing/README.md#contract-continuity)
 
 <a id="engineering-reuse"></a>
 <a id="învățare-și-autoritate"></a>
