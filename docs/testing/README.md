@@ -6,15 +6,15 @@
 Choose the test level for the behavior you need to observe, then retain the result from that run.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: Choose a check for the behavior at risk
     accDescr: Choose a focused test for an isolated contract or a platform check for behavior that requires a real platform. The completed run has its own native result.
-    Risk["Behavior at risk"] -->|sets| Boundary{"What must be observed?"}
-    Boundary -->|isolated contract| Focus["Focused test"]
-    Boundary -->|real platform| Platform["Platform check"]
-    Focus -->|records| Result["Native result"]
+    Boundary{"Level?"} -->|isolated| Focus["Focused test"]
+    Boundary -->|real| Platform["Platform"]
+    Focus -->|records| Result["Result"]:::result
     Platform -->|records| Result
+    classDef result fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>
@@ -83,16 +83,19 @@ Open the [project table](../../README.md#project-test-index) for each owner’s 
 RAG finds the relevant sources, LangGraph carries them into the review, and the project applies its acceptance rule to the native result.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":12}}}%%
 flowchart LR
     accTitle: How cited context and native results inform a review
     accDescr: RAG retrieves citations and LangGraph brings the context into the review. The native result supplies evidence to the project, whose policy governs the decision.
-    Sources["Sources"] -.->|cited in| Context["RAG · LangGraph"]
-    Context -.->|informs| Review["Review"]
-    Native["Native result"] -->|supports| Review
-    Review -->|informs| Decision["Decision"]
+    subgraph Context [Cited sources]
+        direction TB
+        Retriever["RAG"] -.->|citations| Coordinator["LangGraph"]
+    end
+    Context -.->|guides| Review["Review"]
+    Native["Native result"] -->|evidence| Review
+    Review -->|guides| Decision["Decision"]
     classDef advisory fill:#edf3f8,stroke:#7d98ae,color:#17354c
-    class Context advisory
+    class Retriever,Coordinator advisory
 ```
 
 <details>
@@ -117,14 +120,14 @@ flowchart LR
 Compare the source, selection and run records with the checkpoint before deciding what you can reuse or resume.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":36}}}%%
 flowchart LR
     accTitle: Decide what a saved run can support
     accDescr: Compare the source, selection and saved records with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
-    Saved["Checkpoint"] -->|compare| Inputs{"Inputs and records"}
-    Inputs -->|evidence admitted| Reuse["Reuse result"]
-    Inputs -->|pending| Continue["Resume check"]
-    Inputs -->|changed| Review["Review inputs"]
+    Saved["Checkpoint"] -->|compare| Inputs("State")
+    Inputs -->|admitted| Reuse["Reuse"]
+    Inputs -->|pending| Continue["Resume"]
+    Inputs -->|changed| Review["Review"]
 ```
 
 <details>
@@ -147,13 +150,14 @@ For a protected change, confirm that the control is still eligible for the revie
 Start at the qualified edition and follow its run record to the native result and the report, when one is available.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":36}}}%%
 flowchart LR
     accTitle: Trace the qualified edition to its original run
     accDescr: The release index identifies the edition and links to the run record. The record binds the run to the native result and the report when one is available.
-    Edition["Release index"] -->|links to| RunRecord["Run record"]
-    RunRecord -->|identifies| Native["Native result"]
+    Edition["Index"] -->|links| RunRecord["Run record"]
+    RunRecord -->|names| Native["Native result"]:::result
     RunRecord -->|binds| Report["Report"]
+    classDef result fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>

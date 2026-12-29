@@ -124,21 +124,27 @@ Separate executable matrices · [Eventuate](https://github.com/crististefanita/a
 <a id="shared-library-distribution"></a>
 
 <details>
-<summary>References — context and original results</summary>
+<summary>Guides, evidence and libraries</summary>
 
-- See how citations and native results inform a review in [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph).
-- Trace a qualified release back to its original run in [Evidence and owners](docs/testing/README.md#evidence-and-owners).
+### Review and original runs
+
+- [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) describes what citations and native results contribute to a review.
+- [Evidence and owners](docs/testing/README.md#evidence-and-owners) traces a qualified release back to its original run.
 
 ### Shared libraries and local policy
 
-- [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) defines ports and contracts that the project connects to its own adapters and configuration.
-- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) evaluates protected changes from the project’s path profile and review controls.
-- [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes observations and verdicts supplied by the consumer in Extent.
+- [Core](https://github.com/crististefanita/atf_j0/blob/main/atf-core/README.md) defines the ports and contracts that each project connects to its local adapters and configuration.
+- [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) checks protected changes using the project’s path profile and review controls.
+- [Reporting](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting/README.md) publishes the consuming project’s observations and verdicts in Extent.
+
+### Verify the package in use
 
 Each consumer verifies the exact package used by its Java build or JVM bridge. Documentation tools select their own archive and loader.
 
-- [Consumer guides](https://github.com/crististefanita/atf_j0/blob/main/lib/README.md#consumer-guides) lead to the local package selections. [J8 library integration](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) shows how a project verifies the publication it loads.
-- [Shared library distribution](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md) records the verified Maven pairs. [Governance Tools identity](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md#tools-identity) records the archive, loader and entry points.
+- [Consumer guides](https://github.com/crististefanita/atf_j0/blob/main/lib/README.md#consumer-guides) show which packages each project selects.
+- [J8 library integration](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/README.md#shared-library-and-local-policy) shows how J8 verifies the package it loads.
+- [Shared library distribution](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md) records the verified Maven pairs.
+- [Governance Tools identity](https://github.com/crististefanita/atf_j0/blob/main/release/library-distribution/README.md#tools-identity) identifies the archive, loader and entry points.
 - [Reporting release catalog](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/README.md) connects the published pair to producer and consumer evidence.
 
 </details>
