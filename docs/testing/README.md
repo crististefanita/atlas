@@ -81,8 +81,10 @@ Consultă [tabelul proiectelor](../../README.md#project-test-index) pentru strat
 
 ## RAG și LangGraph
 
+RAG găsește sursele relevante, LangGraph le aduce în revizuire, iar proiectul aplică regula de acceptare rezultatului nativ.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
 flowchart LR
     accTitle: Cum ajung citările și rezultatul nativ în revizuire
     accDescr: RAG regăsește citări, iar LangGraph aduce contextul în revizuire. Rezultatul nativ furnizează dovada, iar politica proiectului guvernează decizia.
@@ -97,10 +99,13 @@ flowchart LR
 <details>
 <summary>Legendă — ce susține decizia proiectului</summary>
 
-- Controlul local indică selecția nativă pentru o schimbare protejată. [Registrele proiectelor](../../README.md#test-change-registers)
-- Săgețile întrerupte aduc context citat în revizuire. Proiectul confruntă rezultatul nativ cu selecția și decide dacă dovada respectă politica sa.
+- **Săgeți întrerupte.** Contextul citat ajută proiectul să interpreteze rezultatul în timpul revizuirii.
+- **Săgeți continue.** Proiectul confruntă rezultatul nativ cu selecția cerută înainte de a aplica regula de acceptare.
+- **Schimbări protejate.** Controlul local precizează selecția nativă cerută.
 
 </details>
+
+[Registrele proiectelor](../../README.md#test-change-registers)
 
 | Proiect | Revizuire sau reluare | Acceptare |
 | --- | --- | --- |
@@ -112,8 +117,10 @@ flowchart LR
 
 ### Reia o rulare de calificare
 
+Compară sursa, selecția și fișele rulării cu checkpointul înainte să decizi ce poți reutiliza sau relua.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Ce putem folosi dintr-o rulare salvată
     accDescr: Confruntă sursa, selecția și fișele păstrate cu checkpointul. Reutilizează rezultatul complet admis, reia proba rămasă sau revizuiește intrările care diferă.
@@ -128,18 +135,22 @@ flowchart LR
 
 | Observație | Acțiune |
 | --- | --- |
-| Intrările și fișele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără fișă, iar dacă lanțul e complet folosește verdictul deja admis. [Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| Intrările și fișele de etapă Whist coincid | Păstrează rularea originală. Reia de la prima etapă fără fișă, iar dacă lanțul e complet folosește verdictul deja admis. |
 | În Chess lipsește fișa unei rulări JVM planificate | `PENDING`. Completează proba planificată. |
-| Fișa unei rulări Chess deja admise s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază fișa originală înainte de a te baza pe ea. [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph) |
+| Fișa unei rulări Chess deja admise s-a schimbat sau a dispărut | `RECEIPTS_INVALID`. Reconciliază fișa originală înainte de a te baza pe ea. |
 
 Pentru o schimbare protejată, confirmă eligibilitatea controlului pentru domeniul revizuit.
 
 </details>
 
+[Reluarea în Whist](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) · [Regulile Chess pentru checkpoint](https://github.com/crististefanita/chess/blob/main_RO/release-tools/README.md#pilotul-langgraph)
+
 ## Dovezi și responsabili
 
+Pornește de la ediția calificată și urmărește fișa rulării până la rezultatul nativ și la raport, când acesta este disponibil.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Urmărește ediția calificată până la rularea originală
     accDescr: Indexul identifică ediția și trimite la fișa rulării. Fișa leagă rularea de rezultatul nativ și de raport, când acesta există.
@@ -159,7 +170,9 @@ flowchart LR
 ### Închide auditul
 
 - **Selecția.** Compară cazurile cerute și executate. Consemnează eșecurile, blocajele și cazurile nerulate, cu motivul lor.
-- **Concordanța.** Leagă verdictele și observațiile de rularea originală. Numără o singură dată fiecare caz prezentat în rezultatul nativ și în raport. [Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor)
+- **Concordanța.** Leagă verdictele și observațiile de rularea originală. Numără o singură dată fiecare caz prezentat în rezultatul nativ și în raport.
+
+[Ghidul de raportare J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/README.md#interpretarea-rezultatelor)
 
 ## Verificări Atlas
 
