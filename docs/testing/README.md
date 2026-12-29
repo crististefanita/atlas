@@ -81,8 +81,10 @@ Open the [project table](../../README.md#project-test-index) for each owner’s 
 
 ## RAG and LangGraph
 
+RAG finds the relevant sources, LangGraph carries them into the review, and the project applies its acceptance rule to the native result.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
 flowchart LR
     accTitle: How cited context and native results inform a review
     accDescr: RAG retrieves citations and LangGraph brings the context into the review. The native result supplies evidence to the project, whose policy governs the decision.
@@ -97,10 +99,13 @@ flowchart LR
 <details>
 <summary>Legend — what informs the project decision</summary>
 
-- The local control identifies the native selection for a protected change. [Project registers](../../README.md#test-change-registers)
-- Dashed arrows carry cited context into the review. The project compares the native result with the selection and decides whether it meets its policy.
+- **Dashed arrows.** Cited context helps the project interpret the result during review.
+- **Solid arrows.** The project compares the native result with the requested selection before applying its acceptance rule.
+- **Protected changes.** The local control specifies the required native selection.
 
 </details>
+
+[Project registers](../../README.md#test-change-registers)
 
 | Project | Review or recovery | Acceptance |
 | --- | --- | --- |
@@ -110,8 +115,10 @@ flowchart LR
 
 ### Resume a qualification run
 
+Compare the source, selection and run records with the checkpoint before deciding what you can reuse or resume.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Decide what a saved run can support
     accDescr: Compare the source, selection and saved records with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
@@ -126,18 +133,22 @@ flowchart LR
 
 | Observation | Action |
 | --- | --- |
-| Whist inputs and stage records match | Keep the original run. Resume at the first stage without a record, or return the admitted verdict when the chain is complete. [Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| Whist inputs and stage records match | Keep the original run. Resume at the first stage without a record, or return the admitted verdict when the chain is complete. |
 | The record for a planned Chess JVM run is missing | `PENDING`. Complete the planned check. |
-| A previously admitted Chess run record changed or disappeared | `RECEIPTS_INVALID`. Reconcile the original record before relying on it. [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot) |
+| A previously admitted Chess run record changed or disappeared | `RECEIPTS_INVALID`. Reconcile the original record before relying on it. |
 
 For a protected change, confirm that the control is still eligible for the reviewed scope.
 
 </details>
 
+[Whist recovery](https://github.com/crististefanita/whist/blob/main/docs/testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) · [Chess checkpoint rules](https://github.com/crististefanita/chess/blob/main/release-tools/README.md#langgraph-pilot)
+
 ## Evidence and owners
 
+Start at the qualified edition and follow its run record to the native result and the report, when one is available.
+
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Trace the qualified edition to its original run
     accDescr: The release index identifies the edition and links to the run record. The record binds the run to the native result and the report when one is available.
@@ -157,7 +168,9 @@ flowchart LR
 ### Close the audit
 
 - **Selection.** Match requested and executed cases. Record failures, blocked checks and cases that did not run, with their reasons.
-- **Agreement.** Reconcile verdicts and observations with the original run. Count each case once across the native result and report. [J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
+- **Agreement.** Reconcile verdicts and observations with the original run. Count each case once across the native result and report.
+
+[J8 reporting guide](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/README.md#interpret-outcomes)
 
 ## Atlas checks
 
