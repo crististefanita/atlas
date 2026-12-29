@@ -66,22 +66,22 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 ## Testare și guvernanță
 
-```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
-flowchart LR
-    accTitle: De la selecția testelor la decizia proiectului
-    accDescr: Strategia și matricea ghidează rularea nativă. Pentru schimbări protejate, registrul precizează proba cerută. Proiectul aplică regula sa de acceptare rezultatului nativ.
-    Strategy["Strategie<br/>și matrice"] -->|alege| Run["Rulare<br/>nativă"]
-    Register["Registru"] -->|cere| Run
-    Run -->|rezultat| Decision["Proiectul<br/>decide"]
-```
+Fiecare proiect stabilește ce teste rulează și ce dovezi cere pentru a valida o schimbare.
 
-Strategia și matricea leagă comportamentul urmărit de proba nativă. [Strategii și matrice de testare pe proiecte](#project-test-index)
+```mermaid
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":12,"padding":5,"diagramPadding":18}}}%%
+flowchart LR
+    accTitle: De la selecția testelor la decizia bazată pe dovezi
+    accDescr: Strategia și matricea ghidează rularea nativă, iar rezultatul acesteia susține decizia proiectului. Pentru schimbări protejate, registrul precizează dovada cerută.
+    Strategy["Strategie<br/>și matrice"] -->|aleg| Run["Rulare<br/>nativă"]
+    Run -->|oferă proba| Decision["Decizie"]
+    Register["Registru"] -->|cere proba| Decision
+```
 
 <details>
 <summary>Legendă — selecție, rulare și decizie</summary>
 
-- Strategia explică ce poate dovedi verificarea. Matricea arată ce selecții se pot rula.
+- Strategia explică ce pot demonstra verificările. Matricea arată ce selecții de teste se pot rula.
 - Pentru o schimbare protejată, registrul indică proba cerută.
 - Proiectul verifică dacă dovada vine din rularea cerută și acoperă testele selectate. Apoi aplică regula proprie de acceptare.
 
@@ -113,17 +113,15 @@ Matrice în documente separate · [Eventuate](https://github.com/crististefanita
 
 </details>
 
-<details>
-<summary>Referințe — context și rezultate originale</summary>
-
-[RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) · [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili)
-
-</details>
-
 <a id="shared-library-distribution"></a>
 
 <details>
-<summary>Biblioteci comune, responsabilități locale</summary>
+<summary>Referințe — context și rezultate originale</summary>
+
+- [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) explică rolul citărilor și al rezultatelor native în revizuire.
+- [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili) arată cum urmărești o ediție calificată până la rularea originală.
+
+### Biblioteci comune, responsabilități locale
 
 - [Core](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-core/README.md) definește porturile și contractele pe care proiectul le conectează la adaptoarele și configurația locală.
 - [Governance Kit](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/README.md) evaluează schimbările protejate pe baza profilului de căi și a controalelor proiectului.
