@@ -199,7 +199,7 @@ flowchart LR
 | --- | --- | --- |
 | **README-first** | README | People and Codex use the same entry point for the component. |
 | **Locality and cohesion** | Contract | The component keeps its rule, implementation and checks together. |
-| **Semantic links** | Related READMEs | Follow the relationship that leads to the relevant owner, code or test. [Contract continuity](docs/testing/README.md#contract-continuity) |
+| **Semantic links** | Related READMEs | Follow the relationship that leads to the relevant owner, code or test. |
 | **Contextual discovery** | Context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
 | **Executable verification** | Context → evidence | Run the selected check and keep its verdict with the original evidence. |
 | **Simplicity and evolution** | Evidence → contract | Keep one home for the rule. Use findings to review the owning contract and update its checks together with it. |
@@ -217,6 +217,10 @@ flowchart LR
 <a id="how-we-verify-a-change"></a>
 
 ### From contract to verdict
+
+**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
+
+[Keep code, tests and guides in sync](docs/testing/README.md#contract-continuity)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
