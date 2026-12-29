@@ -1,34 +1,26 @@
 # Paritatea Shop în ATF
 
-Java J8 stabilește comportamentul așteptat și dovezile cerute pentru scenariile Shop. Fiecare ediție aplică acest contract pe Playwright și Selenium și își păstrează rezultatele în propriul proiect.
+Java J8 este referința pentru contractul comun Shop. Fiecare ediție îl verifică pe Playwright și Selenium și păstrează dovezile originale în propriul proiect.
 
-[Contractul scenariilor](#reguli-observabile) · [Dovezile aceleiași rulări](#same-run-evidence) · [Rezultate pe ediții](#latest-qualification) · [Paritatea documentației J8](#arhitectură-și-guvernanță)
+[Contractul scenariilor](#observable-rules) · [Dovezile aceleiași rulări](#same-run-evidence) · [Rezultate pe ediții](#latest-qualification) · [Paritatea documentației J8](#architecture-and-governance)
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
-    accTitle: Contractul Shop și dovezile sale
-    accDescr: Același contract ghidează ambele motoare. Fiecare motor produce dovezi pentru propria rulare, păstrate de ediția care a executat-o.
-    Contract["Contract Shop"] -->|se verifică pe| Playwright["Playwright"]
-    Contract -->|se verifică pe| Selenium["Selenium"]
-    Playwright -->|produce| Project["Dovezi în proiect"]
-    Selenium -->|produce| Project
+    accTitle: De la contractul Shop la recipisă
+    accDescr: Același contract ghidează ambele probe native. Fiecare execuție are propria recipisă, păstrată de ediția care a executat-o.
+    Contract["Contract Shop"] -->|ghidează| Playwright["Rulare Playwright"]
+    Contract -->|ghidează| Selenium["Rulare Selenium"]
+    Playwright -->|una pe rulare| Receipt["Recipisă"]
+    Selenium -->|una pe rulare| Receipt
 ```
 
 <details>
-<summary>Legendă — contract și dovezi</summary>
+<summary>Legendă — contract, probă și recipisă</summary>
 
-- **Contract.** Compară același scenariu, identitatea produsului, prețul unitar, cantitatea și observațiile așteptate pe ambele motoare.
-- **Dovadă.** Asociază fiecare rezultat nativ cu raportul original al aceleiași rulări.
-- **Responsabilitate.** Catalogul proiectului păstrează rezultatele, iar ghidurile lui explică regulile care le-au produs.
-
-</details>
-
-<details>
-<summary>Referințe — contract și verificări</summary>
-
-- [Contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md)
-- [Verificarea identității produsului](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java)
+- **[Contract](#observable-rules).** Compară aceleași scenarii, identitatea produsului, prețul unitar, cantitatea și observațiile așteptate pe ambele motoare.
+- **Probă.** Fiecare motor rulează cazurile selectate și compară comportamentul observat cu cel din contract.
+- **[Recipisă](#same-run-evidence).** Leagă rezultatul nativ, auditul și raportul original de execuția care le-a produs.
 
 </details>
 
@@ -49,21 +41,27 @@ flowchart LR
 
 <a id="păstrăm-contractul-între-limbaje"></a>
 
-La schimbarea unui scenariu, compară precondițiile, comportamentul așteptat și observațiile cerute. Consemnează decizia lângă componenta responsabilă. [Ghidul de testare Atlas](README.md#contract-continuity)
+### Aliniază codul, testele și ghidul
+
+**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
+
+La schimbarea unui scenariu, actualizează împreună implementarea, așteptările și ghidul. Verifică selecția documentată în configurația de testare a proiectului și ruleaz-o pe ambele motoare cu aceleași intrări. [Reguli de sincronizare](README.md#contract-continuity)
+
+**Exemplu din catalog.** [Contractul documentat](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md) → [Verificarea rutei produsului](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/main/java/com/atf/shop/pages/CatalogPage.java) → [Refuzul produsului cu același nume și alt ID](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java)
 
 <a id="same-run-evidence"></a>
 
 ## Dovezile aceleiași rulări
 
-Asociază rezultatul nativ, auditul și raportul original cu aceeași selecție și execuție. Califică fiecare rulare, apoi compară rezultatele între motoare.
+Verifică dovezile fiecărei execuții înainte de a compara motoarele.
 
 | Dovadă | Ce confirmă |
 | --- | --- |
 | Rezultat nativ | Cazurile executate și verdictele lor |
 | Audit și raport | Observațiile și comparațiile afișate pentru aceste cazuri |
-| Recipisa rulării | Sursa, motorul și dovezile originale ale execuției |
+| Recipisa rulării | Sursa, motorul și selecția care au produs dovezile originale |
 
-Proiectul păstrează implementarea și controalele mediului său de execuție. [Exemplu — timeout de navigare în Selenium](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page)
+Deschide [manifestul ediției](#latest-qualification) și urmează intrarea motorului până la recipisă și dovezile originale.
 
 <a id="latest-qualification"></a>
 <a id="calificarea-curentă"></a>
@@ -87,8 +85,6 @@ Proiectul păstrează implementarea și controalele mediului său de execuție. 
 | Python | [Dovezi Shop](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-checkpoint-parity) | [Ambele motoare](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-checkpoint-parity/manifest.json) |
 
 Cataloagele proiectelor păstrează și rulările anterioare.
-
-Folosește [regula dovezilor aceleiași rulări](#same-run-evidence) pentru a citi rezultatele originale.
 
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>
