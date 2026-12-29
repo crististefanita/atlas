@@ -2,9 +2,31 @@
 
 ## Pe scurt
 
-[Indexul proiectelor](../../README.md#testing-and-governance) duce la matricea, strategia de execuție și dovezile fiecărui proiect.
+Folosește [indexul proiectelor](#project-test-index) pentru a găsi selecția, dovezile originale și registrul schimbărilor la responsabilii lor.
 
 [Alege proba](#model-comun-de-testare) · [Verifică schimbarea](#contract-continuity) · [Reia calificarea](#reia-o-rulare-de-calificare) · [Urmărește dovada](#dovezi-și-responsabili)
+
+<a id="project-test-index"></a>
+<a id="test-change-registers"></a>
+
+## Strategii și matrice de testare pe proiecte
+
+Strategia explică ce probă poate verifica comportamentul urmărit. Matricea indică selecția executabilă. Dovezile și registrul duc la rezultatele originale și la controalele pentru schimbările protejate.
+
+| Proiect | Strategie și matrice | Dovezi | Registru |
+| --- | --- | --- | --- |
+| ATF J8 | [Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/README.md) | [Registru](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF C# | [NUnit și Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF TypeScript | [Node și Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF Python | [pytest și Extent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_py/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J0 | [Biblioteci](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md#test-matrix) | [Verdictul și proba Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#identical-preview-fail-proof) | [Registru](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF AI | [Niveluri de probă](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md#test-matrix) | [Rapoarte native](https://github.com/crististefanita/ATF_AI/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J1 | [Shop și AutoEx](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | [Rapoarte publicate](https://github.com/crististefanita/atf_j1/blob/main_RO/release/test-evidence/README.md) | [Registru](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J2 · Eventuate | [MOCK, H2 și LIVE](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/ATF_TestingStrategy.md) · [Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) | [Catalog Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Evidence_Catalog.md) | [Registru](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J3 · Speech | [Audio și dispozitive](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/execution/ATF_Speech_Testing_Strategy.md) · [Module și niveluri](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) | [Verdict și Extent](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/handbook/Testing.md#evidence) | [Registru](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| Whist | [Probe pe platforme](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) | [Audit Android](https://github.com/crististefanita/whist/blob/main_RO/artifacts/README.md#parcurgerea-auditului) | [Registru](https://github.com/crististefanita/whist/blob/main_RO/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow) |
+| Rentz | [Reguli și Android](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) · [Niveluri](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestMatrix.md) | [Ediții calificate](https://github.com/crististefanita/rentz/blob/main_RO/artifacts/README.md#ultima-ediție-calificată) | [Registru](https://github.com/crististefanita/rentz/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Chess | [Fluxuri de joc](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md#matricea-de-testare) | [Dovezi de livrare](https://github.com/crististefanita/chess/blob/main_RO/artifacts/releases/README.md#ediția-publicată) | [Registru](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
 
 ## Model comun de testare
 
@@ -92,7 +114,7 @@ flowchart LR
 <details>
 <summary>Legendă — ce susține decizia proiectului</summary>
 
-- Controlul local indică selecția nativă pentru o schimbare protejată. [Registrele proiectelor](../../README.md#test-change-registers)
+- Controlul local indică selecția nativă pentru o schimbare protejată. [Registrele proiectelor](#test-change-registers)
 - Săgețile întrerupte aduc context citat în revizuire. Proiectul confruntă rezultatul nativ cu selecția și decide dacă dovada respectă politica sa.
 
 </details>
