@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Use the [project index](#project-test-index) to find the test selection, original evidence and change register at their owners.
+Use the [project index](../../README.md#project-test-index) to find the test selection, original evidence and change register at their owners.
 
 [Choose a check](#shared-test-model) · [Verify a change](#contract-continuity) · [Resume qualification](#resume-a-qualification-run) · [Trace the evidence](#evidence-and-owners)
 
@@ -11,22 +11,7 @@ Use the [project index](#project-test-index) to find the test selection, origina
 
 ## Testing strategies and matrices by project
 
-The strategy explains what can establish the behavior under review. The matrix identifies the executable selection. The evidence and register lead to the original results and the controls for protected changes.
-
-| Project | Strategy and matrix | Evidence | Register |
-| --- | --- | --- | --- |
-| ATF J8 | [Shop](https://github.com/crististefanita/atf_j8/blob/main/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Shop reports](https://github.com/crististefanita/atf_j8/blob/main/artifacts/README.md) | [Register](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| ATF C# | [NUnit and Extent](https://github.com/crististefanita/atf_CS/blob/main/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Shop reports](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md) | [Register](https://github.com/crististefanita/atf_CS/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| ATF TypeScript | [Node and Extent](https://github.com/crististefanita/atf_ts/blob/main/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Shop reports](https://github.com/crististefanita/atf_ts/blob/main/artifacts/reports/README.md) | [Register](https://github.com/crististefanita/atf_ts/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| ATF Python | [pytest and Extent](https://github.com/crististefanita/atf_py/blob/main/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Shop reports](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md) | [Register](https://github.com/crististefanita/atf_py/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| ATF J0 | [Libraries](https://github.com/crististefanita/atf_j0/blob/main/docs/execution/ATF_TestingStrategy.md#test-matrix) | [Reporting verdict and proof](https://github.com/crististefanita/atf_j0/blob/main/atf-reporting-tests/README.md#identical-preview-fail-proof) | [Register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
-| ATF AI | [Proof levels](https://github.com/crististefanita/ATF_AI/blob/main/docs/testing/ATF_TestingStrategy.md#test-matrix) | [Native reports](https://github.com/crististefanita/ATF_AI/blob/main/artifacts/reports/README.md) | [Register](https://github.com/crististefanita/ATF_AI/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
-| ATF J1 | [Shop and AutoEx](https://github.com/crististefanita/atf_j1/blob/main/docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | [Published reports](https://github.com/crististefanita/atf_j1/blob/main/release/test-evidence/README.md) | [Register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
-| ATF J2 · Eventuate | [MOCK, H2 and LIVE](https://github.com/crististefanita/atf_j2/blob/main/docs/ATF_TestingStrategy.md) · [Eventuate](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) | [Eventuate catalog](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Evidence_Catalog.md) | [Register](https://github.com/crististefanita/atf_j2/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| ATF J3 · Speech | [Audio and devices](https://github.com/crististefanita/atf_j3/blob/main/docs/execution/ATF_Speech_Testing_Strategy.md) · [Modules and levels](https://github.com/crististefanita/atf_j3/blob/main/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) | [Verdict and Extent](https://github.com/crististefanita/atf_j3/blob/main/docs/handbook/Testing.md#evidence) | [Register](https://github.com/crististefanita/atf_j3/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
-| Whist | [Platform checks](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | [Android audit](https://github.com/crististefanita/whist/blob/main/artifacts/README.md#reading-the-audit) | [Register](https://github.com/crististefanita/whist/blob/main/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow) |
-| Rentz | [Rules and Android](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestingStrategy.md) · [Levels](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestMatrix.md) | [Qualified releases](https://github.com/crististefanita/rentz/blob/main/artifacts/README.md#latest-qualified-edition) | [Register](https://github.com/crististefanita/rentz/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
-| Chess | [Game flows](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md#test-matrix) | [Release evidence](https://github.com/crististefanita/chess/blob/main/artifacts/releases/README.md#published-release) | [Register](https://github.com/crististefanita/chess/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
+Open the [project table](../../README.md#project-test-index) for each owner’s testing strategy, evidence and change register.
 
 ## Shared test model
 
@@ -114,7 +99,7 @@ flowchart LR
 <details>
 <summary>Legend — what informs the project decision</summary>
 
-- The local control identifies the native selection for a protected change. [Project registers](#test-change-registers)
+- The local control identifies the native selection for a protected change. [Project registers](../../README.md#test-change-registers)
 - Dashed arrows carry cited context into the review. The project compares the native result with the selection and decides whether it meets its policy.
 
 </details>
