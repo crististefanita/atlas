@@ -6,7 +6,7 @@
 Choose the test level for the behavior you need to observe, then retain the result from that run.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":84}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: Choose a check for the behavior at risk
     accDescr: Choose a focused test for an isolated contract or a platform check for behavior that requires a real platform. The completed run has its own native result.
@@ -83,8 +83,8 @@ Open the [project table](../../README.md#project-test-index) for each owner’s 
 RAG finds the relevant sources, LangGraph carries them into the review, and the project applies its acceptance rule to the native result.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":14,"padding":3,"diagramPadding":96}}}%%
-flowchart TB
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":12}}}%%
+flowchart LR
     accTitle: How cited context and native results inform a review
     accDescr: RAG retrieves citations and LangGraph brings the context into the review. The native result supplies evidence to the project, whose policy governs the decision.
     subgraph Context [Cited sources]
@@ -120,12 +120,14 @@ flowchart TB
 Compare the source, selection and run records with the checkpoint before deciding what you can reuse or resume.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":14,"padding":3,"diagramPadding":84}}}%%
-flowchart TB
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":10,"rankSpacing":4,"padding":3,"diagramPadding":36}}}%%
+flowchart LR
     accTitle: Decide what a saved run can support
     accDescr: Compare the source, selection and saved records with the checkpoint. Reuse an admitted complete result, continue a pending selection or review inputs that differ.
     Saved["Checkpoint"] -->|compare| Inputs("State")
-    Inputs --> Outcomes["Admitted → Reuse<br/>Pending → Resume<br/>Changed → Review"]
+    Inputs -->|admitted| Reuse["Reuse"]
+    Inputs -->|pending| Continue["Resume"]
+    Inputs -->|changed| Review["Review"]
 ```
 
 <details>
@@ -148,12 +150,13 @@ For a protected change, confirm that the control is still eligible for the revie
 Start at the qualified edition and follow its run record to the native result and the report, when one is available.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":14,"padding":3,"diagramPadding":96}}}%%
-flowchart TB
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":8,"padding":3,"diagramPadding":36}}}%%
+flowchart LR
     accTitle: Trace the qualified edition to its original run
     accDescr: The release index identifies the edition and links to the run record. The record binds the run to the native result and the report when one is available.
     Edition["Index"] -->|links| RunRecord["Run record"]
-    RunRecord -->|links| Evidence["Native result<br/>Report"]:::result
+    RunRecord -->|names| Native["Native result"]:::result
+    RunRecord -->|binds| Report["Report"]
     classDef result fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
