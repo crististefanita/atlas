@@ -156,7 +156,7 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 ### How the DEKA principles fit together
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: How a review uses knowledge from several owners
     accDescr: The component README leads to its contract and related READMEs. The review context determines the check. Its evidence guides review of the owning contract.
@@ -195,7 +195,7 @@ flowchart LR
 ### From contract to verdict
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Two checks support a shared review
     accDescr: An alignment check compares documented requirements with source or build configuration. The native check observes behavior. People and Codex review the resulting evidence.
