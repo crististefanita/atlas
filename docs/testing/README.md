@@ -1,22 +1,9 @@
 # Strategia de testare Atlas
 
-## Pe scurt
-
-Folosește [indexul proiectelor](../../README.md#project-test-index) pentru a găsi selecția, dovezile originale și registrul schimbărilor la responsabilii lor.
-
-[Alege proba](#model-comun-de-testare) · [Verifică schimbarea](#contract-continuity) · [Reia calificarea](#reia-o-rulare-de-calificare) · [Urmărește dovada](#dovezi-și-responsabili)
-
-<a id="project-test-index"></a>
-<a id="test-change-registers"></a>
-
-## Strategii și matrice de testare pe proiecte
-
-Consultă [tabelul proiectelor](../../README.md#project-test-index) pentru strategia de testare, dovezile și registrul fiecărui responsabil.
-
-## Model comun de testare
+<a id="model-comun-de-testare"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Alegerea probei după comportamentul afectat
     accDescr: Alege un test focalizat pentru un contract izolabil sau o probă pe platforma reală când comportamentul depinde de ea. Rularea încheiată are propriul rezultat nativ.
@@ -27,14 +14,29 @@ flowchart LR
     Platform -->|consemnează| Result
 ```
 
+<a id="pe-scurt"></a>
+
+Alege nivelul de testare în funcție de comportamentul pe care trebuie să-l observi și păstrează rezultatul rulării.
+
 <details>
-<summary>Legendă — alege cea mai mică probă care observă comportamentul</summary>
+<summary>Legendă — alegerea nivelului de testare</summary>
 
 - Derivă rezultatul așteptat dintr-o regulă, un invariant sau o referință independentă. Folosește un contraexemplu care eșuează din motivul urmărit.
 - Păstrează în selecție browserul, dispozitivul sau buildul semnat când comportamentul depinde de el. Consemnează platforma și condițiile observate.
 - Runnerul identifică testele rulate și verdictele lor. Raportul explică observațiile prin comparații și capturi.
 
 </details>
+
+[Niveluri de testare](#niveluri-de-testare) · [Verifică schimbarea](#contract-continuity) · [Reia calificarea](#reia-o-rulare-de-calificare) · [Urmărește dovada](#dovezi-și-responsabili)
+
+<a id="project-test-index"></a>
+<a id="test-change-registers"></a>
+
+## Strategii și matrice de testare pe proiecte
+
+Consultă [tabelul proiectelor](../../README.md#project-test-index) pentru strategia de testare, dovezile și registrul fiecărui responsabil.
+
+## Niveluri de testare
 
 | Nivel | Ce verifică | Exemplu |
 | --- | --- | --- |

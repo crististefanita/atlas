@@ -1,9 +1,5 @@
 # Paritatea Shop în ATF
 
-Java J8 este referința pentru contractul comun Shop. Fiecare ediție îl verifică pe Playwright și Selenium și păstrează dovezile originale în propriul proiect.
-
-[Contractul scenariilor](#observable-rules) · [Dovezile aceleiași rulări](#same-run-evidence) · [Rezultate pe ediții](#latest-qualification) · [Paritatea documentației J8](#architecture-and-governance)
-
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -15,6 +11,8 @@ flowchart LR
     Selenium -->|una pe rulare| Receipt
 ```
 
+Java J8 este referința pentru contractul comun Shop. Fiecare ediție îl verifică pe Playwright și Selenium și păstrează dovezile originale în propriul proiect.
+
 <details>
 <summary>Legendă — contract, probă și recipisă</summary>
 
@@ -23,6 +21,8 @@ flowchart LR
 - **[Recipisă](#same-run-evidence).** Leagă rezultatul nativ, auditul și raportul original de execuția care le-a produs.
 
 </details>
+
+[Contractul scenariilor](#observable-rules) · [Dovezile aceleiași rulări](#same-run-evidence) · [Rezultate pe ediții](#latest-qualification) · [Paritatea documentației J8](#architecture-and-governance)
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>
