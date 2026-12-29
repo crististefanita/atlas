@@ -71,15 +71,11 @@ flowchart LR
 
 ## Keep code, tests and guides in sync
 
-Follow the affected contract through the implementation, the selected check and the owner’s guide.
+- **Contract or build.** Update code, test expectations and the owner’s guide together. Check the documented requirements and selection against the build, then run the focused test.
+- **Protected test or selector.** Use the eligible control for the reviewed base and path. Run its native selection and link the control to the original result in the register. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
+- **Evidence reuse.** Check that the source, executed selection and relevant inputs support the same claim. [When evidence can be reused](../../README.md#engineering-reuse)
 
-| What changes | What to recheck | What to update |
-| --- | --- | --- |
-| Contract or build declaration | Run the focused check for the changed behavior. Compare the documented selections and requirements with the build configuration. | Keep the guide aligned with the actual behavior, configuration and selection. |
-| Protected test or selector | Find the eligible control for the reviewed base and path. Run the native selection required by the owner. [J8 test-change review](https://github.com/crististefanita/atf_j8/blob/main/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Link the change to its original result and record the control in the project register. |
-| Evidence or context for reuse | Identify the source, executed selection and result. Compare the prior inputs with those for the change under review. | Retain the source citation, native result and reuse conditions. |
-
-[When evidence can be reused](../../README.md#engineering-reuse) · [Worked example — C# Selenium page-load timeout](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#selenium-stalled-page)
+[Shop catalog example](j8-parity.md#keep-code-tests-and-guides-in-sync)
 
 ## RAG and LangGraph
 
