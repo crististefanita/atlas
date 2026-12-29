@@ -87,17 +87,12 @@ flowchart LR
 
 </details>
 
-<details>
-<summary>References — context and original results</summary>
-
-[RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) · [Evidence and owners](docs/testing/README.md#evidence-and-owners)
-
-</details>
-
 <a id="project-test-index"></a>
 <a id="test-change-registers"></a>
+<a id="testing-strategies-and-matrices-by-project"></a>
 
-### Testing strategies and matrices by project
+<details>
+<summary>Testing strategies and matrices by project</summary>
 
 | Project | Strategy and matrix | Evidence | Register |
 | --- | --- | --- | --- |
@@ -115,6 +110,15 @@ flowchart LR
 | Chess | [Game flows](https://github.com/crististefanita/chess/blob/main/docs/testing/ATF_TestingStrategy.md#test-matrix) | [Release evidence](https://github.com/crististefanita/chess/blob/main/artifacts/releases/README.md#published-release) | [Register](https://github.com/crististefanita/chess/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) |
 
 Separate executable matrices · [Eventuate](https://github.com/crististefanita/atf_j2/blob/main/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) · [Speech](https://github.com/crististefanita/atf_j3/blob/main/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) · [Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_TestMatrix.md) · [Chess](https://github.com/crististefanita/chess/blob/main/atf-tests/test-matrix.md#detailed-module--test-level-matrix)
+
+</details>
+
+<details>
+<summary>References — context and original results</summary>
+
+[RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) · [Evidence and owners](docs/testing/README.md#evidence-and-owners)
+
+</details>
 
 <a id="shared-library-distribution"></a>
 
