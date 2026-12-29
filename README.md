@@ -17,15 +17,22 @@ Atlas maps the ATF projects, the checks they run and the evidence they publish.
 <a id="module-map"></a>
 <a id="java-examples"></a>
 
+The map connects the Shop ports and Java frameworks to the libraries they use.
+
 ![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
 
-The map connects the Shop ports and Java frameworks to the libraries they use. [Library guides and distribution](#shared-library-distribution)
+<details>
+<summary>Legend — dependencies and scenario reference</summary>
+
+- **Solid arrows** show use of the ATF J0 libraries. Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
+- **Dashed arrow** links the Shop ports to their scenario reference.
+
+</details>
 
 <details>
-<summary>Legend — dependencies and project guides</summary>
+<summary>Project guides and library distribution</summary>
 
-- **Solid arrows** show use of [atf_j0](#platforma-atf). Java frameworks consume the libraries directly. The Shop ports use the JVM bridge.
-- **Dashed arrow** links the ports to the [Shop scenario reference](#automatizare).
+[Shared libraries in Atlas](#platforma-atf) · [Library guides and distribution](#shared-library-distribution) · [Shop scenario reference](#automatizare)
 
 - **ATF J0 · Shared libraries** — Publishes reusable testing, reporting and governance libraries. [J0 README](https://github.com/crististefanita/atf_j0/blob/main/README.md)
 - **ATF AI · UI and API testing** — Composes browser and API checks with separate contracts, adapters and evidence. [ATF AI README](https://github.com/crististefanita/ATF_AI/blob/main/README.md)
@@ -173,6 +180,8 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 <a id="deka-principles"></a>
 <a id="how-the-deka-principles-fit-together"></a>
 
+In **Distributed Executable Knowledge Architecture (DEKA)**, people and Codex start at the component README and follow its contract to the relevant checks and evidence.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -186,8 +195,6 @@ flowchart LR
     Evidence -->|guides review| Contract
 ```
 
-In **Distributed Executable Knowledge Architecture (DEKA)**, people and Codex start at the component README and follow its contract to the relevant checks and evidence.
-
 <details>
 <summary>Legend — the six DEKA principles</summary>
 
@@ -196,11 +203,13 @@ In **Distributed Executable Knowledge Architecture (DEKA)**, people and Codex st
 | **README-first** | README | Use the component README to find its contract and checks. |
 | **Locality and cohesion** | Contract | The component keeps its rule, implementation and checks together. |
 | **Semantic links** | Related READMEs | Follow links that show who implements or checks the rule. |
-| **Contextual discovery** | Context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
+| **Contextual discovery** | Context | Codex selects the sources and fragments needed to answer the question. |
 | **Executable verification** | Context → evidence | Run the selected check and keep its verdict with the original evidence. |
 | **Simplicity and evolution** | Evidence → contract | Keep one definition of the rule and revise it with its checks when the evidence calls for a change. |
 
 </details>
+
+[Contextual discovery with RAG and LangGraph](docs/testing/README.md#rag-and-langgraph)
 
 <a id="engineering-context"></a>
 <a id="context"></a>
@@ -213,6 +222,8 @@ In **Distributed Executable Knowledge Architecture (DEKA)**, people and Codex st
 <a id="how-we-verify-a-change"></a>
 
 ### From contract to verdict
+
+**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
@@ -227,16 +238,16 @@ flowchart LR
     class Evidence audit
 ```
 
-**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
-
 <details>
 <summary>Legend — what we verify and retain</summary>
 
-- **Alignment** — Compare the documented requirements and selection with the source or build configuration. [Keep code, tests and guides in sync](docs/testing/README.md#contract-continuity)
+- **Alignment** — Compare the documented requirements and selection with the source or build configuration.
 - **Native check** — Compare the expected behavior with what the test observes.
 - **Evidence** — Keep the producing source, executed cases, conditions and original result together.
 
 </details>
+
+[Keep code, tests and guides in sync](docs/testing/README.md#contract-continuity)
 
 <a id="engineering-reuse"></a>
 <a id="learning-and-authority"></a>

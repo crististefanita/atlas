@@ -1,6 +1,9 @@
 # Atlas testing strategy
 
 <a id="shared-test-model"></a>
+<a id="at-a-glance"></a>
+
+Choose the test level for the behavior you need to observe, then retain the result from that run.
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":144}}}%%
@@ -13,10 +16,6 @@ flowchart LR
     Focus -->|records| Result["Native result"]
     Platform -->|records| Result
 ```
-
-<a id="at-a-glance"></a>
-
-Choose the test level for the behavior you need to observe, then retain the result from that run.
 
 <details>
 <summary>Legend — choosing a test level</summary>
