@@ -156,16 +156,39 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-**Vision — Distributed Executable Knowledge Architecture.** Each component makes its contract, implementation, checks and evidence discoverable from its README.
+**Distributed Executable Knowledge Architecture.** People and Codex start at the same component README and find contracts, checks and evidence with the components that own them.
 
-| Principle | In practice |
-| --- | --- |
-| **README-first** | People and AI start from the same component README. |
-| **Locality and cohesion** | The responsible component keeps its contract, implementation and checks together. |
-| **Semantic links** | Follow a contract to the relevant code, test or evidence. [Contract continuity](docs/testing/README.md#contract-continuity) |
-| **Contextual discovery** | Codex follows the links relevant to the change and assembles context from the sources that own it. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
-| **Executable verification** | Run the selected check and trace its verdict to the original evidence. [Shop evidence](docs/testing/j8-parity.md#same-run-evidence) |
-| **Simplicity and evolution** | Maintain each rule in one place. Reuse its checks and revise them when the contract changes. |
+<a id="deka-principles"></a>
+
+### How the DEKA principles fit together
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: How a review uses knowledge from several owners
+    accDescr: The owner README leads to its contract and related READMEs. Their relevant context determines the executable check. The original evidence guides review of the owning contract.
+    Owner["Owner README"] -->|indexes| Contract["Owned contract"]
+    Owner -->|links to| Related["Related READMEs"]
+    Contract -->|sets scope| Context["Review context"]
+    Related -->|inform| Context
+    Context -->|selects| Check["Executable check"]
+    Check -->|produces| Evidence["Original evidence"]
+    Evidence -->|guides review| Contract
+```
+
+<details>
+<summary>Legend — the six DEKA principles</summary>
+
+| Principle | In the diagram | In practice |
+| --- | --- | --- |
+| **README-first** | Owner README | People and Codex use the same entry point for the component. |
+| **Locality and cohesion** | Owned contract | The component keeps its rule, implementation and checks together. |
+| **Semantic links** | Related READMEs | Follow the relationship that leads to the relevant owner, code or test. [Contract continuity](docs/testing/README.md#contract-continuity) |
+| **Contextual discovery** | Review context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
+| **Executable verification** | Check → evidence | Run the selected check and keep its verdict with the original evidence. [Shop evidence](docs/testing/j8-parity.md#same-run-evidence) |
+| **Simplicity and evolution** | Evidence → contract | Keep one home for the rule. Use findings to review the owning contract and update its checks together with it. |
+
+</details>
 
 <a id="engineering-context"></a>
 <a id="context"></a>
@@ -177,18 +200,18 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 <a id="how-we-support-a-conclusion"></a>
 <a id="how-we-verify-a-change"></a>
 
+### From contract to verdict
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: A shared README leads to executable evidence
-    accDescr: People and Codex start at the component README. Its contract leads to the alignment check, the native test and the evidence they produce.
-    Person["Person"] -->|opens| Owner["Component README"]
-    Agent["Codex"] -->|reads| Owner
-    Owner -->|locates| Contract["Owned contract"]
-    Contract -->|source and guide| Align["Alignment check"]
-    Contract -->|checks behavior| Run["Native check"]
-    Align -->|findings| Evidence["Evidence"]
-    Run -->|verdict| Evidence
+    accTitle: Two checks support a shared review
+    accDescr: An alignment check compares documented requirements with source or build configuration. The native check observes behavior. People and Codex review the resulting evidence.
+    Contract["Contract"] -->|guides review| Align["Source alignment"]
+    Contract -->|sets expectation| Run["Native check"]
+    Align -->|reports| Evidence["Shared evidence"]
+    Run -->|records| Evidence
+    Evidence -->|supports| Review["People and Codex"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -196,9 +219,9 @@ flowchart LR
 <details>
 <summary>Legend — what we verify and retain</summary>
 
-- **Alignment** — Documented requirements and selections checked against the source or build configuration.
-- **Native check** — The expected behavior checked against the observation.
-- **Evidence** — Producing source · Executed cases · Conditions · Native result.
+- **Alignment** — Compare the documented requirements and selection with the source or build configuration.
+- **Native check** — Compare the expected behavior with what the test observes.
+- **Evidence** — Keep the producing source, executed cases, conditions and original result together.
 
 </details>
 
@@ -217,5 +240,5 @@ flowchart LR
 
 ### What we can reuse
 
-- **Practice** — Assumptions checked in the new context.
-- **Evidence** — Original run identified · Same claim · Equivalent relevant inputs.
+- **Practice** — Check its assumptions in the component that will adopt it.
+- **Evidence** — Reuse it for the same claim when the relevant inputs are equivalent and the original run can be identified.
