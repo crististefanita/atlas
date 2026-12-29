@@ -1,82 +1,44 @@
 # Paritatea Shop în ATF
 
-Java J8 stabilește comportamentul așteptat și dovezile cerute pentru cele șase scenarii Shop. Fiecare ediție rulează selecția cu Playwright și Selenium.
+Java J8 stabilește comportamentul așteptat și dovezile cerute pentru scenariile Shop. Fiecare ediție aplică acest contract pe Playwright și Selenium și își păstrează rezultatele în propriul proiect.
 
-[Rezultate calificate](#latest-qualification) · [Contractul scenariilor](#reguli-observabile) · [Admiterea dovezilor](j8-runner-parity.md)
+[Contractul scenariilor](#reguli-observabile) · [Dovezile aceleiași rulări](#same-run-evidence) · [Rezultate pe ediții](#latest-qualification) · [Paritatea documentației J8](#arhitectură-și-guvernanță)
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Un contract Shop, cu rezultate proprii fiecărui motor
-    accDescr: Cele șase scenarii Java J8 definesc reperul pentru fiecare ediție. Playwright și Selenium rulează selecția separat și produc dovezi pentru propriile rulări.
-    Cases["Contract J8"] -->|verificat cu| Playwright["Playwright"]
-    Cases -->|verificat cu| Selenium["Selenium"]
-    Playwright -->|produce| Results["Dovezi de rulare"]
-    Selenium -->|produce| Results
+    accTitle: Contractul Shop și dovezile sale
+    accDescr: Același contract ghidează ambele motoare. Fiecare motor produce dovezi pentru propria rulare, păstrate de ediția care a executat-o.
+    Contract["Contract Shop"] -->|se verifică pe| Playwright["Playwright"]
+    Contract -->|se verifică pe| Selenium["Selenium"]
+    Playwright -->|produce| Project["Dovezi în proiect"]
+    Selenium -->|produce| Project
 ```
 
 <details>
-<summary>Legendă — cum se citește comparația</summary>
+<summary>Legendă — contract și dovezi</summary>
 
-- **Reperul** fixează comportamentul așteptat și dovezile UI și API cerute în fiecare caz.
-- **Datele cumpărării.** Alege un produs din stoc înainte de calificare. Consemnează identitatea, prețul unitar și cantitatea. Folosește aceleași date pe ambele motoare.
-- **Dovada fiecărui motor** aparține rulării sale. În catalogul proiectului, alege motorul pentru rezultatul nativ și raportul original.
+- **Contract.** Compară același scenariu, identitatea produsului, prețul unitar, cantitatea și observațiile așteptate pe ambele motoare.
+- **Dovadă.** Asociază fiecare rezultat nativ cu raportul original al aceleiași rulări.
+- **Responsabilitate.** Catalogul proiectului păstrează rezultatele, iar ghidurile lui explică regulile care le-au produs.
 
 </details>
 
-<a id="latest-qualification"></a>
-<a id="calificarea-curentă"></a>
-<a id="calificarea-cu-dovada-sursei"></a>
+<details>
+<summary>Referințe — contract și verificări</summary>
 
-## Același produs pe ambele motoare
+- [Contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md)
+- [Verificarea identității produsului](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java)
 
-**48/48** pe Playwright și Selenium, cu Pliers din aceeași instanță ToolShop, două bucăți pe comandă și câte un cont proaspăt pe rulare.
-
-| Ediție | Playwright | Selenium | Dovadă |
-| --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/manifest.json) |
-| C# | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
-| TypeScript | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
-| Python | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-pliers-driver-trace/manifest.json) |
-
-<a id="cohorta-de-referință-pliers"></a>
-
-<a id="rezultate"></a>
-
-<a id="lot-calificat"></a>
-
-## Loturi de referință
-
-Lotul de referință cu Pliers a înregistrat **48/48** pe Playwright și Selenium. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
-
-| Ediție | Playwright | Selenium | Dovezi |
-| --- | ---: | ---: | --- |
-| Java J8 | 6/6 | 6/6 | [Rapoartele de referință](https://github.com/crististefanita/atf_j8/blob/9948b064a4774fbefcb52034633b2131dbb8e33a/artifacts/reports/README.md#shop-pliers-flow-parity) |
-| C# | 6/6 | 6/6 | [Rapoartele C#](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
-| TypeScript | 6/6 | 6/6 | [Rapoartele TypeScript](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
-| Python | 6/6 | 6/6 | [Rapoartele Python](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-pliers-flow-parity) |
-
-<a id="configured-product-qualification"></a>
-
-### Lotul cu produs configurat
-
-**48/48** pe Playwright și Selenium, cu sursa fiecărei rulări verificată.
-
-| Ediție | Produs | Playwright | Selenium | Dovezi |
-| --- | --- | ---: | ---: | --- |
-| Java J8 | Pliers | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json) |
-| C# | Hammer | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
-| TypeScript | Slip Joint Pliers | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
-| Python | Mini Screwdriver | 6/6 | 6/6 | [Manifestul rulărilor](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-configured-product/manifest.json) |
-
-Java a folosit Pliers înainte și după o resetare a catalogului. Fiecare audit confirmă numele, prețul, cantitatea și ruta ID-ului observat în propria rulare.
+</details>
 
 <a id="identitățile-scenariilor"></a>
 <a id="reguli-observabile"></a>
+<a id="observable-rules"></a>
 
 ## Ce acoperă cele șase scenarii
 
-| Scenariu | Ce îl distinge | Dovadă cerută |
+| Scenariu | Comportament așteptat | Dovadă cerută |
 | --- | --- | --- |
 | Catalog | Primul produs își păstrează identitatea din listă până în pagina de detaliu. | Produsul în UI |
 | Cumpărare ca invitat | Vizitatorul finalizează cumpărarea. | UI și schimburi API observate pasiv |
@@ -85,17 +47,54 @@ Java a folosit Pliers înainte și după o resetare a catalogului. Fiecare audit
 | Cont nou | Pregătirea înregistrează și autentifică un cont nou. | Cumpărarea în UI și API |
 | Cont existent | Pregătirea autentifică un cont existent. | Cumpărarea în UI și API |
 
-## Păstrăm contractul între limbaje
+<a id="păstrăm-contractul-între-limbaje"></a>
 
-Identitatea produsului se verifică separat de eticheta ECO de lângă nume. [Probă de componentă](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+La schimbarea unui scenariu, compară precondițiile, comportamentul așteptat și observațiile cerute. Consemnează decizia lângă componenta responsabilă. [Ghidul de testare Atlas](README.md#contract-continuity)
 
-Când se schimbă un scenariu, compară precondițiile, rezultatul așteptat independent și observațiile UI sau API cerute. Caută același caz în rezultatul original al fiecărui motor. [Contractul Java Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/PracticeShop.md)
+<a id="same-run-evidence"></a>
 
-Consemnează regula verificată în ghidul proiectului responsabil. [Verifică legătura dintre cod, teste și ghiduri](README.md#contract-continuity)
+## Dovezile aceleiași rulări
+
+Asociază rezultatul nativ, auditul și raportul original cu aceeași selecție și execuție. Califică fiecare rulare, apoi compară rezultatele între motoare.
+
+| Dovadă | Ce confirmă |
+| --- | --- |
+| Rezultat nativ | Cazurile executate și verdictele lor |
+| Audit și raport | Observațiile și comparațiile afișate pentru aceste cazuri |
+| Recipisa rulării | Sursa, motorul și dovezile originale ale execuției |
+
+Proiectul păstrează implementarea și controalele mediului său de execuție. [Exemplu — timeout de navigare în Selenium](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page)
+
+<a id="latest-qualification"></a>
+<a id="calificarea-curentă"></a>
+<a id="calificarea-cu-dovada-sursei"></a>
+<a id="același-produs-pe-ambele-motoare"></a>
+<a id="cohorta-de-referință-pliers"></a>
+<a id="rezultate"></a>
+<a id="lot-calificat"></a>
+<a id="loturi-de-referință"></a>
+<a id="configured-product-qualification"></a>
+<a id="lotul-cu-produs-configurat"></a>
+<a id="dovezi-păstrate-și-acceptare"></a>
+
+## Rezultate pe ediții
+
+| Ediție | Catalogul proiectului | Recipise |
+| --- | --- | --- |
+| Java J8 | [Dovezi Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/README.md#shop-checkpoint-parity) | [Ambele motoare](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/shop-checkpoint-parity/manifest.json) |
+| C# | [Dovezi Shop](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#shop-checkpoint-parity) | [Ambele motoare](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/shop-checkpoint-parity/manifest.json) |
+| TypeScript | [Dovezi Shop](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md#shop-checkpoint-parity) | [Ambele motoare](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/shop-checkpoint-parity/manifest.json) |
+| Python | [Dovezi Shop](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md#shop-checkpoint-parity) | [Ambele motoare](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/shop-checkpoint-parity/manifest.json) |
+
+Cataloagele proiectelor păstrează și rulările anterioare.
+
+Folosește [regula dovezilor aceleiași rulări](#same-run-evidence) pentru a citi rezultatele originale.
 
 <a id="auditul-inițial"></a>
 <a id="note-pe-axe"></a>
 <a id="arhitectură-și-guvernanță"></a>
-<a id="dovezi-păstrate-și-acceptare"></a>
+<a id="architecture-and-governance"></a>
 
-[Notele lotului și dovezile runnerului](j8-runner-parity.md#evaluare) · [Shop pe harta proiectelor](../../README.md#automatizare)
+## Paritatea documentației J8
+
+Edițiile în engleză și română au aceeași structură a documentației și trasee către cod, teste și dovezi. [Ediția în engleză](https://github.com/crististefanita/atf_j8/blob/main/README.md) · [Ediția în română](https://github.com/crististefanita/atf_j8/blob/main_RO/README.md)

@@ -157,7 +157,16 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
-**Codul** păstrează implementarea. **Documentația** păstrează intenția. **Testele** păstrează așteptările.
+**Viziune — Distributed Executable Knowledge Architecture.** README-ul componentei deschide traseul către contract, implementare, verificări și dovezi.
+
+| Principiu | În practică |
+| --- | --- |
+| **README-first** | Oamenii și agenții AI pornesc de la același README al componentei. |
+| **Localitate și coeziune** | Componenta responsabilă își păstrează împreună contractul, implementarea și verificările. |
+| **Conectivitate semantică** | Urmează contractul către codul, testul sau dovada relevantă. [Continuitatea contractului](docs/testing/README.md#contract-continuity) |
+| **Descoperire contextuală** | Codex urmează legăturile relevante pentru schimbare și compune contextul din sursele responsabile. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
+| **Verificare executabilă** | Rulează verificarea aleasă și urmărește verdictul până la dovada originală. [Dovezi Shop](docs/testing/j8-parity.md#same-run-evidence) |
+| **Simplitate și evoluție** | Păstrează fiecare regulă într-un singur loc. Refolosește verificările și actualizează-le când se schimbă contractul. |
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
@@ -170,16 +179,17 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 <a id="cum-verificăm-o-schimbare"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Codul, documentația și testele duc la o dovadă comună
-    accDescr: Controalele executabile confruntă cerințele și selecțiile documentate cu sursa sau configurația de build. Proba nativă verifică comportamentul așteptat. Omul și agentul AI verifică aceeași dovadă urmărind sursa și rezultatul original.
-    Inputs["Cod<br/>Documentație<br/>Teste"] -->|declarații| Align["Control<br/>de aliniere"]
-    Inputs -->|așteptări| Run["Probă<br/>nativă"]
-    Align -->|constatări| Evidence["Dovadă auditabilă<br/>Sursă · cazuri<br/>Verdict"]
+    accTitle: Același README duce la dovezi verificabile
+    accDescr: Omul și Codex pornesc de la README-ul componentei. Contractul duce la controlul de aliniere, la proba nativă și la dovezile produse de acestea.
+    Person["Om"] -->|deschide| Owner["README componentă"]
+    Agent["Codex"] -->|citește| Owner
+    Owner -->|deschide| Contract["Contract"]
+    Contract -->|sursă și ghid| Align["Aliniere"]
+    Contract -->|verifică efectul| Run["Probă nativă"]
+    Align -->|constatări| Evidence["Dovadă"]
     Run -->|verdict| Evidence
-    Evidence -->|verificată de| Person["Om"]
-    Evidence -->|verificată de| Agent["Agent AI"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -187,9 +197,17 @@ flowchart LR
 <details>
 <summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Aliniere** — Cerințele și selecțiile din ghid, confruntate cu sursa sau configurația de build. [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- **Aliniere** — Cerințele și selecțiile din ghid, confruntate cu sursa sau configurația de build.
 - **Probă nativă** — Așteptarea din contract, confruntată cu observația.
 - **Dovadă** — Sursa rulării · Cazurile executate · Condițiile · Rezultatul nativ.
+
+</details>
+
+<details>
+<summary>Referințe — de la contract la dovadă</summary>
+
+- [Continuitatea dintre cod, teste și ghiduri](docs/testing/README.md#contract-continuity)
+- [Recipise Shop pe ediții](docs/testing/j8-parity.md#latest-qualification)
 
 </details>
 

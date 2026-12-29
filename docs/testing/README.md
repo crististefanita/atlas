@@ -58,7 +58,7 @@ flowchart LR
 
 ### Compară execuțiile aceluiași contract
 
-[Scenariile Shop și rezultatele așteptate](j8-parity.md#reguli-observabile) · [Rezultate native și rapoarte](j8-runner-parity.md)
+[Scenariile Shop și rezultatele așteptate](j8-parity.md#reguli-observabile) · [Dovezile aceleiași rulări](j8-parity.md#same-run-evidence)
 
 <a id="contract-continuity"></a>
 
@@ -72,7 +72,7 @@ Urmărește același contract în implementare, în proba selectată și în ghi
 | Un test protejat sau un selector | Găsește controlul eligibil pentru baza și calea revizuite. Rulează selecția nativă cerută de proiect. [Revizuirea testelor J8](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) | Leagă schimbarea de rezultatul original și consemnează controlul în registrul proiectului. |
 | Dovada sau contextul pe care îl reutilizezi | Identifică sursa, selecția executată și rezultatul. Compară intrările inițiale cu cele ale schimbării în curs de revizuire. | Păstrează citarea sursei, rezultatul nativ și condițiile de reutilizare. |
 
-[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](j8-runner-parity.md#de-la-idee-la-o-schimbare-atf-verificată)
+[Când putem reutiliza o dovadă](../../README.md#engineering-reuse) · [Exemplu — timeout-ul de navigare în C# Selenium](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md#selenium-stalled-page)
 
 ## RAG și LangGraph
 
