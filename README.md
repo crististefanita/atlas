@@ -66,24 +66,26 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 ## Testare și guvernanță
 
-Fiecare proiect stabilește ce teste rulează și ce dovezi cere pentru a valida o schimbare.
+Proiectul alege testele pentru schimbarea evaluată și verifică dovada din rularea cerută înainte de a decide.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":12,"padding":5,"diagramPadding":18}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":12,"padding":3,"diagramPadding":14}}}%%
 flowchart LR
     accTitle: De la selecția testelor la decizia bazată pe dovezi
     accDescr: Strategia și matricea ghidează rularea nativă, iar rezultatul acesteia susține decizia proiectului. Pentru schimbări protejate, registrul precizează dovada cerută.
-    Strategy["Strategie<br/>și matrice"] -->|aleg| Run["Rulare<br/>nativă"]
-    Run -->|oferă proba| Decision["Decizie"]
+    Selection["Selecție"] -->|ghidează| Run["Rulare"]
+    Run -->|oferă proba| Decision["Decizie"]:::decision
     Register["Registru"] -->|cere proba| Decision
+    classDef decision fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
 <details>
 <summary>Legendă — selecție, rulare și decizie</summary>
 
-- Strategia explică ce pot demonstra verificările. Matricea arată ce selecții de teste se pot rula.
-- Pentru o schimbare protejată, registrul indică proba cerută.
-- Proiectul verifică dacă dovada vine din rularea cerută și acoperă testele selectate. Apoi aplică regula proprie de acceptare.
+- **Selecție** — Strategia explică ce pot demonstra verificările. Matricea indică selecțiile care se pot rula.
+- **Rulare** — Dovada rulării native leagă testele executate de rezultatul observat.
+- **Registru** — Pentru o schimbare protejată, precizează dovada cerută.
+- **Decizie** — Proiectul verifică dacă dovada provine din rularea cerută și acoperă testele selectate. Apoi aplică regula proprie de acceptare.
 
 </details>
 
