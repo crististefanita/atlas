@@ -3,14 +3,16 @@
 Java J8 owns the shared Shop contract. Each edition runs it on Playwright and Selenium and keeps the original evidence in its project.
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":4,"padding":3,"diagramPadding":176}}}%%
-flowchart TB
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#647282"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":4,"padding":3,"diagramPadding":128}}}%%
+flowchart LR
     accTitle: From Shop contract to run receipt
     accDescr: The same contract guides both native checks. Each execution has its own receipt, kept by the edition that ran it.
     Contract["Contract"] -->|guides| Playwright["Playwright"]
     Contract -->|guides| Selenium["Selenium"]
     Playwright -->|emits| PlaywrightReceipt["Receipt"]:::evidence
     Selenium -->|emits| SeleniumReceipt["Receipt"]:::evidence
+    PlaywrightReceipt --> Project["Project of origin"]
+    SeleniumReceipt --> Project
     classDef evidence fill:#edf3f8,stroke:#7d98ae,color:#17354c
 ```
 
