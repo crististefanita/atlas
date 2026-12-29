@@ -149,6 +149,8 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 **Distributed Executable Knowledge Architecture.** People and Codex start at the same component README and find contracts, checks and evidence with the components that own them.
 
+[Shop contract](docs/testing/j8-parity.md#observable-rules) · [Native receipts](docs/testing/j8-parity.md#latest-qualification)
+
 <a id="deka-principles"></a>
 
 ### How the DEKA principles fit together
@@ -157,13 +159,12 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: How a review uses knowledge from several owners
-    accDescr: The owner README leads to its contract and related READMEs. Their relevant context determines the executable check. The original evidence guides review of the owning contract.
-    Owner["Owner README"] -->|indexes| Contract["Owned contract"]
+    accDescr: The component README leads to its contract and related READMEs. The review context determines the check. Its evidence guides review of the owning contract.
+    Owner["README"] -->|indexes| Contract["Contract"]
     Owner -->|links to| Related["Related READMEs"]
-    Contract -->|sets scope| Context["Review context"]
+    Contract -->|sets scope| Context["Context"]
     Related -->|inform| Context
-    Context -->|selects| Check["Executable check"]
-    Check -->|produces| Evidence["Original evidence"]
+    Context -->|via check| Evidence["Evidence"]
     Evidence -->|guides review| Contract
 ```
 
@@ -172,11 +173,11 @@ flowchart LR
 
 | Principle | In the diagram | In practice |
 | --- | --- | --- |
-| **README-first** | Owner README | People and Codex use the same entry point for the component. |
-| **Locality and cohesion** | Owned contract | The component keeps its rule, implementation and checks together. |
+| **README-first** | README | People and Codex use the same entry point for the component. |
+| **Locality and cohesion** | Contract | The component keeps its rule, implementation and checks together. |
 | **Semantic links** | Related READMEs | Follow the relationship that leads to the relevant owner, code or test. [Contract continuity](docs/testing/README.md#contract-continuity) |
-| **Contextual discovery** | Review context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
-| **Executable verification** | Check → evidence | Run the selected check and keep its verdict with the original evidence. [Shop evidence](docs/testing/j8-parity.md#same-run-evidence) |
+| **Contextual discovery** | Context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
+| **Executable verification** | Context → evidence | Run the selected check and keep its verdict with the original evidence. |
 | **Simplicity and evolution** | Evidence → contract | Keep one home for the rule. Use findings to review the owning contract and update its checks together with it. |
 
 </details>
@@ -198,11 +199,10 @@ flowchart LR
 flowchart LR
     accTitle: Two checks support a shared review
     accDescr: An alignment check compares documented requirements with source or build configuration. The native check observes behavior. People and Codex review the resulting evidence.
-    Contract["Contract"] -->|guides review| Align["Source alignment"]
+    Contract["Contract"] -->|guides| Align["Alignment"]
     Contract -->|sets expectation| Run["Native check"]
-    Align -->|reports| Evidence["Shared evidence"]
+    Align -->|reports| Evidence["Evidence"]
     Run -->|records| Evidence
-    Evidence -->|supports| Review["People and Codex"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -213,14 +213,6 @@ flowchart LR
 - **Alignment** — Compare the documented requirements and selection with the source or build configuration.
 - **Native check** — Compare the expected behavior with what the test observes.
 - **Evidence** — Keep the producing source, executed cases, conditions and original result together.
-
-</details>
-
-<details>
-<summary>References — from contract to evidence</summary>
-
-- [Working across code, tests and guides](docs/testing/README.md#contract-continuity)
-- [Shop receipts by edition](docs/testing/j8-parity.md#latest-qualification)
 
 </details>
 
