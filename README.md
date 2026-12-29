@@ -157,7 +157,7 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 ### Cum se leagă principiile DEKA
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Cum folosește o revizuire cunoștințe din mai multe componente
     accDescr: README-ul componentei deschide contractul și legăturile către README-uri relevante. Contextul arată ce probă se rulează. Dovada ghidează revizuirea contractului la sursă.
@@ -196,7 +196,7 @@ flowchart LR
 ### De la contract la verdict
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Două verificări susțin aceeași revizuire
     accDescr: Controlul de aliniere compară cerințele documentate cu sursa sau configurația de build. Proba nativă observă comportamentul. Omul și Codex examinează dovezile rezultate.
