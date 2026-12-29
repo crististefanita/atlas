@@ -157,16 +157,39 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 
 ## Filozofie de inginerie
 
-**Viziune — Distributed Executable Knowledge Architecture.** README-ul componentei deschide traseul către contract, implementare, verificări și dovezi.
+**Distributed Executable Knowledge Architecture.** Omul și Codex pornesc de la același README și găsesc contractele, probele și dovezile la componentele responsabile.
 
-| Principiu | În practică |
-| --- | --- |
-| **README-first** | Oamenii și agenții AI pornesc de la același README al componentei. |
-| **Localitate și coeziune** | Componenta responsabilă își păstrează împreună contractul, implementarea și verificările. |
-| **Conectivitate semantică** | Urmează contractul către codul, testul sau dovada relevantă. [Continuitatea contractului](docs/testing/README.md#contract-continuity) |
-| **Descoperire contextuală** | Codex urmează legăturile relevante pentru schimbare și compune contextul din sursele responsabile. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
-| **Verificare executabilă** | Rulează verificarea aleasă și urmărește verdictul până la dovada originală. [Dovezi Shop](docs/testing/j8-parity.md#same-run-evidence) |
-| **Simplitate și evoluție** | Păstrează fiecare regulă într-un singur loc. Refolosește verificările și actualizează-le când se schimbă contractul. |
+<a id="deka-principles"></a>
+
+### Cum se leagă principiile DEKA
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Cum folosește o revizuire cunoștințe din mai multe componente
+    accDescr: README-ul componentei deschide contractul și legăturile către README-uri relevante. Contextul selectat indică proba executabilă. Dovada originală ghidează revizuirea contractului la sursă.
+    Owner["README propriu"] -->|indexează| Contract["Contract local"]
+    Owner -->|trimite la| Related["README-uri legate"]
+    Contract -->|delimitează| Context["Context de lucru"]
+    Related -->|completează| Context
+    Context -->|alege| Check["Probă executabilă"]
+    Check -->|produce| Evidence["Dovadă originală"]
+    Evidence -->|ghidează| Contract
+```
+
+<details>
+<summary>Legendă — cele șase principii DEKA</summary>
+
+| Principiu | În diagramă | În practică |
+| --- | --- | --- |
+| **README-first** | README propriu | Omul și Codex folosesc același punct de intrare în componentă. |
+| **Localitate și coeziune** | Contract local | Componenta păstrează împreună regula, implementarea și verificările ei. |
+| **Conectivitate semantică** | README-uri legate | Urmează relația care duce la componenta, codul sau testul relevant. [Continuitatea contractului](docs/testing/README.md#contract-continuity) |
+| **Descoperire contextuală** | Context de lucru | Codex selectează sursele și fragmentele necesare pentru întrebarea curentă. [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) |
+| **Verificare executabilă** | Probă → dovadă | Rulează verificarea aleasă și păstrează verdictul cu dovada originală. [Dovezi Shop](docs/testing/j8-parity.md#same-run-evidence) |
+| **Simplitate și evoluție** | Dovadă → contract | Păstrează regula într-un singur loc. Folosește constatările ca să revizuiești contractul și actualizează verificările odată cu el. |
+
+</details>
 
 <a id="engineering-context"></a>
 <a id="contextul"></a>
@@ -178,18 +201,18 @@ Dezvoltate cu sprijinul AI, aceste jocuri pun în practică [filozofia noastră 
 <a id="cum-susținem-o-concluzie"></a>
 <a id="cum-verificăm-o-schimbare"></a>
 
+### De la contract la verdict
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Același README duce la dovezi verificabile
-    accDescr: Omul și Codex pornesc de la README-ul componentei. Contractul duce la controlul de aliniere, la proba nativă și la dovezile produse de acestea.
-    Person["Om"] -->|deschide| Owner["README componentă"]
-    Agent["Codex"] -->|citește| Owner
-    Owner -->|deschide| Contract["Contract"]
-    Contract -->|sursă și ghid| Align["Aliniere"]
-    Contract -->|verifică efectul| Run["Probă nativă"]
-    Align -->|constatări| Evidence["Dovadă"]
-    Run -->|verdict| Evidence
+    accTitle: Două verificări susțin aceeași revizuire
+    accDescr: Controlul de aliniere compară cerințele documentate cu sursa sau configurația de build. Proba nativă observă comportamentul. Omul și Codex examinează dovezile rezultate.
+    Contract["Contract"] -->|cere aliniere| Align["Aliniere la sursă"]
+    Contract -->|fixează regula| Run["Probă nativă"]
+    Align -->|raportează| Evidence["Dovezi comune"]
+    Run -->|consemnează| Evidence
+    Evidence -->|ajută| Review["Om și Codex"]
     classDef audit fill:#edf3f8,stroke:#7d98ae,color:#17354c
     class Evidence audit
 ```
@@ -197,9 +220,9 @@ flowchart LR
 <details>
 <summary>Legendă — ce verificăm și ce păstrăm</summary>
 
-- **Aliniere** — Cerințele și selecțiile din ghid, confruntate cu sursa sau configurația de build.
-- **Probă nativă** — Așteptarea din contract, confruntată cu observația.
-- **Dovadă** — Sursa rulării · Cazurile executate · Condițiile · Rezultatul nativ.
+- **Aliniere** — Compară cerințele și selecția documentată cu sursa sau configurația de build.
+- **Probă nativă** — Compară comportamentul așteptat cu observația testului.
+- **Dovadă** — Păstrează împreună sursa rulării, cazurile executate, condițiile și rezultatul original.
 
 </details>
 
@@ -218,5 +241,5 @@ flowchart LR
 
 ### Ce putem reutiliza
 
-- **Practică** — Ipoteze verificate în noul context.
-- **Dovadă** — Rularea originală identificată · Aceeași afirmație · Intrări relevante echivalente.
+- **Practica** — Verifică ipotezele ei în componenta care o va adopta.
+- **Dovada** — Refolosește-o pentru aceeași afirmație când intrările relevante sunt echivalente și poți identifica rularea originală.
