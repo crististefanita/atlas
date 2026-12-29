@@ -88,17 +88,12 @@ flowchart LR
 
 </details>
 
-<details>
-<summary>Referințe — context și rezultate originale</summary>
-
-[RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) · [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili)
-
-</details>
-
 <a id="project-test-index"></a>
 <a id="test-change-registers"></a>
+<a id="strategii-și-matrice-de-testare-pe-proiecte"></a>
 
-### Strategii și matrice de testare pe proiecte
+<details>
+<summary>Strategii și matrice de testare pe proiecte</summary>
 
 | Proiect | Strategie și matrice | Dovezi | Registru |
 | --- | --- | --- | --- |
@@ -116,6 +111,15 @@ flowchart LR
 | Chess | [Fluxuri de joc](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md#matricea-de-testare) | [Dovezi de livrare](https://github.com/crististefanita/chess/blob/main_RO/artifacts/releases/README.md#ediția-publicată) | [Registru](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
 
 Matrice în documente separate · [Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) · [Speech](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) · [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestMatrix.md) · [Chess](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/test-matrix.md#modul--nivel-de-testare)
+
+</details>
+
+<details>
+<summary>Referințe — context și rezultate originale</summary>
+
+[RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) · [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili)
+
+</details>
 
 <a id="shared-library-distribution"></a>
 
