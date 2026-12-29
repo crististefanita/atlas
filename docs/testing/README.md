@@ -1,22 +1,9 @@
 # Atlas testing strategy
 
-## At a glance
-
-Use the [project index](../../README.md#project-test-index) to find the test selection, original evidence and change register at their owners.
-
-[Choose a check](#shared-test-model) · [Verify a change](#contract-continuity) · [Resume qualification](#resume-a-qualification-run) · [Trace the evidence](#evidence-and-owners)
-
-<a id="project-test-index"></a>
-<a id="test-change-registers"></a>
-
-## Testing strategies and matrices by project
-
-Open the [project table](../../README.md#project-test-index) for each owner’s testing strategy, evidence and change register.
-
-## Shared test model
+<a id="shared-test-model"></a>
 
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: Choose a check for the behavior at risk
     accDescr: Choose a focused test for an isolated contract or a platform check for behavior that requires a real platform. The completed run has its own native result.
@@ -27,14 +14,29 @@ flowchart LR
     Platform -->|records| Result
 ```
 
+<a id="at-a-glance"></a>
+
+Choose the test level for the behavior you need to observe, then retain the result from that run.
+
 <details>
-<summary>Legend — choose the smallest check that can observe the behavior</summary>
+<summary>Legend — choosing a test level</summary>
 
 - Derive the expectation from a rule, an invariant or an independent reference. Use a counterexample that fails for the intended reason.
 - Keep a real browser, device or signed build in the selection when the behavior depends on it. Record the platform and the conditions observed.
 - The runner identifies the cases and outcomes. Comparisons and captures in the report explain what the run observed.
 
 </details>
+
+[Test levels](#test-levels) · [Verify a change](#contract-continuity) · [Resume qualification](#resume-a-qualification-run) · [Trace the evidence](#evidence-and-owners)
+
+<a id="project-test-index"></a>
+<a id="test-change-registers"></a>
+
+## Testing strategies and matrices by project
+
+Open the [project table](../../README.md#project-test-index) for each owner’s testing strategy, evidence and change register.
+
+## Test levels
 
 | Level | Use it for | Example |
 | --- | --- | --- |

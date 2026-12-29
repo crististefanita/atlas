@@ -1,9 +1,5 @@
 # Shop parity across ATF
 
-Java J8 owns the shared Shop contract. Each edition runs it on Playwright and Selenium and keeps the original evidence in its project.
-
-[Scenario contract](#observable-rules) · [Same-run evidence](#same-run-evidence) · [Results by edition](#latest-qualification) · [J8 documentation parity](#architecture-and-governance)
-
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -15,6 +11,8 @@ flowchart LR
     Selenium -->|one per run| Receipt
 ```
 
+Java J8 owns the shared Shop contract. Each edition runs it on Playwright and Selenium and keeps the original evidence in its project.
+
 <details>
 <summary>Legend — contract, check and receipt</summary>
 
@@ -23,6 +21,8 @@ flowchart LR
 - **[Receipt](#same-run-evidence).** Links the native result, audit and original report to the execution that produced them.
 
 </details>
+
+[Scenario contract](#observable-rules) · [Same-run evidence](#same-run-evidence) · [Results by edition](#latest-qualification) · [J8 documentation parity](#architecture-and-governance)
 
 <a id="scenario-identities"></a>
 <a id="observable-rules"></a>
