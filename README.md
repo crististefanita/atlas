@@ -67,9 +67,7 @@ Harta leagă porturile Shop și proiectele Java de bibliotecile pe care le folos
 
 ## Testare și guvernanță
 
-<a id="test-change-registers"></a>
-
-Strategia și matricea leagă comportamentul urmărit de proba nativă. [Strategii și matrice de testare pe proiecte](docs/testing/README.md#project-test-index)
+Strategia și matricea leagă comportamentul urmărit de proba nativă. [Strategii și matrice de testare pe proiecte](#project-test-index)
 
 ```mermaid
 %%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
@@ -82,20 +80,42 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — selecție, rulare și decizie</strong></summary>
+<summary>Legendă — selecție, rulare și decizie</summary>
 
 - Strategia explică ce poate dovedi verificarea. Matricea arată ce selecții se pot rula.
 - Pentru o schimbare protejată, registrul indică proba cerută.
-- Proiectul confruntă rezultatul nativ cu selecția cerută și aplică regula proprie de acceptare.
+- Proiectul verifică dacă dovada vine din rularea cerută și acoperă testele selectate. Apoi aplică regula proprie de acceptare.
 
 </details>
 
 <details>
-<summary><strong>Referințe — context și rezultate originale</strong></summary>
+<summary>Referințe — context și rezultate originale</summary>
 
 [RAG și LangGraph](docs/testing/README.md#rag-și-langgraph) · [Dovezi și responsabili](docs/testing/README.md#dovezi-și-responsabili)
 
 </details>
+
+<a id="project-test-index"></a>
+<a id="test-change-registers"></a>
+
+### Strategii și matrice de testare pe proiecte
+
+| Proiect | Strategie și matrice | Dovezi | Registru |
+| --- | --- | --- | --- |
+| ATF J8 | [Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_j8/blob/main_RO/artifacts/README.md) | [Registru](https://github.com/crististefanita/atf_j8/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF C# | [NUnit și Extent](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_CS/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_CS/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF TypeScript | [Node și Extent](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_ts/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_ts/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF Python | [pytest și Extent](https://github.com/crististefanita/atf_py/blob/main_RO/docs/testing/ATF_TestingStrategy.md#module-test-matrix) | [Rapoarte Shop](https://github.com/crististefanita/atf_py/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/atf_py/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J0 | [Biblioteci](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/execution/ATF_TestingStrategy.md#test-matrix) | [Verdictul și proba Reporting](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-reporting-tests/README.md#identical-preview-fail-proof) | [Registru](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF AI | [Niveluri de probă](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/testing/ATF_TestingStrategy.md#test-matrix) | [Rapoarte native](https://github.com/crististefanita/ATF_AI/blob/main_RO/artifacts/reports/README.md) | [Registru](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J1 | [Shop și AutoEx](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | [Rapoarte publicate](https://github.com/crististefanita/atf_j1/blob/main_RO/release/test-evidence/README.md) | [Registru](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| ATF J2 · Eventuate | [MOCK, H2 și LIVE](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/ATF_TestingStrategy.md) | [Catalog Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Evidence_Catalog.md) | [Registru](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| ATF J3 · Speech | [Audio și dispozitive](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/execution/ATF_Speech_Testing_Strategy.md) | [Verdict și Extent](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/handbook/Testing.md#evidence) | [Registru](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md#test-change-review) |
+| Whist | [Probe pe platforme](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/ATF_TestingStrategy.md#matrice-detaliată-modul--nivel-de-testare) | [Audit Android](https://github.com/crististefanita/whist/blob/main_RO/artifacts/README.md#parcurgerea-auditului) | [Registru](https://github.com/crististefanita/whist/blob/main_RO/docs/governance/ATF_TestChangesBaseline.md#test-change-proof-flow) |
+| Rentz | [Reguli și Android](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestingStrategy.md) | [Ediții calificate](https://github.com/crististefanita/rentz/blob/main_RO/artifacts/README.md#ultima-ediție-calificată) | [Registru](https://github.com/crististefanita/rentz/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+| Chess | [Fluxuri de joc](https://github.com/crististefanita/chess/blob/main_RO/docs/testing/ATF_TestingStrategy.md#matricea-de-testare) | [Dovezi de livrare](https://github.com/crististefanita/chess/blob/main_RO/artifacts/releases/README.md#ediția-publicată) | [Registru](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) |
+
+Matrice în documente separate · [Eventuate](https://github.com/crististefanita/atf_j2/blob/main_RO/docs/testing/ATF_Testing_Guide.md#j2-test-matrix) · [Speech](https://github.com/crististefanita/atf_j3/blob/main_RO/docs/execution/ATF_Speech_Testing.md#detailed-module--test-level-matrix) · [Rentz](https://github.com/crististefanita/rentz/blob/main_RO/docs/rentz/verification/ATF_TestMatrix.md) · [Chess](https://github.com/crististefanita/chess/blob/main_RO/atf-tests/test-matrix.md#modul--nivel-de-testare)
 
 <a id="shared-library-distribution"></a>
 
