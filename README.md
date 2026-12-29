@@ -15,12 +15,11 @@ Atlas maps the ATF projects, the checks they run and the evidence they publish.
 ## ATF project map
 
 <a id="module-map"></a>
-
-The map connects the Shop ports and Java frameworks to the libraries they use. [Library guides and distribution](#shared-library-distribution)
-
 <a id="java-examples"></a>
 
 ![ATF frameworks, Shop ports and shared libraries](docs/diagrams/module-map.svg)
+
+The map connects the Shop ports and Java frameworks to the libraries they use. [Library guides and distribution](#shared-library-distribution)
 
 <details>
 <summary>Legend — dependencies and project guides</summary>
@@ -66,10 +65,8 @@ The map connects the Shop ports and Java frameworks to the libraries they use. [
 
 ## Testing and governance
 
-The strategy and matrix connect the behavior under review to a native check. [Testing strategies and matrices by project](#project-test-index)
-
 ```mermaid
-%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"15px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":8}}}%%
+%%{init: {"theme":"neutral","htmlLabels":false,"themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":5,"diagramPadding":96}}}%%
 flowchart LR
     accTitle: From test selection to the project decision
     accDescr: The strategy and matrix guide the native run. For protected changes, the test register specifies the required proof. The project applies its acceptance rule to the native result.
@@ -77,6 +74,8 @@ flowchart LR
     Register["Test<br/>register"] -->|requires| Run
     Run -->|result| Decision["Project<br/>decides"]
 ```
+
+The strategy and matrix connect the behavior under review to a native check. [Testing strategies and matrices by project](#project-test-index)
 
 <details>
 <summary>Legend — selection, run and decision</summary>
@@ -171,19 +170,14 @@ Developed with AI assistance, these games put our [engineering philosophy](#phil
 
 ## Engineering Philosophy
 
-**Distributed Executable Knowledge Architecture.** People and Codex start at the same component README and find contracts, checks and evidence with the components that own them.
-
-[Shop contract](docs/testing/j8-parity.md#observable-rules) · [Native receipts](docs/testing/j8-parity.md#latest-qualification)
-
 <a id="deka-principles"></a>
-
-### How the DEKA principles fit together
+<a id="how-the-deka-principles-fit-together"></a>
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
-    accTitle: How a review uses knowledge from several owners
-    accDescr: The component README leads to its contract and related READMEs. The review context determines the check. Its evidence guides review of the owning contract.
+    accTitle: From the component README to evidence
+    accDescr: The component README points to its contract and related READMEs. That context guides the check. The evidence helps review the contract at its source.
     Owner["README"] -->|indexes| Contract["Contract"]
     Owner -->|links to| Related["Related READMEs"]
     Contract -->|sets scope| Context["Context"]
@@ -192,17 +186,19 @@ flowchart LR
     Evidence -->|guides review| Contract
 ```
 
+In **Distributed Executable Knowledge Architecture (DEKA)**, people and Codex start at the component README and follow its contract to the relevant checks and evidence.
+
 <details>
 <summary>Legend — the six DEKA principles</summary>
 
 | Principle | In the diagram | In practice |
 | --- | --- | --- |
-| **README-first** | README | People and Codex use the same entry point for the component. |
+| **README-first** | README | Use the component README to find its contract and checks. |
 | **Locality and cohesion** | Contract | The component keeps its rule, implementation and checks together. |
-| **Semantic links** | Related READMEs | Follow the relationship that leads to the relevant owner, code or test. |
+| **Semantic links** | Related READMEs | Follow links that show who implements or checks the rule. |
 | **Contextual discovery** | Context | Codex selects the sources and fragments needed to answer the question. [RAG and LangGraph](docs/testing/README.md#rag-and-langgraph) |
 | **Executable verification** | Context → evidence | Run the selected check and keep its verdict with the original evidence. |
-| **Simplicity and evolution** | Evidence → contract | Keep one home for the rule. Use findings to review the owning contract and update its checks together with it. |
+| **Simplicity and evolution** | Evidence → contract | Keep one definition of the rule and revise it with its checks when the evidence calls for a change. |
 
 </details>
 
@@ -218,10 +214,6 @@ flowchart LR
 
 ### From contract to verdict
 
-**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
-
-[Keep code, tests and guides in sync](docs/testing/README.md#contract-continuity)
-
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
@@ -235,10 +227,12 @@ flowchart LR
     class Evidence audit
 ```
 
+**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
+
 <details>
 <summary>Legend — what we verify and retain</summary>
 
-- **Alignment** — Compare the documented requirements and selection with the source or build configuration.
+- **Alignment** — Compare the documented requirements and selection with the source or build configuration. [Keep code, tests and guides in sync](docs/testing/README.md#contract-continuity)
 - **Native check** — Compare the expected behavior with what the test observes.
 - **Evidence** — Keep the producing source, executed cases, conditions and original result together.
 
