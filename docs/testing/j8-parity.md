@@ -1,34 +1,26 @@
 # Shop parity across ATF
 
-Java J8 owns the shared Shop scenarios and their evidence requirements. Each edition applies that contract on Playwright and Selenium and keeps its feedback and results with the project.
+Java J8 owns the shared Shop contract. Each edition runs it on Playwright and Selenium and keeps the original evidence in its project.
 
 [Scenario contract](#observable-rules) · [Same-run evidence](#same-run-evidence) · [Results by edition](#latest-qualification) · [J8 documentation parity](#architecture-and-governance)
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"17px","lineColor":"#78828e"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8,"diagramPadding":96}}}%%
 flowchart LR
-    accTitle: The Shop contract and its evidence
-    accDescr: The same scenario contract guides both browser engines. Each engine produces evidence for its own run, kept by the edition that ran it.
-    Contract["Shop contract"] -->|is tested on| Playwright["Playwright run"]
-    Contract -->|is tested on| Selenium["Selenium run"]
-    Playwright -->|records| Project["Project evidence"]
-    Selenium -->|records| Project
+    accTitle: From Shop contract to run receipt
+    accDescr: The same contract guides both native checks. Each execution has its own receipt, kept by the edition that ran it.
+    Contract["Shop contract"] -->|guides| Playwright["Playwright run"]
+    Contract -->|guides| Selenium["Selenium run"]
+    Playwright -->|one per run| Receipt["Receipt"]
+    Selenium -->|one per run| Receipt
 ```
 
 <details>
-<summary>Legend — contract and evidence</summary>
+<summary>Legend — contract, check and receipt</summary>
 
-- **Contract.** Compare the same scenario, product identity, unit price, quantity and expected observations across engines.
-- **Evidence.** Pair each native result with the original report from its own run.
-- **Ownership.** Follow the project catalog for results and the project guides for the rules that produced them.
-
-</details>
-
-<details>
-<summary>References — contract and checks</summary>
-
-- [Java Shop contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md)
-- [Product identity check](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java)
+- **[Contract](#observable-rules).** Compare the same scenarios, product identity, unit price, quantity and expected observations across engines.
+- **Check.** Each engine runs the selected cases and compares the observed behavior with the contract.
+- **[Receipt](#same-run-evidence).** Links the native result, audit and original report to the execution that produced them.
 
 </details>
 
@@ -46,21 +38,27 @@ flowchart LR
 | New account | Setup registers and signs in a new account. | Purchase in the UI and API |
 | Existing account | Setup signs in with an existing account. | Purchase in the UI and API |
 
-When a scenario changes, compare its preconditions, expected behavior and required observations. Record the decision with the component that owns it. [Atlas testing guide](README.md#contract-continuity)
+### Keep code, tests and guides in sync
+
+**Code** preserves implementation. **Documentation** preserves intent. **Tests** preserve expectations.
+
+When a scenario changes, update the implementation, expectations and guide together. Check the documented selection against the project’s test configuration and run it on both engines with the same inputs. [Sync rules](README.md#contract-continuity)
+
+**Catalog example.** [Documented contract](https://github.com/crististefanita/atf_j8/blob/main/docs/PracticeShop.md) → [Product route check](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/main/java/com/atf/shop/pages/CatalogPage.java) → [Reject a product with the same name and a different ID](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java)
 
 <a id="same-run-evidence"></a>
 
 ## Same-run evidence
 
-Match the native result, audit and original report to the same selection and execution. Compare the outcomes across engines after qualifying each run.
+Verify the evidence for each execution before comparing engines.
 
 | Evidence | What it establishes |
 | --- | --- |
 | Native result | The cases that ran and their verdicts |
 | Audit and report | The observations and comparisons displayed for those cases |
-| Run receipt | The source, engine and original evidence for that execution |
+| Run receipt | Which source, engine and selection produced the original evidence |
 
-The project owns the implementation and the controls for its runtime. [Example — Selenium navigation timeout](https://github.com/crististefanita/atf_CS/blob/main/artifacts/reports/README.md#selenium-stalled-page)
+Open the [edition manifest](#latest-qualification) and follow the engine entry to its receipt and original evidence.
 
 <a id="latest-qualification"></a>
 <a id="current-qualification"></a>
@@ -83,8 +81,6 @@ The project owns the implementation and the controls for its runtime. [Example �
 | Python | [Shop evidence](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/README.md#shop-checkpoint-parity) | [Both engines](https://github.com/crististefanita/atf_py/blob/main/artifacts/reports/shop-checkpoint-parity/manifest.json) |
 
 The project catalogs also keep the earlier runs.
-
-Use the [same-run evidence contract](#same-run-evidence) to read the original results.
 
 <a id="architecture-and-governance"></a>
 <a id="j8-knowledge-architecture"></a>
